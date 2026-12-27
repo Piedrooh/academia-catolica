@@ -37,7 +37,8 @@ function ler(texto){
     if(rel){ if(atual) atual.rel=rel[1].split(/[,\s]+/).filter(Boolean).map(Number); continue; }
     if(!atual) continue;
     if(ehTitulo(l)){ titulos.push(l); continue; }
-    if(titulos.length){ titulos.push(l); continue; }
+    if(titulos.length===1&&/\?$/.test(titulos[0])&&!/^\d/.test(l)){ atual.t.push('',titulos[0],''); titulos=[]; }
+    else if(titulos.length){ titulos.push(l); continue; }
     const t=atual.t; if(t.length&&t[t.length-1]!==''&&!/[:]$/.test(t[t.length-1])) t[t.length-1]+=' '+l; else { if(t[t.length-1]==='') t.pop(); t.push(l); }
   }
   fecha();

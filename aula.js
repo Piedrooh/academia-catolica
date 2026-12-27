@@ -57,6 +57,7 @@ function textoNativo(d){
         if(!p) return h('p',{class:'aviso'},'§'+n+' não está no arquivo.');
         return [p.tit.map(t=>h('div',{class:'secnome'},t)),
           h('div',{class:'par-cic',id:'p'+n},p.t.map((b,j)=>h('p',null,j===0?h('b',{class:'num'},n+' '):null,b)),
+            n===2267&&/não exclui/.test(p.t.join(' '))? h('p',{class:'aviso'},'Este parágrafo foi reescrito em 2018 pelo papa Francisco: hoje o Catecismo ensina que a pena de morte é inadmissível. O seu arquivo traz o texto antigo. ',h('a',{href:A.url,target:'_blank',rel:'noopener'},'Ver o texto atual no site da Santa Sé')):null,
             p.rel&&p.rel.length? h('p',{class:'rel'},'Ver também: ',p.rel.map(r=>{const a=aulaDo(r); return a?h('a',{href:'aula.html?a='+a.id+'&p='+r},'§'+r):h('span',null,'§'+r);})):null)];})))));
 }
 function desenharTexto(){
