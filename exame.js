@@ -9,11 +9,11 @@ montar(app,topo([['Início','index.html'],['Exame para a confissão']]),
   h('p',{class:'sub'},'Um roteiro para se preparar para a confissão, pelos mandamentos'),
   h('div',{class:'card hoje'},h('div',null,h('div',{class:'secnome',style:'margin-top:0'},'Privado'),h('p',null,'Nada do que você marcar aqui é guardado, nem neste aparelho. Ao sair da página, as marcações somem.'))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Como se confessar')),h('div',{class:'card'},h('ol',{class:'perg'},E.passos.map(p=>h('li',null,p))),
-    h('p',null,h('a',{href:'oracoes.html#ato-de-contricao'},'Ato de contrição ›'),'  ·  ',h('a',{href:'aula.html?a=cic13'},'O sacramento da Penitência no Catecismo ›')))),
+    h('p',null,h('a',{href:'oracoes.html#ato-de-contricao'},'Ato de contrição'),h('br'),h('a',{href:'aula.html?a=cic13'},'O sacramento da Penitência no Catecismo')))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Exame')),
     E.grupos.map(g=>h('details',{class:'card',style:'margin-bottom:10px'},h('summary',null,g.t),
       h('div',{class:'dentro exame-q'},g.q.map(q=>h('label',null,h('input',{type:'checkbox','data-q':q,onchange:resumo}),h('span',null,q))),
-        h('p',{class:'aviso'},h('a',{href:'aula.html?a='+g.ref},'Estudar no Catecismo ›')))))),
+        h('p',{class:'aviso'},h('a',{href:'aula.html?a='+g.ref},'Estudar no Catecismo')))))),
   marcados,
   h('p',{class:'fonte'},'Perguntas escritas pelo Tolle Lege a partir dos mandamentos, como o Catecismo os explica.'));
 })();

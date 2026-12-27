@@ -19,15 +19,15 @@ function salvar(){gravar('ac-plano',est);}
 const feitos=Object.keys(est.feitos).length;
 function linhaDia(i){const d=new Date(deIso(est.inicio)); d.setDate(d.getDate()+i);
   const cb=h('input',{type:'checkbox',checked:!!est.feitos[i],'aria-label':'Dia '+(i+1)+' lido',onchange:e=>{if(e.target.checked) est.feitos[i]=1; else delete est.feitos[i]; salvar(); cont.textContent=Object.keys(est.feitos).length+' de '+P.dias+' dias lidos';}});
-  return h('li',{class:i===hojeIdx?'plano-hoje':null},h('label',null,cb,' ',h('b',null,'Dia '+(i+1)),h('span',{class:'aviso'},' · '+d.getDate()+' '+MESES[d.getMonth()].slice(0,3)+' · ')),rotulo(dias[i]));}
+  return h('li',{class:i===hojeIdx?'plano-hoje':null},h('label',null,cb,' ',h('b',null,'Dia '+(i+1)),h('span',{class:'aviso'},', '+d.getDate()+' '+MESES[d.getMonth()].slice(0,3)+': ')),rotulo(dias[i]));}
 const cont=h('span',null,feitos+' de '+P.dias+' dias lidos');
 const sel=h('select',{'aria-label':'Plano'},Object.entries(PLANOS).map(([k,p])=>h('option',{value:k,selected:k===est.plano},p.nome)));
 const dataIni=h('input',{type:'date',value:est.inicio,'aria-label':'Data de início'});
 const hojeDia=hojeIdx>=0&&hojeIdx<P.dias? hojeIdx : null;
 montar(app,topo([['Início','index.html'],['Bíblia','biblia.html'],['Plano de leitura']]),
   h('h1',null,'Plano de leitura'),
-  h('p',{class:'sub'},P.nome+' · '+P.lista.length+' capítulos'),
-  h('div',{class:'card hoje'},h('div',null,h('div',{class:'secnome',style:'margin-top:0'},hojeDia!=null?'Leitura de hoje · dia '+(hojeDia+1):'Plano fora do período'),
+  h('p',{class:'sub'},P.nome+', '+P.lista.length+' capítulos'),
+  h('div',{class:'card hoje'},h('div',null,h('div',{class:'secnome',style:'margin-top:0'},hojeDia!=null?'Leitura de hoje, dia '+(hojeDia+1):'Plano fora do período'),
     hojeDia!=null? h('div',{class:'data'},rotulo(dias[hojeDia])) : h('p',null,'Escolha uma nova data de início abaixo.'),
     h('p',null,cont))),
   h('div',{class:'card'},h('div',{class:'ferr'},h('label',null,'Plano ',sel),h('label',null,'Começo em ',dataIni),

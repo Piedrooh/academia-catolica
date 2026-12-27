@@ -11,7 +11,7 @@ const corpo=h('div',null,h('p',{class:'aviso'},'Carregando…'));
 const ant=new Date(2024,mm-1,dd-1), pro=new Date(2024,mm-1,dd+1);
 const ch=d=>chave(d.getMonth()+1,d.getDate()), dt=d=>d.getDate()+' de '+MESES[d.getMonth()];
 montar(app,topo([['Início','index.html'],['Santo do dia','santo.html?d='+k],[s.nome.split(',')[0]]]),
-  h('div',{class:'par'},dia+(s.epoca?' · '+s.epoca:'')),
+  h('div',{class:'par'},dia+(s.epoca?', '+s.epoca:'')),
   h('h1',null,s.nome),
   S[k].length>1? h('p',{class:'sub'},'Também neste dia: ',S[k].map((o,j)=>j===i?null:h('a',{href:'santo-vida.html?id='+k+'-'+j,style:'margin-right:10px'},o.nome))):null,
   corpo,

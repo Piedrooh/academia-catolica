@@ -78,7 +78,7 @@ function desenharLista(){
     h('div',{class:'card',style:'margin-top:12px'},h('h3',null,'Encerramento'),h('p',{class:'aviso'},'Agradecimento, Salve-Rainha e Sinal da Cruz.')));
 }
 function trocarM(k){mk=k; P=passos(); at=0; cont=0; for(const x in abasM) abasM[x].setAttribute('aria-selected',String(x===k));
-  history.replaceState(null,'','terco.html?m='+k); titulo.textContent=M[k].nome; dias.textContent='Rezados '+(M[k].dias?'na '+M[k].dias:'')+(k===doDia?' · os de hoje':''); desenhar(); desenharLista();}
+  history.replaceState(null,'','terco.html?m='+k); titulo.textContent=M[k].nome; dias.textContent='Rezados '+(M[k].dias?'na '+M[k].dias:'')+(k===doDia?', os de hoje':''); desenhar(); desenharLista();}
 function modo(v){palco.hidden=v!=='guiado'; lista.hidden=v==='guiado'; for(const x in abasV) abasV[x].setAttribute('aria-selected',String(x===v));}
 const titulo=h('h1',null,M[mk].nome), dias=h('p',{class:'sub'});
 montar(app,topo([['Início','index.html'],['Orações','oracoes.html'],['Terço']]),

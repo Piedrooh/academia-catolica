@@ -5,7 +5,7 @@ const livro=L.find(b=>b.c===q.get('l'));
 const fonte=()=>h('p',{class:'fonte'},window.BIBLIA_CREDITO,' ',h('a',{href:'https://tomaele.com.br',target:'_blank',rel:'noopener'},'tomaele.com.br'));
 function indice(){
   const ult=ler('ac-biblia-ult',null);
-  const ir=()=>{const v=document.getElementById('ref').value; const u=window.REF.url(v); if(u) location.href=u; else document.getElementById('msg').textContent='Não reconheci essa referência. Exemplos: Jo 3,16 · Gn 1 · Sl 22';};
+  const ir=()=>{const v=document.getElementById('ref').value; const u=window.REF.url(v); if(u) location.href=u; else document.getElementById('msg').textContent='Não reconheci essa referência. Exemplos: Jo 3,16, Gn 1 ou Sl 22';};
   window.AC.montar(app,topo([['Início','index.html'],['Bíblia']]),
     h('h1',null,'Bíblia Sagrada'),
     h('p',{class:'sub'},'Os 73 livros, na tradução católica do Padre Antônio Pereira de Figueiredo'),
@@ -35,7 +35,7 @@ async function capitulo(){
     c<livro.caps?h('a',{class:'btn leve',href:'biblia.html?l='+livro.c+'&c='+(c+1)},'Cap. '+(c+1)+' ›'):h('span'));
   window.AC.montar(app,topo([['Início','index.html'],['Bíblia','biblia.html'],[livro.n+' '+c]]),
     h('h1',null,livro.n+' '+c),
-    h('p',{class:'sub'},livro.g+(livro.c==='PSA'?' · numeração da Vulgata':'')),
+    h('p',{class:'sub'},livro.g+(livro.c==='PSA'?', com a numeração da Vulgata':'')),
     h('div',{class:'ferr',style:'margin:12px 0'},h('span',null,'Letra'),
       h('button',{class:'btn leve',onclick:()=>tamanho(-1)},'A−'),h('button',{class:'btn leve',onclick:()=>tamanho(1)},'A+')),
     nav(),corpo,nav(),fonte());

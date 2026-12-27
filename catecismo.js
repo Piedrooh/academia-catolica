@@ -19,14 +19,14 @@ function porOrdem(){return C.partes.map(p=>{
           h('a',{class:'card mod'+(P[a.id]?' feito':''),href:'aula.html?a='+a.id},
             h('span',{class:'num'},P[a.id]?'✓':a.n),
             h('div',null,a.rotulo?h('div',{class:'rot'},a.rotulo):null,h('div',{class:'tit'},a.titulo),
-              h('div',{class:'meta'},'§'+a.ini+' a §'+a.fim+' · '+(a.itens.length>1?a.itens.length+' partes':'1 parte'))))))]));
+              h('div',{class:'meta'},'§'+a.ini+' a §'+a.fim+', '+(a.itens.length>1?a.itens.length+' partes':'1 parte'))))))]));
   });}
 function porTema(){return (window.CIC_TEMAS||[]).map(g=>h('section',{class:'parte'},
     h('header',null,h('h2',{class:'com-ic'},h('span',{class:'hi',html:window.AC.ic(g.ic)}),g.grupo)),
     h('div',{class:'temas'},g.temas.map(t=>h('div',{class:'card tema'},
       h('h3',null,t.t),h('p',{class:'aviso'},t.d),
       h('ul',{class:'leituras'},t.f.map(([ini,fim])=>{const it=itens.find(i=>ini>=i.ini&&ini<=i.fim), a=it?it.aula:todas[0];
-        return h('li',null,h('b',null,'§'+ini+' a §'+fim),h('a',{href:'aula.html?a='+a.id+'&p='+ini},'Aula '+a.n+' · '+(it?it.titulo.replace(/^((Artigo|Parágrafo|Introdução)[^·]*·\s*)+/,''):a.titulo)));})))))));}
+        return h('li',null,h('b',null,'§'+ini+' a §'+fim),h('a',{href:'aula.html?a='+a.id+'&p='+ini},'Aula '+a.n+': '+(it?it.titulo.replace(/^((Artigo|Parágrafo|Introdução)[^·]*·\s*)+/,''):a.titulo)));})))))));}
 const botoes={};
 function ver(m){modo=m; caixa.textContent=''; window.AC.montar(caixa,m==='tema'?porTema():porOrdem());
   for(const k in botoes) botoes[k].setAttribute('aria-selected',String(k===m));

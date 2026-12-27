@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://piedrooh.github.io/academia-catolica/sitemap.xml

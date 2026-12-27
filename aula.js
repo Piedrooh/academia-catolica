@@ -36,8 +36,8 @@ function textoLinks(){
     h('div',{class:'card'},h('p',{style:'margin-top:0'},'O texto oficial e completo do Catecismo abre no site da Santa Sé, numa aba nova. Cada parte abaixo leva direto ao começo dela.'),
       par? h('p',{class:'aviso'},'Você procurou o §'+par+'. Ele está na parte marcada; na página, role até o número '+par+'.'):null,
       h('ul',{class:'leituras'},A.itens.map(it=>h('li',{class:it===itemAtual&&par?'plano-hoje':null},h('b',null,'§'+it.ini+' a §'+it.fim),
-        h('a',{href:it.url,target:'_blank',rel:'noopener'},it.titulo+' ›')))),
-      h('p',null,h('a',{class:'btn',href:A.url,target:'_blank',rel:'noopener'},'Abrir o capítulo inteiro ›'))),
+        h('a',{href:it.url,target:'_blank',rel:'noopener'},it.titulo)))),
+      h('p',null,h('a',{class:'btn',href:A.url,target:'_blank',rel:'noopener'},'Abrir o capítulo inteiro'))),
     M? h('div',{class:'card',style:'margin-top:14px;border-left:5px solid var(--gold)'},
       h('h3',{style:'margin-top:0'},'Tem o texto do Catecismo em arquivo?'),
       h('p',{class:'aviso'},'Abra aqui o seu arquivo de texto (.txt) e o Catecismo aparece nesta aba, parágrafo por parágrafo, em todas as aulas. O arquivo fica guardado só neste aparelho e não vai para o site.'),
@@ -50,7 +50,7 @@ function textoNativo(d){
       h('p',{class:'aviso',style:'margin:0 0 8px'},'Texto do seu arquivo ('+d.nome+'), guardado só neste aparelho.'+(faltam.length?' Faltam no arquivo: §'+faltam.join(', §')+'.':'')),
       h('div',{class:'ferr'},seletor('Trocar arquivo','btn leve'),
         h('button',{class:'btn leve',onclick:async()=>{ if(!confirm('Tirar o arquivo deste aparelho?')) return; await M.apagar(); desenharTexto(); }},'Remover'),
-        h('a',{href:A.url,target:'_blank',rel:'noopener'},'Texto no site da Santa Sé ›'))),
+        h('a',{href:A.url,target:'_blank',rel:'noopener'},'Texto no site da Santa Sé'))),
     A.itens.map(it=>h('section',{class:'parte'},
       h('header',null,h('h2',null,limpo(it.titulo)),h('span',null,'§'+it.ini+' a §'+it.fim)),
       h('div',{class:'card texto-cic'},Array.from({length:it.fim-it.ini+1},(_,k)=>it.ini+k).map(n=>{const p=d.pars[n];
@@ -74,7 +74,7 @@ const painelEstudo=h('div',null,A.itens.map(it=>h('article',{class:'card art'},
   h('p',null,it.resumo),
   h('ul',null,it.pontos.map(x=>h('li',null,x))),
   h('div',{class:'bib'},h('span',{class:'tag'},'Na Bíblia:'),it.biblia.map(b=>{const u=window.REF&&window.REF.url(b); return u?h('a',{class:'tag',href:u,target:'_blank'},b):h('span',{class:'tag'},b);})),
-  h('p',{style:'margin:12px 0 0'},h('a',{href:it.url,target:'_blank',rel:'noopener'},'Ler esta parte no texto oficial ›')))));
+  h('p',{style:'margin:12px 0 0'},h('a',{href:it.url,target:'_blank',rel:'noopener'},'Ler esta parte no texto oficial')))));
 const ta=h('textarea',{placeholder:'Escreva aqui o que você aprendeu, dúvidas e propósitos. Fica salvo só neste aparelho.'},notas[A.id]||'');
 let tm; ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const n=ler('ac-notas',{}); if(ta.value.trim()) n[A.id]=ta.value; else delete n[A.id]; gravar('ac-notas',n);},400);});
 const painelRev=h('div',null,h('div',{class:'card'},h('h3',null,'Perguntas para revisar'),
@@ -87,9 +87,9 @@ const concl=h('button',{class:'btn'+(feitas[A.id]?' leve':''),onclick:()=>{const
   feitas[A.id]?'Aula concluída ✓':'Marcar como concluída');
 const ant=todas[i-1], prox=todas[i+1];
 window.AC.montar(app,topo([['Início','index.html'],['Catecismo','catecismo.html'],['Aula '+A.n]]),
-  h('div',{class:'secnome',style:'margin-top:0'},A.parte.nome+' · '+A.parte.sub+(A.secao?' · '+A.secao.split(' · ')[0]:'')),
+  h('div',{class:'secnome',style:'margin-top:0'},A.parte.nome+': '+A.parte.sub+(A.secao?', '+A.secao.split(' · ')[0]:'')),
   h('h1',null,(A.rotulo?A.rotulo+': ':'')+A.titulo),
-  h('p',{class:'sub'},'Aula '+A.n+' de '+todas.length+' · §'+A.ini+' a §'+A.fim+' · '+A.itens.length+(A.itens.length>1?' partes':' parte')),
+  h('p',{class:'sub'},'Aula '+A.n+' de '+todas.length+', do §'+A.ini+' ao §'+A.fim+', em '+A.itens.length+(A.itens.length>1?' partes':' parte')),
   h('div',{class:'abas',role:'tablist'},[['estudo','Guia de estudo'],['texto','Texto oficial'],['revisao','Revisão e caderno']].map(([k,t])=>botoes[k]=h('button',{role:'tab',onclick:()=>mostrar(k)},t))),
   painelEstudo,painelTexto,painelRev,
   h('div',{class:'rodape-aula'},

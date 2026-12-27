@@ -1,7 +1,7 @@
 (function(){'use strict';
 const {h,topo,dataLonga,progCIC}=window.AC, I=window.AC.ic, app=document.getElementById('app');
-const total=window.CIC.partes.reduce((n,p)=>n+p.aulas.length,0), feitas=Object.keys(progCIC()).length;
-const d=new Date(), L=window.LITURGIA.dia(d), k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), st=(window.SANTOS[k]||[{}])[0];
+const total=window.INICIO.aulas, feitas=Object.keys(progCIC()).length;
+const d=new Date(), L=window.LITURGIA.dia(d), k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), st={nome:(window.INICIO.santos[k]||[''])[0]};
 const mist=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'][d.getDay()];
 const EV={MAT:'São Mateus',MRK:'São Marcos',LUK:'São Lucas',JHN:'São João'};
 const ev=L.leituras.evangelho, seg=window.REF.segmentos?window.REF.segmentos(ev):null, evang=(seg&&EV[seg.livro])||'';
@@ -12,26 +12,26 @@ window.REF.texto(ev).then(t=>{texto.textContent=''; const p=h('p',{class:'cap'})
   .catch(()=>{texto.textContent='Não consegui carregar o texto agora.';});
 const abrir=h('button',{class:'btn','aria-expanded':'false'},'Ler o Evangelho completo');
 const caixa=h('section',{class:'card ev'},
-  h('div',{class:'ev-cab'},h('span',{class:'ev-ic',html:I('gospel')}),h('div',null,h('div',{class:'rot'},'Evangelho do dia'),h('div',{class:'ev-ref'},(evang?'Segundo '+evang+' · ':'')+ev))),
+  h('div',{class:'ev-cab'},h('span',{class:'ev-ic',html:I('gospel')}),h('div',null,h('div',{class:'rot'},'Evangelho do dia'),h('div',{class:'ev-ref'},(evang?'Segundo '+evang+', ':'')+ev))),
   texto,h('div',{class:'ev-pe'},abrir,h('a',{href:'evangelho.html'},'Todas as leituras da Missa')));
 abrir.onclick=()=>{const a=caixa.classList.toggle('aberto'); abrir.setAttribute('aria-expanded',String(a)); abrir.textContent=a?'Fechar':'Ler o Evangelho completo';};
-/* seções */
-const S=[['Catecismo','catecismo.html','bible-1',feitas?feitas+' de '+total+' aulas':total+' aulas',true],['Bíblia Sagrada','biblia.html','bible-2','73 livros'],['Orações','oracoes.html','praying-hands','do dia a dia'],['Santo Terço','terco.html','rosary','passo a passo'],
- ['Santa Missa','missa.html','chalice','atual e tradicional'],['Liturgia','liturgia.html','liturgical-calendar','o ano da Igreja'],['Exame de consciência','exame.html','confessional','para a confissão'],['Santos','santo.html','saint','santo do dia e do aniversário'],
- ['Compêndio','compendio.html','commandments','160 perguntas'],['Vaticano II','vaticano2.html','church-1','16 documentos'],['Doutrina Social','doutrina-social.html','heart','capítulo por capítulo'],['Direito Canônico','direito-canonico.html','scroll','7 livros'],
- ['Plano de leitura','plano.html','reading-1','3 planos'],['Papas','papas.html','st-peter','267 papas'],['Visitas virtuais','visitas.html','window-1','Roma em 360°'],['Meu caderno','caderno.html','reading-2','suas notas']];
+/* seções em quatro grupos, como o índice de um livro */
+const G=[['Estudar',[['Catecismo','catecismo.html','bible-1',feitas?feitas+' de '+total+' aulas estudadas':total+' aulas, uma por capítulo'],['Bíblia Sagrada','biblia.html','bible-2','os 73 livros'],['Plano de leitura','plano.html','reading-1','a Bíblia em um ano'],['Compêndio','compendio.html','commandments','160 perguntas para treinar'],['Meu caderno','caderno.html','reading-2','as suas anotações']]],
+ ['Rezar',[['Orações','oracoes.html','praying-hands','as do dia a dia'],['Santo Terço','terco.html','rosary','conta por conta'],['Exame de consciência','exame.html','confessional','para a confissão'],['Santos','santo.html','saint','do dia e do seu aniversário']]],
+ ['Liturgia',[['Santa Missa','missa.html','chalice','cada parte, na forma atual e na tradicional'],['Calendário litúrgico','liturgia.html','liturgical-calendar','tempos, cores e festas'],['Leituras do dia','evangelho.html','gospel','todas as leituras da Missa']]],
+ ['Igreja',[['Vaticano II','vaticano2.html','church-1','os 16 documentos'],['Doutrina Social','doutrina-social.html','heart','capítulo por capítulo'],['Direito Canônico','direito-canonico.html','scroll','os sete livros do Código'],['Papas','papas.html','st-peter','267 papas e seus documentos'],['Visitas virtuais','visitas.html','window-1','Roma em 360 graus']]]];
 window.AC.montar(app,topo(),
   h('section',{class:'hero'},h('div',{class:'hero-in'},
     h('div',{class:'data'},dataLonga(d)),h('h1',null,L.celebracao.nome),
-    h('div',{class:'linha'},(L.celebracao.grauNome?L.celebracao.grauNome+' · ':'')+L.tempoNome),
+    h('div',{class:'linha'},(L.celebracao.grauNome?L.celebracao.grauNome+', ':'')+L.tempoNome),
     h('div',{class:'hero-orn','aria-hidden':'true'},'✠'))),
   caixa,
   h('div',{class:'dupla'},
-    h('a',{class:'card tile',href:'santo-vida.html?id='+k+'-0'},h('span',{class:'t-ic',html:I('saint')}),h('div',null,h('div',{class:'rot'},'Santo do dia'),h('div',{class:'t-v'},st.nome||''),h('div',{class:'t-m'},'Vida, palavras e oração ›'))),
-    h('a',{class:'card tile',href:'terco.html?m='+mist},h('span',{class:'t-ic',html:I('rosary')}),h('div',null,h('div',{class:'rot'},'Terço de hoje'),h('div',{class:'t-v'},'Mistérios '+mist),h('div',{class:'t-m'},'Rezar conta por conta ›')))),
-  h('h2',{class:'sec-tit'},'Para estudar e rezar'),
-  h('div',{class:'secoes'},S.map(([t,u,i,q,barra])=>h('a',{class:'card secao',href:u},h('span',{class:'s-ic',html:I(i)}),h('span',{class:'s-t'},t),h('span',{class:'s-q'},q),
-    barra&&feitas?h('div',{class:'barra'},h('i',{style:'width:'+Math.round(feitas/total*100)+'%'})):null))),
+    h('a',{class:'card tile',href:'santo-vida.html?id='+k+'-0'},h('span',{class:'t-ic',html:I('saint')}),h('div',null,h('div',{class:'rot'},'Santo do dia'),h('div',{class:'t-v'},st.nome||''),h('div',{class:'t-m'},'Vida, palavras e oração'))),
+    h('a',{class:'card tile',href:'terco.html?m='+mist},h('span',{class:'t-ic',html:I('rosary')}),h('div',null,h('div',{class:'rot'},'Terço de hoje'),h('div',{class:'t-v'},'Mistérios '+mist),h('div',{class:'t-m'},'Rezar conta por conta')))),
+  h('div',{class:'indice'},G.map(([g,itens])=>h('section',{class:'card grupo'},h('h2',null,g),
+    h('ul',null,itens.map(([t,u,i,q])=>h('li',null,h('a',{href:u},h('span',{class:'g-ic',html:I(i)}),h('span',null,h('span',{class:'g-t'},t),h('span',{class:'g-q'},q)))))),
+    g==='Estudar'&&feitas?h('div',{class:'barra','aria-label':feitas+' de '+total+' aulas estudadas'},h('i',{style:'width:'+Math.round(feitas/total*100)+'%'})):null))),
   window.AC.instalado()?null:h('div',{class:'card app-card'},
     h('div',null,h('h3',{style:'margin:0'},'Leve o Tolle Lege no celular'),
       h('p',{class:'aviso',style:'margin:4px 0 0'},'Instale como aplicativo: abre pelo ícone na tela inicial e funciona sem internet.')),

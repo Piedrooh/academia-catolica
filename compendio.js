@@ -16,18 +16,18 @@ function pergunta(){area.textContent=''; const E=estado, Q=E.lista[E.i];
   const botoes=ops.map(o=>h('button',{class:'opcao',onclick:()=>{if(fb.childNodes.length) return; const ok=o.i===Q.c; if(ok)E.acertos++;
       botoes.forEach((b,j)=>{b.disabled=true; if(ops[j].i===Q.c) b.classList.add('certa'); else if(b===botoes[ops.indexOf(o)]) b.classList.add('errada');});
       fb.append(h('p',{class:'aviso'},(ok?'Certo! ':'Não foi dessa vez. ')+Q.e,' ',Q.cic?linkCIC(Q.cic):''),h('button',{class:'btn',onclick:()=>{E.i++; pergunta();}},E.i+1<E.lista.length?'Próxima':'Ver resultado'));}},o.t));
-  area.append(h('div',{class:'card'},h('div',{class:'secnome',style:'margin-top:0'},Q.parte+' · pergunta '+(E.i+1)+' de '+E.lista.length+' · '+E.acertos+' certas'),
+  area.append(h('div',{class:'card'},h('div',{class:'secnome',style:'margin-top:0'},Q.parte+', pergunta '+(E.i+1)+' de '+E.lista.length+', '+E.acertos+' certas'),
     h('h3',{style:'margin:6px 0 12px'},Q.p),h('div',{class:'opcoes'},botoes),fb));
 }
 function inicio(){area.textContent='';
   area.append(h('div',{class:'grade'},[...partes,'todas'].map(p=>h('div',{class:'card'},h('h3',null,p==='todas'?'Todas as partes':p),
-    h('p',{class:'aviso'},(p==='todas'?C.quiz.length:C.quiz.filter(x=>x.parte===p).length)+' perguntas'+(melhor[p]!=null?' · seu melhor: '+melhor[p]+'%':'')),
+    h('p',{class:'aviso'},(p==='todas'?C.quiz.length:C.quiz.filter(x=>x.parte===p).length)+' perguntas'+(melhor[p]!=null?', seu melhor: '+melhor[p]+'%':'')),
     h('div',{class:'ferr'},h('button',{class:'btn',onclick:()=>iniciar(p,10)},'10 perguntas'),h('button',{class:'btn leve',onclick:()=>iniciar(p,p==='todas'?40:20)},p==='todas'?'40':'20'))))));}
 montar(app,topo([['Início','index.html'],['Compêndio em perguntas']]),
   h('h1',null,'Compêndio em perguntas'),
   h('p',{class:'sub'},'Revise o Catecismo com perguntas e respostas'),
   h('div',{class:'card',style:'margin-top:16px'},h('p',null,'O Compêndio do Catecismo, publicado em 2005, resume a fé em 598 perguntas e respostas curtas. Aqui você pode ler o texto oficial e treinar com um quiz de '+C.quiz.length+' perguntas, com a explicação e a aula do Catecismo de cada resposta.'),
-    h('div',{class:'ferr'},h('a',{class:'btn leve',href:C.url,target:'_blank',rel:'noopener'},'Ler o Compêndio oficial ›')),
+    h('div',{class:'ferr'},h('a',{class:'btn leve',href:C.url,target:'_blank',rel:'noopener'},'Ler o Compêndio oficial')),
     h('ul',{class:'leituras'},C.partes.filter(p=>p.perguntas_n).map(p=>h('li',null,h('b',null,'Perguntas '+p.perguntas_n),p.titulo)))),
   h('h2',null,'Quiz'),area,
   h('p',{class:'fonte'},'Texto oficial do Compêndio no site da Santa Sé (vatican.va). Perguntas do quiz escritas pelo Tolle Lege.'));
