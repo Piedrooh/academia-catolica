@@ -1,0 +1,38 @@
+/* C: livro de horas, luz do dia, três cores só */
+:root{--papel:#faf6ee;--tinta:#1b1712;--rubrica:#b0261c}
+body{background:#ece6da;color:var(--tinta)}
+.tela{background:var(--papel)}
+.topo{display:flex;justify-content:space-between;align-items:baseline;padding:18px 22px 0}
+.marca{font:700 14px 'Cinzel';letter-spacing:4px}
+.marca em{color:var(--rubrica);font-style:normal}
+.topo span{font:italic 400 15px 'EB Garamond';opacity:.6}
+/* os dias são páginas: desliza para o lado como num livro */
+.dias{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.pag{flex:0 0 100%;scroll-snap-align:start;padding:18px 22px 10px}
+.num{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--tinta);padding-bottom:12px}
+.num b{font:600 128px/.78 'Cormorant';letter-spacing:-4px}
+.num div{padding-bottom:8px;font-size:16px;line-height:1.3}
+.num div i{display:block;color:var(--rubrica)}
+.pag h1{font:600 33px/1.05 'Cormorant';margin:16px 0 6px}
+.pag .tempo{font-style:italic;font-size:16px;opacity:.7}
+.dica{display:flex;justify-content:space-between;font:italic 400 14px 'EB Garamond';opacity:.55;padding:6px 22px 0}
+main{padding:6px 22px 30px}
+.sec{border-top:1px solid var(--tinta);padding:14px 0 18px}
+.sec .r{font:italic 400 15px 'EB Garamond';color:var(--rubrica)}
+.sec h2{font:600 24px/1.1 'Cormorant';margin:2px 0 8px}
+.sec p{font-size:18px;line-height:1.5;margin:0;columns:1}
+.sec p::first-letter{float:left;font:600 58px/.8 'Cormorant';color:var(--rubrica);margin:6px 8px 0 0}
+.sec .mais{display:inline-block;margin-top:12px;font:600 16px 'EB Garamond';color:var(--rubrica)}
+.duas{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinta)}
+.duas a{padding:14px 0 18px}.duas a+a{border-left:1px solid var(--tinta);padding-left:14px}
+.duas b{display:block;font:600 20px/1.1 'Cormorant';margin-top:2px}
+.duas .r{font:italic 400 15px 'EB Garamond';color:var(--rubrica)}
+.indice{border-top:3px double var(--tinta);margin-top:6px;padding-top:6px}
+.indice a{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:10px 0;border-bottom:1px dotted rgba(27,23,18,.35);font-size:19px}
+.indice a i{font-size:15px;opacity:.6}
+.indice h3{font:italic 600 21px 'Cormorant';color:var(--rubrica);margin:18px 0 2px}
+footer{padding:28px 22px 80px;border-top:1px solid var(--tinta);margin:0 22px}
+.wordmark{font:600 92px/.8 'Cormorant';letter-spacing:-3px}
+.wordmark em{color:var(--rubrica);font-style:italic}
+footer p{display:flex;justify-content:space-between;font-size:15px;opacity:.7}
