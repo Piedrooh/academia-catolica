@@ -233,7 +233,8 @@ blockquote.frase footer{margin-top:6px;color:var(--ink2);font-size:15px}
   .wrap{padding-left:14px;padding-right:14px}
   .btn{min-height:44px}
   .dianav{flex-wrap:wrap;gap:8px}
-  .app-card{flex-direction:column;align-items:flex-start}
+  .card.app-card{flex-direction:column;align-items:flex-start}
+  html,body{overflow-x:clip}
 }
 .app-card{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0 0 18px;border-left:5px solid var(--gold)}
 .voltar{background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:30px;line-height:1;color:var(--wine);margin-right:6px}
