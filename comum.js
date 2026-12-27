@@ -5,7 +5,7 @@
 (function(){try{const q=new URLSearchParams(location.search).get('padrao');
   if(q==='1') localStorage.setItem('ac-padrao','1'); else if(q==='0') localStorage.removeItem('ac-padrao');
   if(localStorage.getItem('ac-padrao')!=='1') return;
-  const l=document.querySelector('link[rel=stylesheet][href^="estilo.css"]'); if(l) l.href='estilo-padrao.css?v=1';
+  const l=document.querySelector('link[rel=stylesheet][href^="estilo.css"]'); if(l) l.href='estilo-padrao.css?v=2';
   document.documentElement.classList.add('padrao');
   addEventListener('DOMContentLoaded',()=>{const b=document.createElement('a');b.href='?padrao=0';b.className='selo-padrao';b.textContent='Prévia do padrão novo · sair';document.body.append(b);});
 }catch(e){}})();

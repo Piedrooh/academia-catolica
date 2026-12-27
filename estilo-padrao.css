@@ -447,4 +447,5 @@ h1,h2,h3,h4{line-height:1.2}
 button,.btn,select,input[type=text],input[type=search],input[type=date],.ferr button,.abas button{min-height:var(--alvo)}
 a.tag{display:inline-flex;align-items:center;min-height:32px}
 .texto-pagina,.ev-texto,.par-cic,.oracao-texto{max-width:68ch}
-.selo-padrao{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:9999;background:var(--accent);color:var(--surface2);font-size:14px;padding:4px 12px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.selo-padrao{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;background:var(--accent);color:var(--surface2);font-size:14px;padding:4px 12px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+@media (max-width:760px){.selo-padrao{bottom:calc(88px + env(safe-area-inset-bottom))}}
