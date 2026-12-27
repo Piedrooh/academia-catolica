@@ -22,7 +22,7 @@ const painelEstudo=h('div',null,A.itens.map(it=>h('article',{class:'card art'},
   h('h3',null,h('a',{href:'#',onclick:e=>{e.preventDefault();abrir(it);mostrar('texto');}},it.titulo)),
   h('p',null,it.resumo),
   h('ul',null,it.pontos.map(x=>h('li',null,x))),
-  h('div',{class:'bib'},h('span',{class:'tag'},'Na Bíblia:'),it.biblia.map(b=>h('span',{class:'tag'},b))),
+  h('div',{class:'bib'},h('span',{class:'tag'},'Na Bíblia:'),it.biblia.map(b=>{const u=window.REF&&window.REF.url(b); return u?h('a',{class:'tag',href:u,target:'_blank'},b):h('span',{class:'tag'},b);})),
   h('p',{style:'margin:12px 0 0'},h('a',{href:'#',onclick:e=>{e.preventDefault();abrir(it);mostrar('texto');}},'Ler esta parte no Catecismo ›')))));
 const ta=h('textarea',{placeholder:'Escreva aqui o que você aprendeu, dúvidas e propósitos. Fica salvo só neste aparelho.'},notas[A.id]||'');
 let tm; ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const n=ler('ac-notas',{}); if(ta.value.trim()) n[A.id]=ta.value; else delete n[A.id]; gravar('ac-notas',n);},400);});

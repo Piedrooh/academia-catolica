@@ -102,3 +102,14 @@ textarea{width:100%;min-height:180px;font:inherit;font-size:17px;padding:12px;bo
 .nota-item{margin-bottom:12px}
 .nota-item pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
 @media (max-width:640px){h1{font-size:32px}.marca b{font-size:24px}.leitor iframe{height:72vh}body{font-size:17px}}
+/* bíblia */
+.livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.livro{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--gold2);border-radius:10px;padding:8px 10px}
+.livro b{font-family:var(--disp);color:var(--wine);min-width:34px}
+.livro:hover{border-color:var(--gold3)}
+.texto-biblico{line-height:1.75;padding:22px 24px}
+.texto-biblico sup{font-family:var(--disp);font-weight:700;color:var(--gold3);font-size:.7em}
+.vers.marcado{background:#f2e3b3;border-radius:4px;box-shadow:0 0 0 3px #f2e3b3}
+select{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+a.tag{text-decoration:none;color:var(--wine)}
+a.tag:hover{border-color:var(--gold3)}
