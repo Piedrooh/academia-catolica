@@ -265,7 +265,7 @@ body.menu-aberto{overflow:hidden}
   .barra-baixo a,.barra-baixo button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:56px;font-family:var(--roman);font-size:11px;letter-spacing:.8px;color:var(--ink2);text-decoration:none;background:none;border:0}
   .barra-baixo span{display:block;width:25px;height:25px}
   .barra-baixo .ativo{color:var(--accent)}
-  .top .marca small{display:none}
+  .top .marca small{font-size:13px;margin-top:2px}
   .marca b{font-size:17px;letter-spacing:1.8px}
   h1{font-size:27px}h2,.parte header h2{font-size:21px}.hero h1{font-size:28px}
   .dupla{grid-template-columns:1fr}.secoes{grid-template-columns:1fr 1fr}
