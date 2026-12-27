@@ -75,7 +75,7 @@ function buscar(){
   if(!temArquivo) blocos.push(h('p',{class:'aviso'},'A busca no texto completo, parágrafo por parágrafo, aparece depois que você abre o seu arquivo do Catecismo em qualquer aula, na aba Texto oficial.'));
   window.AC.montar(resultados,blocos);
 }
-const campo=h('input',{type:'search',id:'busca',placeholder:'Procurar uma palavra, por exemplo: aborto',autocomplete:'off',enterkeyhint:'search',
+const campo=h('input',{type:'search',id:'busca',placeholder:'Procurar uma palavra, por exemplo: Jesus',autocomplete:'off',enterkeyhint:'search',
   oninput:()=>{clearTimeout(tBusca); tBusca=setTimeout(buscar,220);},onkeydown:e=>{if(e.key==='Enter'){clearTimeout(tBusca); buscar(); campo.blur();}}});
 const limpar=h('button',{class:'btn leve',type:'button','aria-label':'Limpar a busca',onclick:()=>{campo.value=''; buscar(); campo.focus();}},'Limpar');
 const buscaEl=h('div',{class:'busca',role:'search'},h('label',{for:'busca',class:'busca-rot'},'Procurar no Catecismo'),h('div',{class:'busca-linha'},campo,limpar));
