@@ -85,7 +85,7 @@ function topo(migalhas){
   pintar();
   const t=h('header',{class:'top'},
     voltar,palitos,
-    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Tolle Lege</b><small>Toma e Lê: Biblioteca Católica</small></span>'}),modo);
+    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Tolle Lege</b><small>Biblioteca Católica</small></span>'}),modo);
   const w=document.createDocumentFragment(); w.append(t);
   if(migalhas) w.append(h('nav',{class:'migalha','aria-label':'Caminho'}, migalhas.map((m,i)=>[i?' › ':'', m[1]? h('a',{href:m[1]},m[0]) : m[0]])));
   return w;
