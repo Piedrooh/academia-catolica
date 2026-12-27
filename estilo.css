@@ -220,3 +220,24 @@ blockquote.frase footer{margin-top:6px;color:var(--ink2);font-size:15px}
 .par-cic .rel a{margin-right:8px}
 .par-cic.alvo{background:#fff6dc;outline:2px solid var(--gold);border-radius:8px;padding:6px 10px}
 .texto-cic .secnome{margin:18px 0 8px}
+/* v8: celular e app */
+.barra-baixo{display:none}
+@media (max-width:760px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .barra-baixo{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(#f7eed8,#ead9ad);border-top:1px solid var(--gold);box-shadow:0 -4px 14px rgba(60,40,10,.12);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .barra-baixo a,.barra-baixo button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;min-height:56px;font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:.3px;color:var(--ink2);text-decoration:none;background:none;border:0;border-radius:10px}
+  .barra-baixo span{display:block;width:26px;height:26px}
+  .barra-baixo svg{width:26px;height:26px}
+  .barra-baixo .ativo{color:var(--wine);background:rgba(255,255,255,.55)}
+  .top .marca small{display:none}
+  .wrap{padding-left:14px;padding-right:14px}
+  .btn{min-height:44px}
+  .dianav{flex-wrap:wrap;gap:8px}
+  .app-card{flex-direction:column;align-items:flex-start}
+}
+.app-card{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0 0 18px;border-left:5px solid var(--gold)}
+.voltar{background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:30px;line-height:1;color:var(--wine);margin-right:6px}
+.gaveta-app{width:100%;margin-top:10px}
+.modal-fundo{position:fixed;inset:0;background:rgba(30,20,5,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{max-width:440px;width:100%}
+@media (display-mode: standalone){.top{padding-top:calc(10px + env(safe-area-inset-top))}}
