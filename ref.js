@@ -27,3 +27,40 @@ function parse(r){
 function url(r){const p=typeof r==='string'?parse(r):r; if(!p) return null; return 'biblia.html?l='+p.livro+'&c='+p.cap+(p.v?'&v='+p.v+(p.v2?'-'+p.v2:''):'');}
 window.REF={parse,url,salmoVulgata};
 })();
+/* Passagem completa (para o evangelho do dia): segmentos e texto */
+(function(){'use strict';
+function segmentos(ref){
+  const m=String(ref).trim().match(/^([1-3]?\s?[A-Za-zÀ-ÿ]+)\.?\s+(.+)$/); if(!m) return null;
+  const p=window.REF.parse(m[1]+' 1'); if(!p) return null;
+  const livro=p.livro, segs=[]; let cap=null;
+  for(let parte of m[2].split(';')){
+    parte=parte.trim().replace(/\(\d+\)/g,''); if(!parte) continue;
+    const i=parte.indexOf(','); let vs;
+    if(i<0){ cap=+parte.replace(/\D/g,''); segs.push({cap,de:1,ate:999}); continue; }
+    cap=+parte.slice(0,i).replace(/\D/g,''); vs=parte.slice(i+1);
+    vs=vs.replace(/[–—]/g,'~');
+    const pedacos=[]; let buf='';
+    for(const ch of vs){ if(ch==='.' && !/~\d*$/.test(buf.replace(/[a-z]/g,''))) {pedacos.push(buf);buf='';} else buf+=ch; }
+    pedacos.push(buf);
+    for(let pc of pedacos){
+      pc=pc.replace(/[a-z]/g,'').trim(); if(!pc) continue;
+      const x=pc.match(/^(\d+)~(\d+),(\d+)$/);
+      if(x){ segs.push({cap,de:+x[1],ate:999}); segs.push({cap:+x[2],de:1,ate:+x[3]}); cap=+x[2]; continue; }
+      const y=pc.match(/^(\d+)(?:[-~](\d+))?$/);
+      if(y) segs.push({cap,de:+y[1],ate:y[2]?+y[2]:+y[1]});
+    }
+  }
+  if(livro==='PSA') segs.forEach(s=>s.cap=window.REF.salmoVulgata(s.cap,s.de));
+  return {livro,segs};
+}
+const cache={};
+async function texto(ref){
+  const s=segmentos(ref); if(!s||!s.segs.length) return null;
+  const j=cache[s.livro]||(cache[s.livro]=await (await fetch('data/biblia/'+s.livro+'.json')).json());
+  const out=[];
+  for(const g of s.segs){ const cap=j.caps[g.cap-1]; if(!cap) continue;
+    for(let v=g.de; v<=Math.min(g.ate,cap.length); v++) out.push({cap:g.cap,v,t:cap[v-1]}); }
+  return {livro:s.livro,nome:j.n,versos:out};
+}
+window.REF.segmentos=segmentos; window.REF.texto=texto;
+})();

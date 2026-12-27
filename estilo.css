@@ -113,3 +113,44 @@ textarea{width:100%;min-height:180px;font:inherit;font-size:17px;padding:12px;bo
 select{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
 a.tag{text-decoration:none;color:var(--wine)}
 a.tag:hover{border-color:var(--gold3)}
+/* menu e páginas do dia */
+.menu{display:flex;gap:4px 14px;flex-wrap:wrap;font-family:var(--disp);font-weight:700;font-size:16px}
+.menu a{text-decoration:none;color:var(--wine);padding:2px 0;border-bottom:2px solid transparent}
+.menu a.ativo,.menu a:hover{border-bottom-color:var(--wine)}
+.migalha{margin:-8px 0 14px}
+.corlit{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);vertical-align:-1px;margin-right:6px}
+.dianav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}
+.dianav input{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.leituras{list-style:none;padding:0;margin:8px 0 0}
+.leituras li{padding:6px 0;border-bottom:1px dotted var(--line)}
+.leituras li b{display:inline-block;min-width:150px;font-family:var(--disp);color:var(--gold3)}
+.passagem{line-height:1.75}
+.passagem sup{font-family:var(--disp);font-weight:700;color:var(--gold3);font-size:.7em}
+.oracao-txt{white-space:pre-line;line-height:1.65}
+.latim{white-space:pre-line;font-style:italic;color:var(--ink2);line-height:1.6;border-left:3px solid var(--gold2);padding-left:12px;margin-top:10px}
+details.card{padding:0}
+details.card>summary{cursor:pointer;padding:14px 18px;font-family:var(--disp);font-weight:700;font-size:21px;color:var(--wine);list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:'+';float:right;color:var(--gold3)}
+details.card[open]>summary::after{content:'−'}
+details.card>.dentro{padding:0 18px 16px}
+.lista-or{display:grid;gap:10px}
+.hoje-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;width:100%}
+.hoje-grade a{text-decoration:none;color:var(--ink)}
+.hoje-grade .rot{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold3)}
+.hoje-grade .v{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--wine);line-height:1.2}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .cab{font-family:var(--disp);font-weight:700;text-align:center;color:var(--gold3);font-size:14px}
+.cal a{display:block;min-height:74px;background:var(--card);border:1px solid var(--gold2);border-radius:8px;padding:4px 6px;text-decoration:none;color:var(--ink);font-size:12px;line-height:1.25;border-top-width:5px}
+.cal a b{font-size:15px;font-family:var(--disp)}
+.cal a.hoje{outline:2px solid var(--wine)}
+.cal a.sol{background:#f6e9c4}
+.parte-missa{margin-bottom:12px}
+.parte-missa .fiel{background:var(--wine3);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:16px}
+.dialogo{margin:8px 0 0;padding:0;list-style:none}
+.dialogo li{margin:6px 0}
+.dialogo .s{color:var(--ink2)}
+.dialogo .p{font-weight:600}
+.dialogo .pt{display:block;font-size:15px;color:var(--ink2);font-style:italic}
+.ritonome{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3);margin:22px 0 8px}
+@media (max-width:640px){.cal a{min-height:54px;font-size:0}.cal a b{font-size:14px}.leituras li b{display:block}}

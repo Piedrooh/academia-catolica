@@ -7,22 +7,30 @@ const ic={
  ev:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 12v8l6 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
  or:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 6c-3 6-9 11-9 18a9 9 0 0 0 18 0c0-7-6-12-9-18z"/></svg>',
  st:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="5" rx="8" ry="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 36c1-9 5-14 11-14s10 5 11 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+ mi:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 6h14l-2 12a5 5 0 0 1-10 0z M20 23v9 M14 34h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
  li:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h28M13 5v6M27 5v6" stroke="currentColor" stroke-width="2"/></svg>'};
 function sec(k,tit,txt,href,estado,extra){
   const tag=href?'a':'div';
   return h(tag,{class:'card sec'+(href?'':' breve'),href:href||null},h('span',{html:ic[k]}),h('h3',null,tit),h('p',null,txt),extra||null,h('span',{class:'estado'},estado));
 }
 window.AC.montar(app,topo(),
-  h('div',{class:'card hoje'},h('div',null,h('div',{class:'data'},dataLonga(new Date()).replace(/^./,c=>c.toUpperCase())),
-    h('p',null,'O evangelho do dia, o santo do dia e o tempo litúrgico vão aparecer aqui.'))),
+  (()=>{const L=window.LITURGIA.dia(new Date()), d=new Date(), k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), st=(window.SANTOS[k]||[{}])[0];
+    const mist=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'][d.getDay()];
+    return h('div',{class:'card hoje'},h('div',{style:'width:100%'},h('div',{class:'data'},dataLonga(d).replace(/^./,c=>c.toUpperCase())),
+      h('p',{style:'margin:2px 0 12px'},window.AC.bolinha(L.cor),L.celebracao.nome+' · '+L.tempoNome),
+      h('div',{class:'hoje-grade'},
+        h('a',{href:'evangelho.html'},h('div',{class:'rot'},'Evangelho do dia'),h('div',{class:'v'},L.leituras.evangelho)),
+        h('a',{href:'santo.html'},h('div',{class:'rot'},'Santo do dia'),h('div',{class:'v'},st.nome||'')),
+        h('a',{href:'oracoes.html#terco'},h('div',{class:'rot'},'Terço de hoje'),h('div',{class:'v'},'Mistérios '+mist)))));})(),
   h('div',{class:'grade'},
     sec('cic','Catecismo da Igreja Católica','O Catecismo inteiro em '+total+' aulas, uma por capítulo, com o texto oficial e um guia de estudo.','catecismo.html',
       feitas? feitas+' de '+total+' aulas concluídas':'Começar', h('div',{class:'barra'},h('i',{style:'width:'+Math.round(feitas/total*100)+'%'}))),
     sec('bib','Bíblia Sagrada','Os 73 livros, na tradução católica do Padre Antônio Pereira de Figueiredo.','biblia.html','Ler'),
-    sec('ev','Evangelho do dia','A passagem de cada dia, pelo calendário litúrgico.',null,'Em breve'),
-    sec('or','Orações','As orações do dia a dia, o terço e os mistérios de cada dia.',null,'Em breve'),
-    sec('st','Santo do dia','A história e a oração do santo de hoje, e o santo do seu aniversário.',null,'Em breve'),
-    sec('li','Liturgia','Tempo litúrgico, cor do dia, festas, partes da Missa e os sacramentos.',null,'Em breve')),
+    sec('ev','Evangelho do dia','A passagem de cada dia, pelo calendário litúrgico do Brasil, com as outras leituras da Missa.','evangelho.html','Ler hoje'),
+    sec('or','Orações','As orações do dia a dia, o terço com os mistérios de cada dia e o Terço da Misericórdia.','oracoes.html','Rezar'),
+    sec('st','Santo do dia','A história e a oração do santo de hoje, e o santo do seu aniversário.','santo.html','Conhecer'),
+    sec('li','Liturgia','O calendário do mês com as cores, os tempos litúrgicos, as festas e os sete sacramentos.','liturgia.html','Ver o calendário'),
+    sec('mi','Missa','O que é, cada parte e o que fazer nela, antes e depois, na forma atual e na tradicional.','missa.html','Entender')),
   h('p',{style:'text-align:center;margin-top:22px'},h('a',{class:'btn leve',href:'caderno.html'},'Meu caderno')),
   h('span',{html:ORN}));
 })();
