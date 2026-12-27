@@ -212,3 +212,11 @@ blockquote.frase footer{margin-top:6px;color:var(--ink2);font-size:15px}
 .contas i{width:20px;height:20px;border-radius:50%;border:2px solid var(--gold3);background:#fff}
 .contas i.ok{background:var(--gold)}
 .ferr button[aria-selected=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.texto-cic{line-height:1.7}
+.par-cic{margin:0 0 14px}
+.par-cic p{margin:0 0 8px}
+.par-cic .num{font-family:var(--disp);color:var(--gold3);margin-right:4px}
+.par-cic .rel{font-size:15px;color:var(--ink2)}
+.par-cic .rel a{margin-right:8px}
+.par-cic.alvo{background:#fff6dc;outline:2px solid var(--gold);border-radius:8px;padding:6px 10px}
+.texto-cic .secnome{margin:18px 0 8px}

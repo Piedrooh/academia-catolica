@@ -9,13 +9,63 @@ let aba=q.get('aba')|| (par? 'texto':'estudo');
 const urlItem=it=>it.url;
 let itemAtual = par? A.itens.find(it=>par>=it.ini&&par<=it.fim) : A.itens[0];
 function abrir(it){ window.open(it.url,'_blank','noopener'); }
-/* O site da Santa Sé não deixa a página dele aparecer dentro de outro site; o texto abre numa aba nova. */
-const painelTexto=h('div',null,
-  h('div',{class:'card'},h('p',{style:'margin-top:0'},'O texto oficial e completo do Catecismo abre no site da Santa Sé, numa aba nova. Cada parte abaixo leva direto ao começo dela.'),
-    par? h('p',{class:'aviso'},'Você procurou o §'+par+'. Ele está na parte marcada; na página, role até o número '+par+'.'):null,
-    h('ul',{class:'leituras'},A.itens.map(it=>h('li',{class:it===itemAtual&&par?'plano-hoje':null},h('b',null,'§'+it.ini+' a §'+it.fim),
-      h('a',{href:it.url,target:'_blank',rel:'noopener'},it.titulo+' ›')))),
-    h('p',null,h('a',{class:'btn',href:A.url,target:'_blank',rel:'noopener'},'Abrir o capítulo inteiro ›'))));
+/* O site da Santa Sé não deixa a página dele aparecer dentro de outro site; o texto abre numa aba nova.
+   Quem tiver o texto do Catecismo em arquivo pode abri-lo aqui: ele fica guardado só neste aparelho (meu-cic.js). */
+const M=window.MEU_CIC, painelTexto=h('div');
+const aulaDo=n=>todas.find(a=>n>=a.ini&&n<=a.fim);
+const limpo=t=>t.replace(/^((Artigo|Parágrafo|Introdução)[^·]*·\s*)+/,'');
+function seletor(rotulo,classe){
+  const msg=h('p',{class:'aviso'});
+  const inp=h('input',{type:'file',accept:'.txt,text/plain',style:'display:none',onchange:async()=>{
+    const f=inp.files[0]; if(!f) return; msg.textContent='Lendo o arquivo…';
+    try{
+      const buf=await f.arrayBuffer(); let txt=new TextDecoder('utf-8').decode(buf);
+      if((txt.match(/\uFFFD/g)||[]).length>50) txt=new TextDecoder('windows-1252').decode(buf);
+      const r=M.ler(txt);
+      if(r.total<2000){ msg.textContent=/\.pdf$/i.test(f.name)?'Por enquanto o botão lê arquivos de texto (.txt), não PDF.':'Esse arquivo não parece ser o texto do Catecismo: encontrei só '+r.total+' parágrafos numerados.'; return; }
+      await M.guardar({pars:r.pars,faltam:r.faltam,nome:f.name,data:Date.now()});
+      desenharTexto();
+    }catch(e){ msg.textContent='Não consegui ler esse arquivo neste aparelho.'; }
+  }});
+  return h('span',null,inp,h('button',{class:classe||'btn',onclick:()=>inp.click()},rotulo),msg);
+}
+function textoLinks(){
+  return h('div',null,
+    h('div',{class:'card'},h('p',{style:'margin-top:0'},'O texto oficial e completo do Catecismo abre no site da Santa Sé, numa aba nova. Cada parte abaixo leva direto ao começo dela.'),
+      par? h('p',{class:'aviso'},'Você procurou o §'+par+'. Ele está na parte marcada; na página, role até o número '+par+'.'):null,
+      h('ul',{class:'leituras'},A.itens.map(it=>h('li',{class:it===itemAtual&&par?'plano-hoje':null},h('b',null,'§'+it.ini+' a §'+it.fim),
+        h('a',{href:it.url,target:'_blank',rel:'noopener'},it.titulo+' ›')))),
+      h('p',null,h('a',{class:'btn',href:A.url,target:'_blank',rel:'noopener'},'Abrir o capítulo inteiro ›'))),
+    M? h('div',{class:'card',style:'margin-top:14px;border-left:5px solid var(--gold)'},
+      h('h3',{style:'margin-top:0'},'Tem o texto do Catecismo em arquivo?'),
+      h('p',{class:'aviso'},'Abra aqui o seu arquivo de texto (.txt) e o Catecismo aparece nesta aba, parágrafo por parágrafo, em todas as aulas. O arquivo fica guardado só neste aparelho e não vai para o site.'),
+      seletor('Abrir meu arquivo')):null);
+}
+function textoNativo(d){
+  const faltam=(d.faltam||[]).filter(n=>n>=A.ini&&n<=A.fim);
+  return h('div',null,
+    h('div',{class:'card meu-cic'},
+      h('p',{class:'aviso',style:'margin:0 0 8px'},'Texto do seu arquivo ('+d.nome+'), guardado só neste aparelho.'+(faltam.length?' Faltam no arquivo: §'+faltam.join(', §')+'.':'')),
+      h('div',{class:'ferr'},seletor('Trocar arquivo','btn leve'),
+        h('button',{class:'btn leve',onclick:async()=>{ if(!confirm('Tirar o arquivo deste aparelho?')) return; await M.apagar(); desenharTexto(); }},'Remover'),
+        h('a',{href:A.url,target:'_blank',rel:'noopener'},'Texto no site da Santa Sé ›'))),
+    A.itens.map(it=>h('section',{class:'parte'},
+      h('header',null,h('h2',null,limpo(it.titulo)),h('span',null,'§'+it.ini+' a §'+it.fim)),
+      h('div',{class:'card texto-cic'},Array.from({length:it.fim-it.ini+1},(_,k)=>it.ini+k).map(n=>{const p=d.pars[n];
+        if(!p) return h('p',{class:'aviso'},'§'+n+' não está no arquivo.');
+        return [p.tit.map(t=>h('div',{class:'secnome'},t)),
+          h('div',{class:'par-cic',id:'p'+n},p.t.map((b,j)=>h('p',null,j===0?h('b',{class:'num'},n+' '):null,b)),
+            p.rel&&p.rel.length? h('p',{class:'rel'},'Ver também: ',p.rel.map(r=>{const a=aulaDo(r); return a?h('a',{href:'aula.html?a='+a.id+'&p='+r},'§'+r):h('span',null,'§'+r);})):null)];})))));
+}
+function desenharTexto(){
+  const vazio=()=>{painelTexto.textContent=''; window.AC.montar(painelTexto,textoLinks());};
+  if(!M) return vazio();
+  M.carregar().then(d=>{ if(!d||!d.pars) return vazio();
+    painelTexto.textContent=''; window.AC.montar(painelTexto,textoNativo(d));
+    if(par){ const alvo=document.getElementById('p'+par); if(alvo){ alvo.classList.add('alvo'); if(aba==='texto') setTimeout(()=>alvo.scrollIntoView({block:'center'}),60); } }
+  }).catch(vazio);
+}
+desenharTexto();
 const painelEstudo=h('div',null,A.itens.map(it=>h('article',{class:'card art'},
   h('div',{class:'par'},'§'+it.ini+' a §'+it.fim),
   h('h3',null,h('a',{href:it.url,target:'_blank',rel:'noopener'},it.titulo)),
