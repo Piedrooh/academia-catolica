@@ -1,0 +1,24 @@
+body{background:#efe4cc;color:#2a1d12}
+.topo{max-width:none;background:#efe4cc;border-bottom:4px double #8a1c1c}
+.marca{color:#8a1c1c}.marca .cruz{color:#1f3f7a}.topo-nav a{color:#1f3f7a}
+.hero{padding:34px 18px 10px}
+.hero-in{max-width:760px;margin:0 auto;padding:30px 26px;background:#f7efdc;border:3px solid #8a1c1c;outline:2px solid #c9a24a;outline-offset:5px;box-shadow:0 0 0 13px #f7efdc,0 0 0 15px #1f3f7a}
+.hero h1{font-size:38px;color:#8a1c1c}.hero .data{color:#1f3f7a}.hero .linha{color:#6b4f2f}.orn{color:#c9a24a;font-size:22px;margin-top:8px;letter-spacing:14px}
+.orn::before{content:'❦ '}.orn::after{content:' ❦'}
+.rot{color:#8a1c1c}
+.ev{background:#f7efdc;border-top:3px solid #1f3f7a;border-bottom:3px solid #1f3f7a;padding:24px 26px;margin-top:40px;position:relative}
+.ev::before{content:'';position:absolute;inset:6px 0;border-top:1px solid #c9a24a;border-bottom:1px solid #c9a24a;pointer-events:none}
+.ev-ic,.t-ic{color:#1f3f7a}.ev-ref{color:#2a1d12}
+.ev-texto::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3em;background:linear-gradient(rgba(247,239,220,0),#f7efdc)}.ev.aberto .ev-texto::after{display:none}
+.cap::first-letter{color:#f7efdc;background:#1f3f7a;border:3px solid #c9a24a;padding:8px 12px 6px;margin:4px 12px 0 0;font-size:56px}
+.ev-texto sup{color:#8a1c1c}
+.ev-abrir{background:#8a1c1c;color:#f7efdc;border:2px solid #c9a24a}.ev-pe a{color:#1f3f7a}
+.tile{background:#f7efdc;border:2px solid #1f3f7a;outline:1px solid #c9a24a;outline-offset:-6px}.t-v{color:#8a1c1c}.t-m{color:#6b4f2f}
+.sec-tit{color:#1f3f7a}.sec-tit span::before{content:'❧ ';color:#8a1c1c}.sec-tit span::after{content:' ☙';color:#8a1c1c}
+.secao{background:#f7efdc;border:1px solid #c9b48a}
+.secao .s-ic{color:#f7efdc;background:#8a1c1c;border:2px solid #c9a24a;border-radius:50%;padding:8px;width:52px;height:52px}
+.secao:nth-child(even) .s-ic{background:#1f3f7a}
+.s-t{color:#2a1d12}.s-q{color:#6b4f2f}
+.pe{color:#8a1c1c}
+.baixo{background:#f7efdc;border-top:4px double #8a1c1c}.baixo a{color:#6b4f2f}.baixo a.ativo{color:#8a1c1c}
+@media (max-width:760px){.hero h1{font-size:28px}.hero-in{padding:24px 16px}}
