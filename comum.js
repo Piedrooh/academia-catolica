@@ -9,6 +9,11 @@ function h(tag, attrs, ...kids){
   for(const k of kids.flat(Infinity)){ if(k==null||k===false) continue; el.append(k.nodeType?k:document.createTextNode(String(k))); }
   return el;
 }
+/* modo claro (Manuscrito iluminado) e escuro (Basílica): escolha salva no aparelho; sem escolha, segue o aparelho */
+function temaAtual(){try{const t=localStorage.getItem('ac-tema'); if(t==='claro'||t==='escuro') return t;}catch(e){} return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';}
+function aplicarTema(t){document.documentElement.dataset.tema=t; document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=t==='escuro'?'#140e0b':'#efe4cc'; m.removeAttribute('media');});}
+aplicarTema(temaAtual());
+if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{if(!localStorage.getItem('ac-tema')) aplicarTema(temaAtual());}catch(e){}});
 const ler=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v;}catch(e){return d;}};
 const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const CRUZ='<svg class="cruz" viewBox="0 0 30 38" aria-hidden="true"><path fill="currentColor" d="M12 0h6v10h10v6H18v22h-6V16H2v-6h10z"/></svg>';
@@ -72,9 +77,15 @@ function topo(migalhas){
   document.body.append(barraBaixo(()=>palitos.click()));
   const atual=location.pathname.split('/').pop()||'index.html';
   const voltar=instalado()&&atual!=='index.html'? h('button',{class:'voltar','aria-label':'Voltar',onclick:()=>{ if(history.length>1) history.back(); else location.href='index.html'; }},'‹'):null;
+  const SOL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const LUA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const modo=h('button',{class:'modo'});
+  const pintar=()=>{const e=document.documentElement.dataset.tema==='escuro'; modo.innerHTML=e?SOL:LUA; modo.setAttribute('aria-label',e?'Mudar para o modo claro':'Mudar para o modo escuro'); modo.title=modo.getAttribute('aria-label');};
+  modo.onclick=()=>{const n=document.documentElement.dataset.tema==='escuro'?'claro':'escuro'; try{localStorage.setItem('ac-tema',n);}catch(e){} aplicarTema(n); pintar();};
+  pintar();
   const t=h('header',{class:'top'},
     voltar,palitos,
-    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Academia Católica</b><small>Fé, Escritura, oração e liturgia</small></span>'}));
+    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Academia Católica</b><small>Fé, Escritura, oração e liturgia</small></span>'}),modo);
   const w=document.createDocumentFragment(); w.append(t);
   if(migalhas) w.append(h('nav',{class:'migalha','aria-label':'Caminho'}, migalhas.map((m,i)=>[i?' › ':'', m[1]? h('a',{href:m[1]},m[0]) : m[0]])));
   return w;
@@ -91,5 +102,5 @@ const deIso=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m? new D
 const CORES={verde:'#3f7a3a',roxo:'#5b2a7a',branco:'#f4f0e6',vermelho:'#a3221c',rosa:'#d98aa4',preto:'#222'};
 const bolinha=c=>h('span',{class:'corlit',style:'background:'+(CORES[c]||'#ccc'),title:c});
 const montar=(el,...k)=>el.append(...k.flat(Infinity).filter(x=>x!=null&&x!==false));
-window.AC={ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
+window.AC={aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
 })();
