@@ -17,7 +17,9 @@ const limpo=t=>t.replace(/^((Artigo|Parágrafo|Introdução)[^·]*·\s*)+/,'');
 function seletor(rotulo,classe){
   const msg=h('p',{class:'aviso'});
   const inp=h('input',{type:'file',accept:'.txt,text/plain',style:'display:none',onchange:async()=>{
-    const f=inp.files[0]; if(!f) return; msg.textContent='Lendo o arquivo…';
+    const f=inp.files[0]; if(!f) return;
+    if(f.size>20*1024*1024){ msg.textContent='Esse arquivo é grande demais (mais de 20 MB). O texto do Catecismo tem uns 3 MB.'; return; }
+    msg.textContent='Lendo o arquivo…';
     try{
       const buf=await f.arrayBuffer(); let txt=new TextDecoder('utf-8').decode(buf);
       if((txt.match(/\uFFFD/g)||[]).length>50) txt=new TextDecoder('windows-1252').decode(buf);
