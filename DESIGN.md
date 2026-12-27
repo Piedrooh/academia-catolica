@@ -49,3 +49,17 @@ Arquivo de referência para qualquer página nova. Origem de cada escolha: **dad
 - Sem a bolinha de cor litúrgica no início.
 - Barra do topo de ponta a ponta no computador.
 - Título do arco mais baixo, com folga em cima.
+
+## Padrão de interface (27/12, prévia em ?padrao=1)
+
+Fontes lidas: Apple HIG (Layout, Typography, Accessibility), IBM Carbon (Spacing), Microsoft Fluent 2 (Layout), Atlassian (Spacing), Ant Design (Layout). A página do Material 3 não abriu (precisa de JavaScript). Base: Apple.
+
+1. **Espaços:** uma escala só, de 4 em 4 no começo: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80 (Carbon, Atlassian e Fluent usam a mesma base de 4/8). Nada de 5, 6, 7, 9, 10, 14, 18, 22, 26, 30… Só 1–2 px para linhas finas. Por quê: valores soltos fazem o olho achar "torto" sem saber por quê.
+2. **Letras:** a escala de texto da Apple no tamanho xLarge (um passo acima do padrão, porque a EB Garamond é fina e pequena): 13, 14, 15, 17, 18, 19, 22, 24, 30, 36. Corpo do texto 19 px em todas as telas (Apple: o tamanho não muda por aparelho; quem quiser maior usa o botão Aa). Títulos grandes de abertura (50+ px) ficam como exceção decorativa. Mínimo 13 px (Apple: nunca abaixo de 11).
+3. **Altura de linha:** títulos 1.2; texto de leitura 1.6 (WCAG pede ao menos 1.5); largura de leitura até 68 caracteres.
+4. **Toque:** botões, abas, campos e selects com 44 px de altura no mínimo (Apple e Fluent). Etiquetas clicáveis 32 px (acima do mínimo de 28 da Apple), com 12 px entre controles com borda (Apple).
+5. **Grade e margens:** celular (até 760 px) margem de 16; telas maiores margem de 24 (Material/Fluent usam 16 no compacto e 24 acima). Conteúdo centralizado com largura máxima de 1080.
+6. **Contraste:** todo texto passa de 4.5:1 nos dois modos (medido: texto 13:1, texto secundário 6:1, vermelho 7:1, dourado-texto 5:1). O dourado claro (1.9:1) fica só em ornamentos. Anel de foco no vermelho (7:1), não no dourado.
+7. **Cantos:** 2 px nos cartões e campos, pílula (999) nas etiquetas redondas, círculo nos ícones; os arcos da Basílica são exceção decorativa.
+
+Gerado por tools/padrao.py a partir do estilo.css (troca cada valor pelo mais próximo da escala; empate vai para o maior).

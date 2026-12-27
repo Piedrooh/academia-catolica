@@ -1,6 +1,14 @@
 /* Tolle Lege: utilidades comuns. Sem dependências externas. */
 (function(){
 'use strict';
+/* prévia do padrão de interface: ?padrao=1 liga, ?padrao=0 desliga (fica guardado neste aparelho) */
+(function(){try{const q=new URLSearchParams(location.search).get('padrao');
+  if(q==='1') localStorage.setItem('ac-padrao','1'); else if(q==='0') localStorage.removeItem('ac-padrao');
+  if(localStorage.getItem('ac-padrao')!=='1') return;
+  const l=document.querySelector('link[rel=stylesheet][href^="estilo.css"]'); if(l) l.href='estilo-padrao.css?v=1';
+  document.documentElement.classList.add('padrao');
+  addEventListener('DOMContentLoaded',()=>{const b=document.createElement('a');b.href='?padrao=0';b.className='selo-padrao';b.textContent='Prévia do padrão novo · sair';document.body.append(b);});
+}catch(e){}})();
 function h(tag, attrs, ...kids){
   const el=document.createElement(tag);
   if(attrs) for(const k in attrs){const v=attrs[k]; if(v==null||v===false) continue;
