@@ -15,7 +15,7 @@ function rotulo(lista){ // "Gênesis 1–3" ou "Gênesis 50; Êxodo 1–2"
   const g=[]; lista.forEach(([c,n])=>{const u=g[g.length-1]; if(u&&u.c===c) u.ate=n; else g.push({c,de:n,ate:n});});
   return g.map(x=>h('a',{href:'biblia.html?l='+x.c+'&c='+x.de},nomeLivro(x.c)+' '+x.de+(x.ate>x.de?'–'+x.ate:''))).reduce((a,e,i)=>i?[...a,'; ',e]:[e],[]);
 }
-function salvar(){gravar('ac-plano',est);}
+function salvar(){gravar('ac-plano',est); window.AC.toast('Progresso salvo');}
 const feitos=Object.keys(est.feitos).length;
 function linhaDia(i){const d=new Date(deIso(est.inicio)); d.setDate(d.getDate()+i);
   const cb=h('input',{type:'checkbox',checked:!!est.feitos[i],'aria-label':'Dia '+(i+1)+' lido',onchange:e=>{if(e.target.checked) est.feitos[i]=1; else delete est.feitos[i]; salvar(); cont.textContent=Object.keys(est.feitos).length+' de '+P.dias+' dias lidos';}});

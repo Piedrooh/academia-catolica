@@ -76,14 +76,14 @@ const painelEstudo=h('div',null,A.itens.map(it=>h('article',{class:'card art'},
   h('div',{class:'bib'},h('span',{class:'tag'},'Na Bíblia:'),it.biblia.map(b=>{const u=window.REF&&window.REF.url(b); return u?h('a',{class:'tag',href:u,target:'_blank'},b):h('span',{class:'tag'},b);})),
   h('p',{style:'margin:12px 0 0'},h('a',{href:it.url,target:'_blank',rel:'noopener'},'Ler esta parte no texto oficial')))));
 const ta=h('textarea',{placeholder:'Escreva aqui o que você aprendeu, dúvidas e propósitos. Fica salvo só neste aparelho.'},notas[A.id]||'');
-let tm; ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const n=ler('ac-notas',{}); if(ta.value.trim()) n[A.id]=ta.value; else delete n[A.id]; gravar('ac-notas',n);},400);});
+let tm; ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const n=ler('ac-notas',{}); if(ta.value.trim()) n[A.id]=ta.value; else delete n[A.id]; gravar('ac-notas',n); window.AC.toast('Anotação salva no caderno');},700);});
 const painelRev=h('div',null,h('div',{class:'card'},h('h3',null,'Perguntas para revisar'),
   h('ol',{class:'perg',style:'margin-top:12px'},A.itens.flatMap(it=>it.perguntas).map(x=>h('li',null,x)))),
   h('h2',null,'Minhas anotações'),ta);
 const paineis={estudo:painelEstudo,texto:painelTexto,revisao:painelRev};
 const botoes={};
 function mostrar(k){aba=k;for(const n in paineis){paineis[n].hidden=n!==k;botoes[n].setAttribute('aria-selected',n===k);} window.scrollTo({top:0});}
-const concl=h('button',{class:'btn'+(feitas[A.id]?' leve':''),onclick:()=>{const f=ler('ac-cic-feitas',{}); if(f[A.id]) delete f[A.id]; else f[A.id]=Date.now(); gravar('ac-cic-feitas',f); concl.textContent=f[A.id]?'Aula concluída ✓':'Marcar como concluída'; concl.className='btn'+(f[A.id]?' leve':'');}},
+const concl=h('button',{class:'btn'+(feitas[A.id]?' leve':''),onclick:()=>{const f=ler('ac-cic-feitas',{}); if(f[A.id]) delete f[A.id]; else f[A.id]=Date.now(); gravar('ac-cic-feitas',f); window.AC.toast(f[A.id]?'Aula marcada como estudada':'Marcação retirada'); concl.textContent=f[A.id]?'Aula concluída ✓':'Marcar como concluída'; concl.className='btn'+(f[A.id]?' leve':'');}},
   feitas[A.id]?'Aula concluída ✓':'Marcar como concluída');
 const ant=todas[i-1], prox=todas[i+1];
 window.AC.montar(app,topo([['Início','index.html'],['Catecismo','catecismo.html'],['Aula '+A.n]]),

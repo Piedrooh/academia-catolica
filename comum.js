@@ -33,11 +33,20 @@ function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});
   const g=h('nav',{class:'gaveta','aria-label':'Menu',id:'gaveta'},
+    h('div',{class:'alca','aria-hidden':'true'}),
     h('div',{class:'gaveta-topo'},h('b',null,'Tolle Lege'),h('button',{class:'fechar','aria-label':'Fechar menu',onclick:()=>fechar()},'×')),
     MENU.map(([grupo,itens])=>{const ok=itens.filter(i=>PAGINAS.includes(i[1])); if(!ok.length) return null;
       return h('div',{class:'gaveta-grupo'},grupo!=='Início'?h('div',{class:'gaveta-rot'},grupo):null,ok.map(([t,u])=>h('a',{href:u,class:u===atual?'ativo':null},h('span',{class:'gi',html:ic(ICMENU[u]||'cross')}),t)));}),
     instalado()?null:h('div',{class:'gaveta-grupo'},h('button',{class:'btn gaveta-app',onclick:()=>{fechar();instalar();}},'Baixar o app')));
-  function fechar(){document.body.classList.remove('menu-aberto'); btn.setAttribute('aria-expanded','false');}
+  function fechar(){document.body.classList.remove('menu-aberto'); btn.setAttribute('aria-expanded','false'); g.style.transform='';}
+  /* no celular o menu sobe de baixo: arraste para baixo para fechar */
+  let y0=null,dy=0,t0=0;
+  const folha=()=>matchMedia('(max-width:760px)').matches;
+  g.addEventListener('pointerdown',e=>{if(!folha()||(g.scrollTop>0&&!e.target.closest('.alca,.gaveta-topo')))return; y0=e.clientY; dy=0; t0=Date.now();});
+  g.addEventListener('pointermove',e=>{if(y0==null)return; dy=Math.max(0,e.clientY-y0); if(dy>6){g.classList.add('arrastando'); g.style.transform='translateY('+dy+'px)';}});
+  const soltar=()=>{if(y0==null)return; const v=dy/Math.max(1,Date.now()-t0); g.classList.remove('arrastando'); y0=null;
+    if(dy>110||v>0.6) fechar(); else g.style.transform='';};
+  g.addEventListener('pointerup',soltar); g.addEventListener('pointercancel',soltar);
   const btn=h('button',{class:'palitos','aria-label':'Abrir menu','aria-controls':'gaveta','aria-expanded':'false',onclick:()=>{document.body.classList.add('menu-aberto'); btn.setAttribute('aria-expanded','true'); g.querySelector('a')&&g.querySelector('a').focus();},html:'<span></span><span></span><span></span>'});
   document.addEventListener('keydown',e=>{if(e.key==='Escape') fechar();});
   document.body.append(fundo,g);
@@ -69,9 +78,9 @@ const ICMENU={'index.html':'church-2','sobre.html':'scroll','privacidade.html':'
 function barraBaixo(abrirMenu){
   const atual=location.pathname.split('/').pop()||'index.html';
   const grupo={'index.html':'ini','catecismo.html':'cic','aula.html':'cic','compendio.html':'cic','biblia.html':'bib','evangelho.html':'bib','plano.html':'bib','terco.html':'ter','oracoes.html':'ter'}[atual]||'mais';
-  const it=(k,t,u)=>h('a',{href:u,class:k===grupo?'ativo':null,'aria-current':k===grupo?'page':null},h('span',{html:ICB[k]()}),t);
+  const it=(k,t,u)=>h('a',{href:u,class:k===grupo?'ativo':null,'aria-current':k===grupo?'page':null},h('span',{html:ICB[k]()}),t,k===grupo?h('i',{class:'traco'}):null);
   return h('nav',{class:'barra-baixo','aria-label':'Atalhos'},it('ini','Início','index.html'),it('cic','Catecismo','catecismo.html'),it('bib','Bíblia','biblia.html'),it('ter','Rezar','terco.html'),
-    h('button',{class:grupo==='mais'?'ativo':null,onclick:abrirMenu},h('span',{html:ICB.mais()}),'Mais'));
+    h('button',{class:grupo==='mais'?'ativo':null,onclick:abrirMenu},h('span',{html:ICB.mais()}),'Mais',grupo==='mais'?h('i',{class:'traco'}):null));
 }
 function topo(migalhas){
   const palitos=gaveta();
@@ -91,6 +100,56 @@ function topo(migalhas){
   if(migalhas) w.append(h('nav',{class:'migalha','aria-label':'Caminho'}, migalhas.map((m,i)=>[i?' › ':'', m[1]? h('a',{href:m[1]},m[0]) : m[0]])));
   return w;
 }
+
+/* aviso rápido no rodapé da tela, por exemplo "Salvo no caderno" */
+let caixaAviso=null,tAviso=0;
+function toast(msg){
+  if(!caixaAviso){caixaAviso=h('div',{class:'toast',role:'status','aria-live':'polite'}); document.body.append(caixaAviso);}
+  caixaAviso.textContent=msg; caixaAviso.classList.remove('vis'); void caixaAviso.offsetWidth; caixaAviso.classList.add('vis');
+  clearTimeout(tAviso); tAviso=setTimeout(()=>caixaAviso.classList.remove('vis'),2200);
+}
+/* abas com um traço que desliza até a escolhida */
+function abasComTraco(raiz){
+  (raiz||document).querySelectorAll('.abas:not([data-traco])').forEach(ab=>{
+    ab.dataset.traco='1'; const ind=h('i',{class:'abas-ind','aria-hidden':'true'}); ab.append(ind);
+    const pos=()=>{const b=ab.querySelector('button[aria-selected=true]'); if(!b){ind.style.opacity=0;return;}
+      ind.style.opacity=1; ind.style.width=b.offsetWidth+'px'; ind.style.transform='translateX('+b.offsetLeft+'px)'; ind.style.top=(b.offsetTop+b.offsetHeight-3)+'px';};
+    new MutationObserver(pos).observe(ab,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+    addEventListener('resize',pos); setTimeout(pos,0); setTimeout(pos,300);
+  });
+}
+new MutationObserver(()=>abasComTraco()).observe(document.documentElement,{childList:true,subtree:true});
+/* topo que encolhe ao rolar */
+let encolhido=false;
+addEventListener('scroll',()=>{const e=scrollY>48; if(e!==encolhido){encolhido=e; document.documentElement.classList.toggle('rolou',e);}},{passive:true});
+/* modo de leitura: tamanho da letra e tela limpa, nas páginas de texto longo */
+const LEITURA=['evangelho.html','biblia.html','aula.html','santo-vida.html','oracoes.html','missa.html','vaticano2.html','doutrina-social.html','direito-canonico.html','exame.html'];
+const ESC=[0.9,1,1.1,1.2,1.35];
+function aplicarEscala(i){document.documentElement.style.setProperty('--esc',ESC[i]); document.documentElement.classList.toggle('esc-mudada',ESC[i]!==1);}
+function leitura(){
+  const pag=location.pathname.split('/').pop()||'index.html'; if(!LEITURA.includes(pag)) return;
+  let i=ler('ac-letra',1); if(!(i>=0&&i<ESC.length)) i=1; aplicarEscala(i);
+  const sair=h('button',{class:'sair-leitura',onclick:()=>limpa(false)},'Sair da tela limpa');
+  function limpa(v){document.documentElement.classList.toggle('tela-limpa',v); painel.hidden=true;}
+  const mudar=d=>{i=Math.max(0,Math.min(ESC.length-1,i+d)); gravar('ac-letra',i); aplicarEscala(i); toast('Letra '+Math.round(ESC[i]*100)+'%');};
+  const painel=h('div',{class:'leitura-painel card',hidden:true,role:'dialog','aria-label':'Leitura'},
+    h('div',{class:'lp-linha'},h('span',null,'Tamanho da letra'),
+      h('span',{class:'lp-bts'},h('button',{class:'btn leve','aria-label':'Diminuir a letra',onclick:()=>mudar(-1)},'A−'),h('button',{class:'btn leve','aria-label':'Aumentar a letra',onclick:()=>mudar(1)},'A+'))),
+    h('button',{class:'btn',onclick:()=>limpa(true)},'Tela limpa para ler'));
+  const bt=h('button',{class:'bt-leitura','aria-label':'Leitura: tamanho da letra e tela limpa',title:'Leitura',onclick:()=>{painel.hidden=!painel.hidden;}},'Aa');
+  document.addEventListener('click',e=>{if(!painel.hidden&&!painel.contains(e.target)&&e.target!==bt) painel.hidden=true;});
+  document.body.append(bt,painel,sair);
+}
+/* continuar de onde parou: guarda a última aula, capítulo ou documento aberto */
+const LEMBRAR={'aula.html':1,'biblia.html':1,'vaticano2.html':1,'doutrina-social.html':1,'direito-canonico.html':1};
+function lembrar(){
+  const pag=location.pathname.split('/').pop(); if(!LEMBRAR[pag]||!location.search) return;
+  const salvar=()=>{if(!location.search)return; const t=document.title.replace(/\s·\sTolle Lege$/,'').replace(/\s·\s/g,', ');
+    gravar('ac-ultimo',{t,u:pag+location.search+location.hash,d:Date.now()});};
+  setTimeout(salvar,800); addEventListener('pagehide',salvar);
+}
+document.addEventListener('DOMContentLoaded',()=>{leitura(); lembrar();});
+if(document.readyState!=='loading'){leitura(); lembrar();}
 /* app instalável e offline */
 if('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -104,5 +163,5 @@ const CORES={verde:'#3f7a3a',roxo:'#5b2a7a',branco:'#f4f0e6',vermelho:'#a3221c',
 const bolinha=c=>h('span',{class:'corlit',style:'background:'+(CORES[c]||'#ccc'),title:c});
 const rodape=()=>h('footer',{class:'rodape'},h('a',{href:'sobre.html'},'Sobre e créditos'),h('a',{href:'privacidade.html'},'Privacidade'));
 const montar=(el,...k)=>{el.append(...k.flat(Infinity).filter(x=>x!=null&&x!==false)); if(el.id==='app'&&!el.querySelector('.rodape')) el.append(rodape());};
-window.AC={aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
+window.AC={toast,aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
 })();

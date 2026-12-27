@@ -22,8 +22,8 @@ function passos(){
   M[mk].lista.forEach((m,i)=>{
     const sec=ordinal[i]+' mistério '+nomeCurto[mk];
     P.push({sec,tit:m.t.replace(/^\d+º mistério:\s*/,''),mist:m});
-    P.push({sec,tit:'Pai-Nosso',txt:T('pai-nosso'),dica:'Na conta grande.'});
-    P.push({sec,tit:'Dez Ave-Marias',txt:T('ave-maria'),conta:10,dica:'Pensando no mistério: '+m.t.replace(/^\d+º mistério:\s*/,'').toLowerCase()+'.'});
+    P.push({sec,tit:'Pai-Nosso',txt:T('pai-nosso'),dica:'Na conta grande.',dec:i,tipo:'pn'});
+    P.push({sec,tit:'Dez Ave-Marias',txt:T('ave-maria'),conta:10,dec:i,tipo:'ave',dica:'Pensando no mistério: '+m.t.replace(/^\d+º mistério:\s*/,'').toLowerCase()+'.'});
     P.push({sec,tit:'Glória ao Pai',txt:T('gloria-ao-pai')});
     P.push({sec,tit:'Ó meu Jesus',txt:TXT.fatima,dica:'A oração que Nossa Senhora ensinou em Fátima.'});
   });
@@ -39,6 +39,28 @@ function textoBiblia(ref,alvo){
     .catch(()=>alvo.textContent='Não consegui carregar a passagem agora.');
 }
 function contas(n,f){return h('div',{class:'contas','aria-hidden':'true'},Array.from({length:n},(_,i)=>h('i',{class:i<f?'ok':null})));}
+
+/* o terço desenhado em círculo: cinco contas grandes e cinquenta pequenas, que se acendem conforme você reza */
+let jaFeitas=0;
+function anel(){
+  const NS='http://www.w3.org/2000/svg', R=104, C=130, est=[];
+  for(let d=0;d<5;d++){
+    const pn=P.findIndex(x=>x.dec===d&&x.tipo==='pn'), av=P.findIndex(x=>x.dec===d&&x.tipo==='ave');
+    est.push({g:true,ok:at>pn,agora:at===pn});
+    for(let k=0;k<10;k++) est.push({g:false,ok:at>av||(at===av&&k<cont),agora:at===av&&k===cont});
+  }
+  const feitas=est.filter(e=>e.ok).length;
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 260 260'); svg.setAttribute('class','anel-terco'); svg.setAttribute('aria-hidden','true');
+  const fio=document.createElementNS(NS,'circle'); fio.setAttribute('cx',C); fio.setAttribute('cy',C); fio.setAttribute('r',R); fio.setAttribute('class','fio'); svg.append(fio);
+  est.forEach((e,i)=>{const a=-Math.PI/2+i/est.length*Math.PI*2, c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',(C+R*Math.cos(a)).toFixed(1)); c.setAttribute('cy',(C+R*Math.sin(a)).toFixed(1)); c.setAttribute('r',e.g?7:4.2);
+    const n=est.slice(0,i+1).filter(x=>x.ok).length;
+    c.setAttribute('class','ct'+(e.ok?' ok':'')+(e.agora?' agora':'')+(e.ok&&n>jaFeitas?' novo':'')); svg.append(c);});
+  const aves=est.filter(e=>!e.g&&e.ok).length;
+  const t1=document.createElementNS(NS,'text'); t1.setAttribute('x',C); t1.setAttribute('y',C+6); t1.setAttribute('text-anchor','middle'); t1.setAttribute('class','num'); t1.textContent=aves;
+  const t2=document.createElementNS(NS,'text'); t2.setAttribute('x',C); t2.setAttribute('y',C+28); t2.setAttribute('text-anchor','middle'); t2.textContent='de 50 Ave-Marias';
+  svg.append(t1,t2); jaFeitas=feitas; return svg;
+}
 function desenhar(){
   const p=P[at]; palco.textContent='';
   const pct=Math.round(at/(P.length-1)*100);
@@ -58,6 +80,7 @@ function desenhar(){
         cont>=p.conta?'Dezena completa':'Rezei uma Ave-Maria ('+(cont+1)+' de '+p.conta+')'));
   }
   montar(palco,
+    anel(),
     h('div',{class:'barra',style:'margin:6px 0 14px'},h('i',{style:'width:'+pct+'%'})),
     corpo,
     h('div',{class:'dianav',style:'margin-top:14px'},
@@ -77,7 +100,7 @@ function desenharLista(){
         h('p',{class:'aviso',style:'margin-top:8px'},m.m),h('p',{class:'aviso'},'Um Pai-Nosso, dez Ave-Marias, Glória ao Pai e Ó meu Jesus.'));}),
     h('div',{class:'card',style:'margin-top:12px'},h('h3',null,'Encerramento'),h('p',{class:'aviso'},'Agradecimento, Salve-Rainha e Sinal da Cruz.')));
 }
-function trocarM(k){mk=k; P=passos(); at=0; cont=0; for(const x in abasM) abasM[x].setAttribute('aria-selected',String(x===k));
+function trocarM(k){mk=k; P=passos(); at=0; cont=0; jaFeitas=0; for(const x in abasM) abasM[x].setAttribute('aria-selected',String(x===k));
   history.replaceState(null,'','terco.html?m='+k); titulo.textContent=M[k].nome; dias.textContent='Rezados '+(M[k].dias?'na '+M[k].dias:'')+(k===doDia?', os de hoje':''); desenhar(); desenharLista();}
 function modo(v){palco.hidden=v!=='guiado'; lista.hidden=v==='guiado'; for(const x in abasV) abasV[x].setAttribute('aria-selected',String(x===v));}
 const titulo=h('h1',null,M[mk].nome), dias=h('p',{class:'sub'});

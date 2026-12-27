@@ -33,6 +33,18 @@ Arquivo de referência para qualquer página nova. Origem de cada escolha: **dad
 - Toque: alvos de 44 px no mínimo.
 - Nunca inventar números, depoimentos ou citações. Todo texto oficial vem por link.
 
+## Elementos de app (27/12, pedido do Bruno: manter o visual e somar os elementos novos)
+- Troca de página com View Transitions: topo e barra ficam, o conteúdo sobe 10 px e aparece (300 ms).
+- Topo fixo que encolhe depois de 48 px de rolagem (some o subtítulo, logo 38 px).
+- Barra de baixo com traço de 3 px na aba ativa; o traço desliza entre as páginas.
+- No celular o menu é uma folha que sobe de baixo, com alça, e fecha arrastando para baixo.
+- Textura granulada leve no fundo (SVG de ruído, 7% no claro e 3,5% no escuro).
+- Aviso rápido (toast) quando algo é salvo; abas com traço que desliza.
+- Botão "Aa" nas páginas de texto longo: tamanho da letra (90% a 135%) e tela limpa.
+- "Continuar de onde parou" no início (última aula, capítulo ou documento).
+- Terço com as 55 contas em círculo, que se acendem conforme a pessoa reza.
+- Bruno não quis as três direções novas (pergaminho, basílica à noite, livro de horas): "a UI anterior ainda está superior".
+
 ## Correções do Bruno (registrar aqui cada uma)
 - Sem a bolinha de cor litúrgica no início.
 - Barra do topo de ponta a ponta no computador.

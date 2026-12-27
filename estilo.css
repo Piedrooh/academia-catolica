@@ -329,3 +329,91 @@ body.menu-aberto{overflow:hidden}
 .grupo .g-q{display:block;font-style:italic;font-size:15px;color:var(--ink2)}
 @media (hover:hover) and (pointer:fine){.grupo a:hover .g-t{text-decoration:underline;text-underline-offset:3px}}
 @media (max-width:760px){.indice{grid-template-columns:minmax(0,1fr)}}
+/* ===== cara de app ===== */
+/* troca de página suave: o topo e a barra ficam, o conteúdo sobe de leve */
+@view-transition{navigation:auto}
+.top{view-transition-name:topo}
+.barra-baixo{view-transition-name:barra}
+.barra-baixo .traco{view-transition-name:traco}
+#app{view-transition-name:conteudo}
+::view-transition-group(*){animation-duration:280ms;animation-timing-function:cubic-bezier(0.23,1,0.32,1)}
+::view-transition-old(conteudo){animation:vt-sai 160ms ease-in both}
+::view-transition-new(conteudo){animation:vt-entra 300ms cubic-bezier(0.23,1,0.32,1) both}
+@keyframes vt-sai{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
+/* topo fixo que encolhe ao rolar */
+.top{position:sticky;top:0;z-index:30;transition:padding 220ms var(--ease-out),box-shadow 220ms ease}
+.top .logo{transition:width 220ms var(--ease-out),height 220ms var(--ease-out)}
+.top .marca small{transition:opacity 180ms ease,max-height 220ms var(--ease-out);max-height:20px;overflow:hidden}
+html.rolou .top{padding-top:7px;padding-bottom:7px;box-shadow:0 6px 18px -12px rgba(40,25,10,.45)}
+html.rolou .top .logo{width:38px;height:38px}
+html.rolou .top .marca small{opacity:0;max-height:0}
+@media (display-mode: standalone){html.rolou .top{padding-top:calc(7px + env(safe-area-inset-top))}}
+/* barra de baixo: traço que marca a aba e desliza entre as páginas */
+.barra-baixo a,.barra-baixo button{position:relative}
+.barra-baixo .traco{position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+.barra-baixo a:active span,.barra-baixo button:active span{transform:scale(.9)}
+.barra-baixo span{transition:transform 160ms var(--ease-out)}
+/* menu: alça e folha que sobe de baixo no celular */
+.gaveta .alca{display:none}
+@media (max-width:760px){
+  .gaveta{top:auto;left:0;right:0;bottom:0;width:auto;max-height:84vh;border-right:0;border-top:1px solid var(--gold);border-radius:18px 18px 0 0;transform:translateY(105%);padding-bottom:calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -20px rgba(0,0,0,.45);touch-action:pan-y}
+  .gaveta.arrastando{transition:none}
+  .gaveta .alca{display:block;width:42px;height:5px;border-radius:5px;background:var(--line2);margin:10px auto 0;opacity:.9}
+  .gaveta-topo{padding-top:8px}
+}
+/* ===== acabamento ===== */
+/* textura granulada bem leve no fundo, nos dois modos */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),var(--bg-grad);background-color:var(--bg)}
+:root[data-tema=escuro] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),var(--bg-grad)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),var(--bg-grad)}}
+/* sombras mais finas e em camadas no modo claro */
+:root:not([data-tema=escuro]){--sh:0 1px 0 rgba(90,60,20,.10),0 8px 22px -14px rgba(90,60,20,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--sh:none}}
+.card{transition:box-shadow 200ms ease,transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){a.card:hover,.grupo a:hover{transform:translateY(-1px)}}
+/* aviso rápido */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:70;pointer-events:none;
+  background:var(--ink);color:var(--bg);font:500 16px var(--body);padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform 260ms var(--ease-out),opacity 200ms ease}
+.toast.vis{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.toast{bottom:calc(86px + env(safe-area-inset-bottom))}}
+/* abas com traço deslizante */
+.abas{position:relative}
+.abas button[aria-selected=true]{border-bottom-color:transparent}
+.abas-ind{position:absolute;left:0;top:0;height:3px;background:var(--accent);border-radius:3px 3px 0 0;transition:transform 280ms var(--ease-out),width 280ms var(--ease-out),top 0s;pointer-events:none}
+/* ===== momentos ===== */
+/* modo de leitura */
+#app>:not(.top):not(.migalha):not(.rodape){zoom:var(--esc,1)}
+.bt-leitura{position:fixed;right:16px;bottom:22px;z-index:45;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--surface);color:var(--accent);font:600 19px var(--body);box-shadow:0 8px 22px -10px rgba(0,0,0,.45);transition:transform 160ms var(--ease-out)}
+.bt-leitura:active{transform:scale(.94)}
+@media (max-width:760px){.bt-leitura{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.leitura-painel{position:fixed;right:16px;bottom:82px;z-index:46;width:min(300px,calc(100vw - 32px));display:grid;gap:12px;animation:sobe 220ms var(--ease-out)}
+.leitura-painel[hidden]{display:none}
+@media (max-width:760px){.leitura-painel{bottom:calc(144px + env(safe-area-inset-bottom))}}
+.lp-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lp-bts{display:flex;gap:6px}.lp-bts .btn{min-width:48px;padding:6px 10px}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}}
+.sair-leitura{display:none}
+html.tela-limpa .top,html.tela-limpa .barra-baixo,html.tela-limpa .migalha,html.tela-limpa .rodape,html.tela-limpa .bt-leitura{display:none}
+html.tela-limpa body{padding-bottom:40px}
+html.tela-limpa .sair-leitura{display:block;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:60;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font:500 14px var(--body);padding:6px 12px;border-radius:999px;opacity:.85}
+/* continuar de onde parou e terço com contas */
+.continuar{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);margin-top:14px}
+.continuar .c-t{display:block;font-weight:600;font-size:19px;color:var(--title)}
+.continuar .c-r{display:block;font-style:italic;font-size:15px;color:var(--gold-ink)}
+.continuar .c-ic{width:34px;height:34px;flex:0 0 34px;color:var(--accent2)}
+.anel-terco{display:block;margin:14px auto 6px;width:min(260px,70vw);height:auto}
+.anel-terco circle{transition:fill 260ms ease,r 260ms var(--ease-out),stroke 260ms ease}
+.anel-terco .ct{fill:transparent;stroke:var(--gold);stroke-width:1.4}
+.anel-terco .ct.ok{fill:var(--accent);stroke:var(--accent)}
+.anel-terco .ct.agora{fill:var(--gold);stroke:var(--gold)}
+.anel-terco .fio{fill:none;stroke:var(--line2);stroke-width:1}
+.anel-terco text{font-family:var(--body);fill:var(--ink2);font-size:13px}
+.anel-terco .num{font-family:var(--disp);font-size:34px;fill:var(--title)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.top,.toast,.abas-ind,.leitura-painel,.card,.gaveta{transition:none;animation:none}}
+.anel-terco .ct{transform-box:fill-box;transform-origin:center}
+.anel-terco .ct.novo{animation:conta 520ms var(--ease-out)}
+.anel-terco .ct.agora{animation:pulsa 1.8s ease-in-out infinite}
+@keyframes conta{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes pulsa{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.anel-terco .ct{animation:none!important}}

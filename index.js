@@ -29,6 +29,9 @@ window.AC.montar(app,topo(),
   h('div',{class:'dupla'},
     h('a',{class:'card tile',href:'santo-vida.html?id='+k+'-0'},h('span',{class:'t-ic',html:I('saint')}),h('div',null,h('div',{class:'rot'},'Santo do dia'),h('div',{class:'t-v'},st.nome||''),h('div',{class:'t-m'},'Vida, palavras e oração'))),
     h('a',{class:'card tile',href:'terco.html?m='+mist},h('span',{class:'t-ic',html:I('rosary')}),h('div',null,h('div',{class:'rot'},'Terço de hoje'),h('div',{class:'t-v'},'Mistérios '+mist),h('div',{class:'t-m'},'Rezar conta por conta')))),
+  (()=>{const u=window.AC.ler?window.AC.ler('ac-ultimo',null):null;
+    if(!u||typeof u.u!=='string'||typeof u.t!=='string'||!/^(aula|biblia|vaticano2|doutrina-social|direito-canonico)\.html\?[\w=&%.,:+-]*(#[\w-]*)?$/.test(u.u)) return null;
+    return h('a',{class:'card continuar',href:u.u},h('span',{class:'c-ic',html:I('reading-1')}),h('span',null,h('span',{class:'c-r'},'Continuar de onde parou'),h('span',{class:'c-t'},u.t.slice(0,90))));})(),
   h('div',{class:'indice'},G.map(([g,itens])=>h('section',{class:'card grupo'},h('h2',null,g),
     h('ul',null,itens.map(([t,u,i,q])=>h('li',null,h('a',{href:u},h('span',{class:'g-ic',html:I(i)}),h('span',null,h('span',{class:'g-t'},t),h('span',{class:'g-q'},q)))))),
     g==='Estudar'&&feitas?h('div',{class:'barra','aria-label':feitas+' de '+total+' aulas estudadas'},h('i',{style:'width:'+Math.round(feitas/total*100)+'%'})):null))),
