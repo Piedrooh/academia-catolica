@@ -447,3 +447,5 @@ h1,h2,h3,h4{line-height:1.2}
 button,.btn,select,input[type=text],input[type=search],input[type=date],.ferr button,.abas button{min-height:var(--alvo)}
 a.tag{display:inline-flex;align-items:center;min-height:32px}
 .texto-pagina,.ev-texto,.par-cic,.oracao-texto{max-width:68ch}
+@media (max-width:760px){.abas{gap:4px}.abas button{padding:8px 12px}}
+.card p,.card li,article p{max-width:68ch}
