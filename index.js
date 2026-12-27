@@ -23,7 +23,7 @@ const S=[['Catecismo','catecismo.html','bible-1',feitas?feitas+' de '+total+' au
 window.AC.montar(app,topo(),
   h('section',{class:'hero'},h('div',{class:'hero-in'},
     h('div',{class:'data'},dataLonga(d)),h('h1',null,L.celebracao.nome),
-    h('div',{class:'linha'},window.AC.bolinha(L.cor),(L.celebracao.grauNome?L.celebracao.grauNome+' · ':'')+L.tempoNome),
+    h('div',{class:'linha'},(L.celebracao.grauNome?L.celebracao.grauNome+' · ':'')+L.tempoNome),
     h('div',{class:'hero-orn','aria-hidden':'true'},'✠'))),
   caixa,
   h('div',{class:'dupla'},
