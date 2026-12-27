@@ -28,7 +28,7 @@ const MENU=[
  ['Igreja',[['Papas e documentos','papas.html'],['Visitas virtuais','visitas.html']]],
  ['Meu espaço',[['Meu caderno','caderno.html']]],
  ['Sobre o site',[['Sobre e créditos','sobre.html'],['Privacidade','privacidade.html']]]];
-const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missa.html','papas.html','visitas.html','caderno.html'];
+const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missa.html','papas.html','visitas.html','caderno.html','sobre.html','privacidade.html'];
 function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});
