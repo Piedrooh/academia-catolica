@@ -16,4 +16,4 @@ body{background:#140e0b;color:#eadfc8}
 .secao:hover{border-color:#c9a24a}.s-t{color:#f1d58e}.s-q{color:#a8977a}
 .pe{color:#8a6e33}
 .baixo{background:#0e0907;border-top:1px solid rgba(201,162,74,.5)}.baixo a{color:#a8977a}.baixo a.ativo{color:#f1d58e}
-@media (max-width:760px){.hero h1{font-size:30px}.hero-in{padding:40px 18px 24px}}
+@media (max-width:760px){.hero h1{font-size:28px}.hero-in{padding:86px 22px 24px;border-radius:220px 220px 6px 6px}}
