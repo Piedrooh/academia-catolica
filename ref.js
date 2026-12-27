@@ -56,7 +56,7 @@ function segmentos(ref){
 const cache={};
 async function texto(ref){
   const s=segmentos(ref); if(!s||!s.segs.length) return null;
-  const j=cache[s.livro]||(cache[s.livro]=await (await fetch('data/biblia/'+s.livro+'.json')).json());
+  const j=cache[s.livro]||(cache[s.livro]=await (await fetch((window.AC_BASE||'')+'data/biblia/'+s.livro+'.json')).json());
   const out=[];
   for(const g of s.segs){ const cap=j.caps[g.cap-1]; if(!cap) continue;
     for(let v=g.de; v<=Math.min(g.ate,cap.length); v++) out.push({cap:g.cap,v,t:cap[v-1]}); }
