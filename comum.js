@@ -121,7 +121,7 @@ function abasComTraco(raiz){
 new MutationObserver(()=>abasComTraco()).observe(document.documentElement,{childList:true,subtree:true});
 /* topo que encolhe ao rolar */
 let encolhido=false;
-addEventListener('scroll',()=>{const e=scrollY>48; if(e!==encolhido){encolhido=e; document.documentElement.classList.toggle('rolou',e);}},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY, e=encolhido? y>16 : y>64; if(e!==encolhido){encolhido=e; document.documentElement.classList.toggle('rolou',e);}},{passive:true});
 /* modo de leitura: tamanho da letra e tela limpa, nas páginas de texto longo */
 const LEITURA=['evangelho.html','biblia.html','aula.html','santo-vida.html','oracoes.html','missa.html','vaticano2.html','doutrina-social.html','direito-canonico.html','exame.html'];
 const ESC=[0.9,1,1.1,1.2,1.35];
