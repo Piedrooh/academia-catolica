@@ -301,9 +301,9 @@ body.menu-aberto{overflow:hidden}
 :root{--logo-bg:#1f3f7a;--logo-ink:#f7efdc}
 :root[data-tema=escuro]{--logo-bg:#1f1611;--logo-ink:#d8b35e}
 @media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--logo-bg:#1f1611;--logo-ink:#d8b35e}}
-.logo{width:40px;height:40px;flex:none}
+.logo{width:50px;height:50px;flex:none}
 .logo .lb{fill:var(--logo-bg);stroke:var(--gold)}
 .logo .lf{fill:none;stroke:var(--gold);opacity:.8}
 .logo .li{fill:var(--logo-ink)}
 .logo .ll{fill:none;stroke:var(--logo-bg)}
-@media (max-width:760px){.logo{width:36px;height:36px}}
+@media (max-width:760px){.logo{width:44px;height:44px}}
