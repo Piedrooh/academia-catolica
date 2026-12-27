@@ -41,5 +41,5 @@ montar(app,topo([['Início','index.html'],['Liturgia']]),
     h('div',{class:'card'},h('ul',{class:'leituras'},GRAUS.map(g=>h('li',null,h('b',null,g[0]),g[1]))))),
   h('section',{class:'parte',id:'sacramentos'},h('header',null,h('h2',null,'Os sete sacramentos'),h('span',null,'sinais eficazes da graça, instituídos por Cristo')),
     h('div',{class:'grade'},SACR.map(s=>h('div',{class:'card'},h('h3',null,s[0]),h('p',{style:'margin:6px 0 10px'},s[2]),h('a',{href:'aula.html?a='+s[1]},'Estudar no Catecismo ›'))))),
-  h('p',{class:'fonte'},'Calendário litúrgico do Brasil calculado pelo Toma e Lê. '+window.LITURGIA.credito));
+  h('p',{class:'fonte'},'Calendário litúrgico do Brasil calculado pelo Tolle Lege. '+window.LITURGIA.credito));
 })();

@@ -47,7 +47,7 @@ window.AC.montar(app,topo([['Início','index.html'],['Catecismo']]),
     h('div',{class:'extras'},h('span',{class:'tag'},'Documentos:'),C.extras.map(x=>h('a',{href:x.url,target:'_blank',rel:'noopener'},x.titulo)))),
   h('div',{class:'abas',role:'tablist'},[['ordem','Na ordem do Catecismo'],['tema','Por tema']].map(([k,t])=>botoes[k]=h('button',{role:'tab',onclick:()=>ver(k)},t))),
   caixa,
-  h('p',{class:'fonte'},C.fonte+' O texto abre direto do site da Santa Sé; os guias de estudo são do Toma e Lê.'),
+  h('p',{class:'fonte'},C.fonte+' O texto abre direto do site da Santa Sé; os guias de estudo são do Tolle Lege.'),
   h('span',{html:ORN}));
 ver(modo);
 })();

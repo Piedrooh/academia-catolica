@@ -297,3 +297,13 @@ body.menu-aberto{overflow:hidden}
 .evbox .v{font-family:var(--roman);font-size:19px;color:var(--title);margin-bottom:6px}
 .evbox .ev-texto::after{background:linear-gradient(transparent,var(--surface))}
 .evbox.aberto .ev-texto{max-height:none}.evbox.aberto .ev-texto::after{display:none}
+/* logo: cruz sobre livro aberto, em quadro de inicial iluminada */
+:root{--logo-bg:#1f3f7a;--logo-ink:#f7efdc}
+:root[data-tema=escuro]{--logo-bg:#1f1611;--logo-ink:#d8b35e}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--logo-bg:#1f1611;--logo-ink:#d8b35e}}
+.logo{width:40px;height:40px;flex:none}
+.logo .lb{fill:var(--logo-bg);stroke:var(--gold)}
+.logo .lf{fill:none;stroke:var(--gold);opacity:.8}
+.logo .li{fill:var(--logo-ink)}
+.logo .ll{fill:none;stroke:var(--logo-bg)}
+@media (max-width:760px){.logo{width:36px;height:36px}}

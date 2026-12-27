@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Toma e Lê: sua biblioteca católica",
-  "short_name": "Toma e Lê",
+  "name": "Tolle Lege · Toma e Lê: Biblioteca Católica",
+  "short_name": "Tolle Lege",
   "description": "Catecismo, Bíblia, evangelho do dia, terço, orações, santo do dia, liturgia e Missa.",
   "lang": "pt-BR",
   "dir": "ltr",
@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ebe3d2",
-  "theme_color": "#dcc68f",
+  "background_color": "#efe4cc",
+  "theme_color": "#1f3f7a",
   "categories": ["education", "books", "lifestyle"],
   "icons": [
     {"src": "img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

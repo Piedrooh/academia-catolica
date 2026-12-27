@@ -33,7 +33,7 @@ window.AC.montar(app,topo(),
   h('div',{class:'secoes'},S.map(([t,u,i,q,barra])=>h('a',{class:'card secao',href:u},h('span',{class:'s-ic',html:I(i)}),h('span',{class:'s-t'},t),h('span',{class:'s-q'},q),
     barra&&feitas?h('div',{class:'barra'},h('i',{style:'width:'+Math.round(feitas/total*100)+'%'})):null))),
   window.AC.instalado()?null:h('div',{class:'card app-card'},
-    h('div',null,h('h3',{style:'margin:0'},'Leve o Toma e Lê no celular'),
+    h('div',null,h('h3',{style:'margin:0'},'Leve o Tolle Lege no celular'),
       h('p',{class:'aviso',style:'margin:4px 0 0'},'Instale como aplicativo: abre pelo ícone na tela inicial e funciona sem internet.')),
     h('button',{class:'btn',onclick:()=>window.AC.instalar()},'Baixar o app')),
   h('p',{class:'pe'},'✠ Ad maiorem Dei gloriam ✠'));

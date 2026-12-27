@@ -1,4 +1,4 @@
-/* Toma e Lê: utilidades comuns. Sem dependências externas. */
+/* Tolle Lege: utilidades comuns. Sem dependências externas. */
 (function(){
 'use strict';
 function h(tag, attrs, ...kids){
@@ -16,7 +16,7 @@ aplicarTema(temaAtual());
 if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{if(!localStorage.getItem('ac-tema')) aplicarTema(temaAtual());}catch(e){}});
 const ler=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v;}catch(e){return d;}};
 const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-const CRUZ='<svg class="cruz" viewBox="0 0 30 38" aria-hidden="true"><path fill="currentColor" d="M12 0h6v10h10v6H18v22h-6V16H2v-6h10z"/></svg>';
+const CRUZ='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect class="lb" x="1.2" y="1.2" width="45.6" height="45.6" rx="3" stroke-width="2.4"/><rect class="lf" x="5" y="5" width="38" height="38" rx="1.5" stroke-width=".9"/><path class="li" d="M21.2 8.5h5.6l-.6 2.2v4.6h4.6l2.2-.6v5.6l-2.2-.6h-4.6v11.6h-3.6V19.7h-4.6l-2.2.6v-5.6l2.2.6h4.6v-4.6z"/><path class="li" d="M24 33.4c-3.9-2.4-9.4-2.6-13.6-1.2v7.4c4.2-1.4 9.7-1.2 13.6 1.4 3.9-2.6 9.4-2.8 13.6-1.4v-7.4c-4.2-1.4-9.7-1.2-13.6 1.2z"/><path class="ll" stroke-width=".8" d="M24 33.6v7.2M13 35.2c2.8-.6 5.8-.4 8.4.6M13 37.6c2.8-.6 5.8-.4 8.4.6M35 35.2c-2.8-.6-5.8-.4-8.4.6M35 37.6c-2.8-.6-5.8-.4-8.4.6"/></svg>';
 const ORN='<svg class="orn" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7h70M110 7h70" stroke="currentColor" stroke-width="1"/><path fill="currentColor" d="M88 1h4v4h4v4h-4v4h-4V9h-4V5h4z"/><circle cx="76" cy="7" r="2" fill="currentColor"/><circle cx="104" cy="7" r="2" fill="currentColor"/></svg>';
 /* menu lateral: só aparecem as páginas que já existem (PAGINAS) */
 const MENU=[
@@ -32,7 +32,7 @@ function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});
   const g=h('nav',{class:'gaveta','aria-label':'Menu',id:'gaveta'},
-    h('div',{class:'gaveta-topo'},h('b',null,'Toma e Lê'),h('button',{class:'fechar','aria-label':'Fechar menu',onclick:()=>fechar()},'×')),
+    h('div',{class:'gaveta-topo'},h('b',null,'Tolle Lege'),h('button',{class:'fechar','aria-label':'Fechar menu',onclick:()=>fechar()},'×')),
     MENU.map(([grupo,itens])=>{const ok=itens.filter(i=>PAGINAS.includes(i[1])); if(!ok.length) return null;
       return h('div',{class:'gaveta-grupo'},grupo!=='Início'?h('div',{class:'gaveta-rot'},grupo):null,ok.map(([t,u])=>h('a',{href:u,class:u===atual?'ativo':null},h('span',{class:'gi',html:ic(ICMENU[u]||'cross')}),t)));}),
     instalado()?null:h('div',{class:'gaveta-grupo'},h('button',{class:'btn gaveta-app',onclick:()=>{fechar();instalar();}},'Baixar o app')));
@@ -56,10 +56,10 @@ function aviso(titulo,passos){
   document.body.append(fundo); fundo.querySelector('button').focus();
 }
 async function instalar(){
-  if(instalado()) return aviso('O app já está instalado',['Abra o Toma e Lê pelo ícone na tela inicial do celular.']);
+  if(instalado()) return aviso('O app já está instalado',['Abra o Tolle Lege pelo ícone na tela inicial do celular.']);
   if(pedido){ pedido.prompt(); const r=await pedido.userChoice.catch(()=>null); if(r&&r.outcome==='accepted'){pedido=null;} return; }
   if(ehIOS()) return aviso('Instalar no iPhone ou iPad',['Abra este site no Safari.','Toque no botão Compartilhar (o quadrado com a seta para cima).','Escolha “Adicionar à Tela de Início” e depois “Adicionar”.']);
-  aviso('Instalar o app',['No Chrome do celular, toque no menu ⋮ no canto de cima.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone do Toma e Lê aparece na tela inicial e funciona sem internet.']);
+  aviso('Instalar o app',['No Chrome do celular, toque no menu ⋮ no canto de cima.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone do Tolle Lege aparece na tela inicial e funciona sem internet.']);
 }
 const ic=(n,c)=>{const v=(window.ICONES||{})[n]||''; return c? v.replace('class="ic"','class="ic '+c+'"') : v;};
 const ICB={ini:()=>ic('church-2'),cic:()=>ic('bible-1'),bib:()=>ic('bible-2'),ter:()=>ic('rosary'),
@@ -85,7 +85,7 @@ function topo(migalhas){
   pintar();
   const t=h('header',{class:'top'},
     voltar,palitos,
-    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Toma e Lê</b><small>Sua biblioteca católica</small></span>'}),modo);
+    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Tolle Lege</b><small>Toma e Lê: Biblioteca Católica</small></span>'}),modo);
   const w=document.createDocumentFragment(); w.append(t);
   if(migalhas) w.append(h('nav',{class:'migalha','aria-label':'Caminho'}, migalhas.map((m,i)=>[i?' › ':'', m[1]? h('a',{href:m[1]},m[0]) : m[0]])));
   return w;

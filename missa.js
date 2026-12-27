@@ -22,6 +22,6 @@ montar(app,topo([['Início','index.html'],['Missa']]),
   h('section',{class:'parte'},h('header',null,h('h2',null,M.depois.titulo)),h('div',{class:'card'},lista(M.depois.itens))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Diferenças entre as duas formas')),h('div',{class:'card'},lista(M.diferencas))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Glossário')),h('div',{class:'card'},lista(M.glossario))),
-  h('p',{class:'fonte'},'Explicações do Toma e Lê. Respostas do povo conforme o Missal Romano em uso no Brasil; textos latinos do Missal de 1962.'));
+  h('p',{class:'fonte'},'Explicações do Tolle Lege. Respostas do povo conforme o Missal Romano em uso no Brasil; textos latinos do Missal de 1962.'));
 mostrar(forma);
 })();

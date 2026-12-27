@@ -15,5 +15,5 @@ montar(app,topo([['Início','index.html'],['Exame para a confissão']]),
       h('div',{class:'dentro exame-q'},g.q.map(q=>h('label',null,h('input',{type:'checkbox','data-q':q,onchange:resumo}),h('span',null,q))),
         h('p',{class:'aviso'},h('a',{href:'aula.html?a='+g.ref},'Estudar no Catecismo ›')))))),
   marcados,
-  h('p',{class:'fonte'},'Perguntas escritas pelo Toma e Lê a partir dos mandamentos, como o Catecismo os explica.'));
+  h('p',{class:'fonte'},'Perguntas escritas pelo Tolle Lege a partir dos mandamentos, como o Catecismo os explica.'));
 })();

@@ -20,6 +20,6 @@ montar(app,topo([['Início','index.html'],['Direito Canônico']]),
         h('p',null,h('a',{href:l.url,target:'_blank',rel:'noopener'},'Ler este livro no Código oficial ›')))))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Cânones mais procurados')),h('div',{class:'card'},h('ul',{class:'leituras'},C.canones_famosos.map(c=>h('li',null,h('b',null,c.n),h('strong',null,c.tema+': '),c.explica))))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Glossário')),h('div',{class:'card'},h('ul',{class:'leituras'},C.glossario.map(g=>h('li',null,h('b',null,g.termo),g.def))))),
-  h('p',{class:'fonte'},'Texto oficial no site da Santa Sé (vatican.va). O PDF em português pode não trazer a reforma do Livro VI de 2021. Explicações escritas pelo Toma e Lê; não substituem orientação de um canonista.'),h('span',{html:ORN}));
+  h('p',{class:'fonte'},'Texto oficial no site da Santa Sé (vatican.va). O PDF em português pode não trazer a reforma do Livro VI de 2021. Explicações escritas pelo Tolle Lege; não substituem orientação de um canonista.'),h('span',{html:ORN}));
 if(location.hash){const el=document.getElementById(location.hash.slice(1)); if(el) el.open=true;}
 })();

@@ -30,6 +30,6 @@ montar(app,topo([['Início','index.html'],['Compêndio em perguntas']]),
     h('div',{class:'ferr'},h('a',{class:'btn leve',href:C.url,target:'_blank',rel:'noopener'},'Ler o Compêndio oficial ›')),
     h('ul',{class:'leituras'},C.partes.filter(p=>p.perguntas_n).map(p=>h('li',null,h('b',null,'Perguntas '+p.perguntas_n),p.titulo)))),
   h('h2',null,'Quiz'),area,
-  h('p',{class:'fonte'},'Texto oficial do Compêndio no site da Santa Sé (vatican.va). Perguntas do quiz escritas pelo Toma e Lê.'));
+  h('p',{class:'fonte'},'Texto oficial do Compêndio no site da Santa Sé (vatican.va). Perguntas do quiz escritas pelo Tolle Lege.'));
 inicio();
 })();

@@ -24,6 +24,6 @@ montar(app,topo([['Início','index.html'],['Orações']]),
     h('div',{class:'card'},O.divina_misericordia.nota?h('p',{class:'aviso',style:'margin-top:0'},O.divina_misericordia.nota):null,
       h('ol',{class:'perg'},O.divina_misericordia.como.map(x=>h('li',null,x.replace(/^\d+\.\s*/,'')))),
       O.divina_misericordia.oracoes.map(o=>typeof o==='string'?h('p',{class:'oracao-txt'},o):h('div',{style:'margin-top:12px'},h('b',null,o.titulo),h('div',{class:'oracao-txt'},o.texto))))),
-  h('p',{class:'fonte'},'Orações tradicionais da Igreja. Os textos marcados como explicação são do Toma e Lê.'));
+  h('p',{class:'fonte'},'Orações tradicionais da Igreja. Os textos marcados como explicação são do Tolle Lege.'));
 if(location.hash){const el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS'){el.open=true; el.scrollIntoView();}}
 })();
