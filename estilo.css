@@ -176,3 +176,13 @@ body.menu-aberto{overflow:hidden}
 .plano-lista input{width:18px;height:18px;vertical-align:-3px}
 .exame-q label{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
 .exame-q input{width:18px;height:18px;margin-top:4px;flex:none}
+.opcoes{display:grid;gap:8px}
+.opcao{text-align:left;border:1px solid var(--gold2);background:#fff;border-radius:10px;padding:10px 14px;font-size:17px}
+.opcao:hover:not(:disabled){border-color:var(--gold3)}
+.opcao.certa{background:#dfeed8;border-color:#3f7a3a}
+.opcao.errada{background:#f6dcd9;border-color:#a3221c}
+.papas{list-style:none;padding:0;margin:0}
+.papas li.papa{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line)}
+.papas .pn{flex:none;width:38px;text-align:right;font-family:var(--disp);font-weight:700;color:var(--gold3)}
+.papas .pnota{font-size:15px;color:var(--ink2)}
+.papas li.secnome{margin:14px 0 4px}
