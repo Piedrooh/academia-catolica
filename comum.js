@@ -1,4 +1,4 @@
-/* Academia Católica: utilidades comuns. Sem dependências externas. */
+/* Toma e Lê: utilidades comuns. Sem dependências externas. */
 (function(){
 'use strict';
 function h(tag, attrs, ...kids){
@@ -32,7 +32,7 @@ function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});
   const g=h('nav',{class:'gaveta','aria-label':'Menu',id:'gaveta'},
-    h('div',{class:'gaveta-topo'},h('b',null,'Academia Católica'),h('button',{class:'fechar','aria-label':'Fechar menu',onclick:()=>fechar()},'×')),
+    h('div',{class:'gaveta-topo'},h('b',null,'Toma e Lê'),h('button',{class:'fechar','aria-label':'Fechar menu',onclick:()=>fechar()},'×')),
     MENU.map(([grupo,itens])=>{const ok=itens.filter(i=>PAGINAS.includes(i[1])); if(!ok.length) return null;
       return h('div',{class:'gaveta-grupo'},grupo!=='Início'?h('div',{class:'gaveta-rot'},grupo):null,ok.map(([t,u])=>h('a',{href:u,class:u===atual?'ativo':null},h('span',{class:'gi',html:ic(ICMENU[u]||'cross')}),t)));}),
     instalado()?null:h('div',{class:'gaveta-grupo'},h('button',{class:'btn gaveta-app',onclick:()=>{fechar();instalar();}},'Baixar o app')));
@@ -56,10 +56,10 @@ function aviso(titulo,passos){
   document.body.append(fundo); fundo.querySelector('button').focus();
 }
 async function instalar(){
-  if(instalado()) return aviso('O app já está instalado',['Abra a Academia Católica pelo ícone na tela inicial do celular.']);
+  if(instalado()) return aviso('O app já está instalado',['Abra o Toma e Lê pelo ícone na tela inicial do celular.']);
   if(pedido){ pedido.prompt(); const r=await pedido.userChoice.catch(()=>null); if(r&&r.outcome==='accepted'){pedido=null;} return; }
   if(ehIOS()) return aviso('Instalar no iPhone ou iPad',['Abra este site no Safari.','Toque no botão Compartilhar (o quadrado com a seta para cima).','Escolha “Adicionar à Tela de Início” e depois “Adicionar”.']);
-  aviso('Instalar o app',['No Chrome do celular, toque no menu ⋮ no canto de cima.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone da Academia Católica aparece na tela inicial e funciona sem internet.']);
+  aviso('Instalar o app',['No Chrome do celular, toque no menu ⋮ no canto de cima.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone do Toma e Lê aparece na tela inicial e funciona sem internet.']);
 }
 const ic=(n,c)=>{const v=(window.ICONES||{})[n]||''; return c? v.replace('class="ic"','class="ic '+c+'"') : v;};
 const ICB={ini:()=>ic('church-2'),cic:()=>ic('bible-1'),bib:()=>ic('bible-2'),ter:()=>ic('rosary'),
@@ -85,7 +85,7 @@ function topo(migalhas){
   pintar();
   const t=h('header',{class:'top'},
     voltar,palitos,
-    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Academia Católica</b><small>Fé, Escritura, oração e liturgia</small></span>'}),modo);
+    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Toma e Lê</b><small>Sua biblioteca católica</small></span>'}),modo);
   const w=document.createDocumentFragment(); w.append(t);
   if(migalhas) w.append(h('nav',{class:'migalha','aria-label':'Caminho'}, migalhas.map((m,i)=>[i?' › ':'', m[1]? h('a',{href:m[1]},m[0]) : m[0]])));
   return w;

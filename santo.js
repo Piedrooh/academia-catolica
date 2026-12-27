@@ -28,5 +28,5 @@ montar(app,topo([['Início','index.html'],['Santo do dia']]),
     h('div',{class:'ferr',style:'margin-top:10px'},inp,
       h('button',{class:'btn',onclick:()=>{const v=inp.value; if(!v) return; const c=v.slice(5); gravar('ac-aniversario',c); location.href='santo.html?d='+c;}},'Ver o meu santo'),
       aniv? h('a',{href:'santo-vida.html?id='+aniv+'-0'},'Seu santo: '+(S[aniv]||[{}])[0].nome):null)),
-  h('p',{class:'fonte'},'Histórias e orações escritas pela Academia Católica a partir do calendário romano e do Martirológio. A data de um santo costuma ser a da sua morte, o seu “nascimento para o céu”.'));
+  h('p',{class:'fonte'},'Histórias e orações escritas pelo Toma e Lê a partir do calendário romano e do Martirológio. A data de um santo costuma ser a da sua morte, o seu “nascimento para o céu”.'));
 })();

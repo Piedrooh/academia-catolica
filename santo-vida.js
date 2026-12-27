@@ -6,7 +6,7 @@ let id=q.get('id')||''; let k=id.slice(0,5), i=parseInt(id.slice(6),10)||0;
 if(!S[k]){k=chave(hoje.getMonth()+1,hoje.getDate()); i=0;}
 if(!S[k][i]) i=0;
 const s=S[k][i], [mm,dd]=k.split('-').map(Number), dia=dd+' de '+MESES[mm-1];
-document.title=s.nome+' · Academia Católica';
+document.title=s.nome+' · Toma e Lê';
 const corpo=h('div',null,h('p',{class:'aviso'},'Carregando…'));
 const ant=new Date(2024,mm-1,dd-1), pro=new Date(2024,mm-1,dd+1);
 const ch=d=>chave(d.getMonth()+1,d.getDate()), dt=d=>d.getDate()+' de '+MESES[d.getMonth()];
@@ -19,7 +19,7 @@ montar(app,topo([['Início','index.html'],['Santo do dia','santo.html?d='+k],[s.
     h('a',{class:'btn leve',href:'santo-vida.html?id='+ch(ant)+'-0'},'‹ '+dt(ant)),
     h('a',{class:'btn leve',href:'santo-vida.html?id='+ch(pro)+'-0'},dt(pro)+' ›'),
     h('a',{href:'santo-vida.html'},'Santo de hoje')),
-  h('p',{class:'fonte'},'Vida, fatos e curiosidades escritos pela Academia Católica a partir do calendário romano, do Martirológio e das biografias conhecidas. Quando a história vem só da tradição, o texto diz isso.'));
+  h('p',{class:'fonte'},'Vida, fatos e curiosidades escritos pelo Toma e Lê a partir do calendário romano, do Martirológio e das biografias conhecidas. Quando a história vem só da tradição, o texto diz isso.'));
 function fato(rot,v){ if(!v||(Array.isArray(v)&&!v.length)) return null; return h('div',null,h('div',{class:'rot'},rot),h('div',{class:'v'},Array.isArray(v)?v.join(', '):v)); }
 function mostrar(p){
   corpo.textContent='';

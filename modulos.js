@@ -22,7 +22,7 @@ function lista(){
 }
 function detalhe(m){
   const i=itens.indexOf(m), ant=itens[i-1], pro=itens[i+1], pg=location.pathname.split('/').pop();
-  document.title=K.tit(m)+' · '+K.nome+' · Academia Católica';
+  document.title=K.tit(m)+' · '+K.nome+' · Toma e Lê';
   const bt=h('button',{class:'btn'+(feitos[m.id]?' leve':''),onclick:()=>{const f=ler(chave,{}); if(f[m.id]) delete f[m.id]; else f[m.id]=Date.now(); gravar(chave,f); bt.textContent=f[m.id]?'Estudado ✓':'Marcar como estudado'; bt.className='btn'+(f[m.id]?' leve':'');}},feitos[m.id]?'Estudado ✓':'Marcar como estudado');
   montar(app,topo([['Início','index.html'],[K.nome,pg],[K.tit(m)]]),
     h('div',{class:'secnome',style:'margin-top:0'},K.rot(m)),h('h1',null,K.tit(m)),h('p',{class:'sub'},K.meta(m)),

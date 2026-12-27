@@ -18,6 +18,6 @@ montar(app,topo([['Início','index.html'],['Papas e documentos']]),
     Object.entries(porPapa).map(([papa,ds])=>h('details',{class:'card',style:'margin-bottom:10px',open:papa===A.nome||null},h('summary',null,papa+' · '+ds.length),
       h('div',{class:'dentro'},h('ul',{class:'leituras'},ds.map(d=>h('li',null,h('b',null,d.tipo),d.url?h('a',{href:d.url,target:'_blank',rel:'noopener'},d.titulo):d.titulo,' · '+d.data,h('div',{class:'aviso',style:'margin:2px 0 0'},d.tema)))))))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Linha do tempo')),h('div',{class:'ferr',style:'margin-bottom:10px'},f),h('div',{class:'card'},lista)),
-  h('p',{class:'fonte'},'Ordem dos papas conforme a lista oficial da Santa Sé. Links para os documentos no site da Santa Sé (vatican.va). Notas escritas pela Academia Católica.'));
+  h('p',{class:'fonte'},'Ordem dos papas conforme a lista oficial da Santa Sé. Links para os documentos no site da Santa Sé (vatican.va). Notas escritas pelo Toma e Lê.'));
 render();
 })();

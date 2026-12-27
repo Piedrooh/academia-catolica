@@ -25,7 +25,7 @@ async function capitulo(){
   const c=Math.min(Math.max(parseInt(q.get('c'),10)||1,1),livro.caps);
   const vs=(q.get('v')||'').split('-').map(Number); const v1=vs[0]||0, v2=vs[1]||v1;
   gravar('ac-biblia-ult',{l:livro.c,c});
-  document.title=livro.n+' '+c+' · Bíblia · Academia Católica';
+  document.title=livro.n+' '+c+' · Bíblia · Toma e Lê';
   const corpo=h('div',{class:'card texto-biblico'},'Carregando…');
   const tam=ler('ac-biblia-tam',19);
   const nav=()=>h('div',{class:'rodape-aula'},

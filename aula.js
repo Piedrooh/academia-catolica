@@ -3,7 +3,7 @@ const {h,topo,ler,gravar}=window.AC, app=document.getElementById('app'), C=windo
 const q=new URLSearchParams(location.search), todas=C.partes.flatMap(p=>p.aulas.map(a=>({...a,parte:p})));
 let i=todas.findIndex(a=>a.id===q.get('a')); if(i<0) i=0;
 const A=todas[i], par=parseInt(q.get('p'),10);
-document.title='Aula '+A.n+' · '+A.titulo+' · Academia Católica';
+document.title='Aula '+A.n+' · '+A.titulo+' · Toma e Lê';
 const feitas=ler('ac-cic-feitas',{}), notas=ler('ac-notas',{});
 let aba=q.get('aba')|| (par? 'texto':'estudo');
 const urlItem=it=>it.url;
@@ -94,6 +94,6 @@ window.AC.montar(app,topo([['Início','index.html'],['Catecismo','catecismo.html
     ant?h('a',{class:'btn leve',href:'aula.html?a='+ant.id},'‹ Aula '+ant.n):h('span'),
     concl,
     prox?h('a',{class:'btn leve',href:'aula.html?a='+prox.id},'Aula '+prox.n+' ›'):h('a',{class:'btn leve',href:'catecismo.html'},'Voltar ao índice')),
-  h('p',{class:'fonte'},C.fonte+' Guias de estudo escritos pela Academia Católica.'));
+  h('p',{class:'fonte'},C.fonte+' Guias de estudo escritos pelo Toma e Lê.'));
 mostrar(aba);
 })();

@@ -1,4 +1,4 @@
-/* Exame de consciência: perguntas escritas pela Academia Católica, a partir dos mandamentos (cf. CIC 2052-2557). */
+/* Exame de consciência: perguntas escritas pelo Toma e Lê, a partir dos mandamentos (cf. CIC 2052-2557). */
 window.EXAME={
 passos:[
  'Reze ao Espírito Santo pedindo luz para conhecer seus pecados e arrependimento sincero.',
