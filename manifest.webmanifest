@@ -1,0 +1,15 @@
+{
+  "name": "Academia Católica",
+  "short_name": "Academia Católica",
+  "description": "Catecismo, Bíblia, evangelho do dia, orações, santo do dia, liturgia e Missa.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ebe3d2",
+  "theme_color": "#dcc68f",
+  "icons": [
+    {"src": "img/icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
