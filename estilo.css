@@ -1,0 +1,104 @@
+/* Academia Católica: pergaminho, sépia e ouro, no clima das páginas antigas da Santa Sé. Letras Garamond. */
+@font-face{font-family:'EB Garamond';font-weight:400;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-style:italic;src:url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:500;src:url(fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:600;src:url(fonts/eb-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+:root{
+  --parch:#ebe3d2;--parch2:#e2d6bb;--card:#f7f1e3;
+  --wine:#5c3310;--wine2:#8a5a1c;--wine3:#efe2c2;
+  --gold:#c09b45;--gold2:#dcc488;--gold3:#7a5a1a;
+  --blue:#2f4a6d;--blue2:#e3eaf3;
+  --ink:#3a2a18;--ink2:#6e5a40;--line:rgba(125,95,31,.3);
+  --disp:'Cormorant Garamond','EB Garamond',Georgia,serif;--body:'EB Garamond',Georgia,serif;
+  --sh:0 8px 24px rgba(60,40,20,.12),0 2px 5px rgba(60,40,20,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{font-family:var(--body);font-size:18px;line-height:1.5;color:var(--ink);min-height:100vh;
+  background:radial-gradient(900px 380px at 50% -8%,rgba(255,250,235,.9),rgba(255,250,235,0) 70%),
+  radial-gradient(800px 600px at 0% 100%,rgba(205,180,125,.25),rgba(205,180,125,0) 70%),
+  linear-gradient(180deg,#efe8d8 0%,#e8e0cd 55%,#e1d5b9 100%);background-attachment:fixed}
+a{color:var(--wine)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--wine2);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 70px}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0 -16px 20px;flex-wrap:wrap;background:linear-gradient(180deg,#f3e7c6,#dcc68f);border-bottom:2px solid var(--gold);box-shadow:0 2px 8px rgba(90,60,20,.15)}
+.top a.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.cruz{width:30px;height:38px;color:var(--gold)}
+.marca b{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:.4px;line-height:1}
+.marca small{display:block;font-family:var(--disp);font-style:italic;font-weight:600;font-size:15px;color:var(--ink2)}
+.top .sp{flex:1}
+.migalha{font-size:15px;color:var(--ink2)}
+.migalha a{color:var(--ink2)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;color:var(--wine);margin:0}
+h1{font-size:40px;line-height:1.08}
+h2{font-size:28px;margin:26px 0 10px}
+h3{font-size:22px}
+.sub{font-family:var(--disp);font-style:italic;font-weight:600;font-size:19px;color:var(--ink2);margin:4px 0 0}
+.orn{display:block;width:180px;margin:14px auto;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--gold2);border-radius:14px;box-shadow:var(--sh);padding:18px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.sec{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);position:relative;min-height:170px;transition:transform .15s}
+a.sec:hover{transform:translateY(-2px)}
+.sec .ic{width:40px;height:40px;color:var(--wine)}
+.sec h3{margin-top:4px}
+.sec p{margin:0;color:var(--ink2);font-size:16px}
+.sec .estado{margin-top:auto;font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3)}
+.sec.breve{opacity:.62}
+.barra{height:8px;background:var(--parch2);border-radius:99px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--wine2));border-radius:99px}
+.hoje{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 22px;border-left:5px solid var(--gold)}
+.hoje .data{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--wine)}
+.hoje p{margin:2px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold3);background:linear-gradient(180deg,#f6e6b5,#c9a44f);color:var(--wine);font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:9px 18px;border-radius:999px;text-decoration:none}
+.btn.leve{background:var(--card);color:var(--wine)}
+.btn:disabled{opacity:.4;cursor:default}
+.pilulas{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--ink2);background:#fff}
+/* catecismo */
+.parte{margin-top:30px}
+.parte header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--gold2);padding-bottom:6px;margin-bottom:12px}
+.parte header h2{margin:0}
+.parte header span{font-family:var(--disp);font-style:italic;font-weight:600;font-size:20px;color:var(--ink2)}
+.secnome{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3);margin:16px 0 8px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mod{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:14px 16px}
+.mod .num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:20px;color:var(--wine);border:2px solid var(--gold2);background:#fff}
+.mod.feito .num{background:var(--wine);color:#fff;border-color:var(--wine)}
+.mod .rot{font-size:14px;color:var(--gold3);font-family:var(--disp);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.mod .tit{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.15;color:var(--wine)}
+.mod .meta{font-size:15px;color:var(--ink2);margin-top:2px}
+.ferr{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ferr input{font:inherit;font-size:17px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;width:150px;background:#fff}
+.extras{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.extras a{font-size:15px}
+/* aula */
+.abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 16px;flex-wrap:wrap}
+.abas button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--ink2)}
+.abas button[aria-selected=true]{color:var(--wine);border-bottom-color:var(--wine)}
+.art{margin-bottom:16px}
+.art h3 a{text-decoration:none}
+.art .par{font-size:15px;color:var(--gold3);font-family:var(--disp);font-weight:700;letter-spacing:.8px}
+.art ul{margin:8px 0 0;padding-left:22px}
+.art li{margin:3px 0}
+.bib{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.leitor{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.leitor iframe{display:block;width:100%;height:78vh;border:0;background:#f4eee1}
+.leitor .barra2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--parch2);border-bottom:1px solid var(--line);font-size:15px}
+.leitor .barra2 .sp{flex:1}
+.saltos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.saltos button{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px}
+.perg{counter-reset:p;list-style:none;padding:0;margin:0}
+.perg li{counter-increment:p;margin:0 0 12px;padding-left:36px;position:relative}
+.perg li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--wine3);color:var(--wine);display:grid;place-items:center;font-family:var(--disp);font-weight:700}
+textarea{width:100%;min-height:180px;font:inherit;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical}
+.rodape-aula{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:24px}
+.fonte{font-size:14px;color:var(--ink2);margin-top:34px;text-align:center}
+.aviso{font-size:15px;color:var(--ink2);margin:8px 0 0}
+.nota-item{margin-bottom:12px}
+.nota-item pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
+@media (max-width:640px){h1{font-size:32px}.marca b{font-size:24px}.leitor iframe{height:72vh}body{font-size:17px}}
