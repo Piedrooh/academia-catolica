@@ -18,11 +18,11 @@ const MENU=[
  ['Início',[['Início','index.html']]],
  ['Estudo',[['Catecismo','catecismo.html'],['Compêndio em perguntas','compendio.html'],['Concílio Vaticano II','vaticano2.html'],['Doutrina Social','doutrina-social.html'],['Direito Canônico','direito-canonico.html']]],
  ['Escritura',[['Bíblia','biblia.html'],['Plano de leitura','plano.html'],['Evangelho do dia','evangelho.html']]],
- ['Oração',[['Orações','oracoes.html'],['Exame para a confissão','exame.html'],['Santo do dia','santo.html']]],
+ ['Oração',[['Orações','oracoes.html'],['Terço','terco.html'],['Exame para a confissão','exame.html'],['Santo do dia','santo.html']]],
  ['Liturgia',[['Calendário litúrgico','liturgia.html'],['Missa','missa.html']]],
  ['Igreja',[['Papas e documentos','papas.html'],['Visitas virtuais','visitas.html']]],
  ['Meu espaço',[['Meu caderno','caderno.html']]]];
-const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','exame.html','santo.html','liturgia.html','missa.html','papas.html','visitas.html','caderno.html'];
+const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missa.html','papas.html','visitas.html','caderno.html'];
 function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});

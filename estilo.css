@@ -186,3 +186,29 @@ body.menu-aberto{overflow:hidden}
 .papas .pn{flex:none;width:38px;text-align:right;font-family:var(--disp);font-weight:700;color:var(--gold3)}
 .papas .pnota{font-size:15px;color:var(--ink2)}
 .papas li.secnome{margin:14px 0 4px}
+/* v6: início, santo, terço, temas */
+.hoje{align-items:flex-start}
+.hoje-info{flex:1 1 320px;min-width:0}
+.hoje-grade .ir{font-size:15px;color:var(--gold3);margin-top:2px}
+.evbox{flex:0 1 360px;min-width:260px;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.evbox .rot{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold3)}
+.evbox .v{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--wine);margin-bottom:6px}
+.evbox .ev-texto{max-height:5.4em;overflow:hidden;position:relative;font-size:16px}
+.evbox .ev-texto::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(rgba(255,253,247,0),#fffdf7)}
+.evbox.aberto .ev-texto{max-height:none}
+.evbox.aberto .ev-texto::after{display:none}
+@media (max-width:700px){.evbox{flex-basis:100%}}
+.fatos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.fatos .rot{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold3)}
+.fatos .v{line-height:1.35}
+blockquote.frase{margin:10px 0 0;border-left:5px solid var(--gold)}
+blockquote.frase p{font-style:italic;font-size:19px;margin:0}
+blockquote.frase footer{margin-top:6px;color:var(--ink2);font-size:15px}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tema h3{margin:0 0 4px}
+.tema ul.leituras{margin-top:8px}
+.passo{min-height:220px}
+.contas{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 12px}
+.contas i{width:20px;height:20px;border-radius:50%;border:2px solid var(--gold3);background:#fff}
+.contas i.ok{background:var(--gold)}
+.ferr button[aria-selected=true]{background:var(--wine);color:#fff;border-color:var(--wine)}

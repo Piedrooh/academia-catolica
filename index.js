@@ -24,12 +24,19 @@ function sec(k,tit,txt,href,estado,extra){
 window.AC.montar(app,topo(),
   (()=>{const L=window.LITURGIA.dia(new Date()), d=new Date(), k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), st=(window.SANTOS[k]||[{}])[0];
     const mist=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'][d.getDay()];
-    return h('div',{class:'card hoje'},h('div',{style:'width:100%'},h('div',{class:'data'},dataLonga(d).replace(/^./,c=>c.toUpperCase())),
+    const ev=L.leituras.evangelho, texto=h('div',{class:'passagem ev-texto'},'Carregando…'), mais=h('button',{class:'btn leve','aria-expanded':'false'},'Ler o evangelho completo');
+    const caixa=h('aside',{class:'evbox'},h('div',{class:'rot'},'Evangelho de hoje'),h('div',{class:'v'},ev),texto,
+      h('div',{class:'ferr',style:'margin-top:8px'},mais,h('a',{href:'evangelho.html'},'Todas as leituras')));
+    mais.onclick=()=>{const ab=caixa.classList.toggle('aberto'); mais.setAttribute('aria-expanded',String(ab)); mais.textContent=ab?'Fechar':'Ler o evangelho completo';};
+    if(window.REF&&window.REF.texto) window.REF.texto(ev).then(t=>{texto.textContent=''; let cap=null;
+      t.versos.forEach(v=>{ if(cap!==null&&v.cap!==cap) texto.append(h('br')); cap=v.cap; texto.append(h('sup',null,v.v),' ',v.t,' '); });})
+      .catch(()=>{texto.textContent='Não consegui carregar o texto agora.';});
+    return h('div',{class:'card hoje'},h('div',{class:'hoje-info'},h('div',{class:'data'},dataLonga(d).replace(/^./,c=>c.toUpperCase())),
       h('p',{style:'margin:2px 0 12px'},window.AC.bolinha(L.cor),L.celebracao.nome+' · '+L.tempoNome),
       h('div',{class:'hoje-grade'},
-        h('a',{href:'evangelho.html'},h('div',{class:'rot'},'Evangelho do dia'),h('div',{class:'v'},L.leituras.evangelho)),
-        h('a',{href:'santo.html'},h('div',{class:'rot'},'Santo do dia'),h('div',{class:'v'},st.nome||'')),
-        h('a',{href:'oracoes.html#terco'},h('div',{class:'rot'},'Terço de hoje'),h('div',{class:'v'},'Mistérios '+mist)))));})(),
+        h('a',{href:'santo-vida.html?id='+k+'-0'},h('div',{class:'rot'},'Santo do dia'),h('div',{class:'v'},st.nome||''),h('div',{class:'ir'},'Ver a vida completa ›')),
+        h('a',{href:'terco.html?m='+mist},h('div',{class:'rot'},'Terço de hoje'),h('div',{class:'v'},'Mistérios '+mist),h('div',{class:'ir'},'Rezar agora ›')))),
+      caixa);})(),
   h('div',{class:'grade'},
     sec('cic','Catecismo da Igreja Católica','O Catecismo inteiro em '+total+' aulas, uma por capítulo, com o texto oficial e um guia de estudo.','catecismo.html',
       feitas? feitas+' de '+total+' aulas concluídas':'Começar', h('div',{class:'barra'},h('i',{style:'width:'+Math.round(feitas/total*100)+'%'}))),
