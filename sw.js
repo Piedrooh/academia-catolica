@@ -4,5 +4,7 @@ const ARQUIVOS=["./", ".nojekyll", "aula.html", "aula.js", "biblia.html", "bibli
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(VERSAO);for(let i=0;i<ARQUIVOS.length;i+=20){await c.addAll(ARQUIVOS.slice(i,i+20));}await self.skipWaiting();})());});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys()) if(k!==VERSAO) await caches.delete(k); await self.clients.claim();})());});
 self.addEventListener('fetch',e=>{const req=e.request; if(req.method!=='GET'||new URL(req.url).origin!==location.origin) return;
-  e.respondWith((async()=>{const c=await caches.open(VERSAO); const hit=await c.match(req,{ignoreSearch:true}); if(hit) return hit;
+  const pagina=req.mode==='navigate'||/\.html$/.test(new URL(req.url).pathname);
+  if(pagina){ e.respondWith((async()=>{ try{ const r=await fetch(req); return r; }catch(err){ const c=await caches.open(VERSAO); return (await c.match(req,{ignoreSearch:true}))||(await c.match('index.html')); } })()); return; }
+  e.respondWith((async()=>{const c=await caches.open(VERSAO); const hit=await c.match(req); if(hit) return hit;
     try{const r=await fetch(req); return r;}catch(err){ if(req.mode==='navigate'){const i=await c.match('index.html'); if(i) return i;} throw err; }})());});
