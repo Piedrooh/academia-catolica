@@ -1,14 +1,6 @@
 /* Tolle Lege: utilidades comuns. Sem dependências externas. */
 (function(){
 'use strict';
-/* prévia do padrão de interface: ?padrao=1 liga, ?padrao=0 desliga (fica guardado neste aparelho) */
-(function(){try{const q=new URLSearchParams(location.search).get('padrao');
-  if(q==='1') localStorage.setItem('ac-padrao','1'); else if(q==='0') localStorage.removeItem('ac-padrao');
-  if(localStorage.getItem('ac-padrao')!=='1') return;
-  const l=document.querySelector('link[rel=stylesheet][href^="estilo.css"]'); if(l) l.href='estilo-padrao.css?v=2';
-  document.documentElement.classList.add('padrao');
-  addEventListener('DOMContentLoaded',()=>{const b=document.createElement('a');b.href='?padrao=0';b.className='selo-padrao';b.textContent='Prévia do padrão novo · sair';document.body.append(b);});
-}catch(e){}})();
 function h(tag, attrs, ...kids){
   const el=document.createElement(tag);
   if(attrs) for(const k in attrs){const v=attrs[k]; if(v==null||v===false) continue;
@@ -70,7 +62,7 @@ function aviso(titulo,passos){
   const fundo=h('div',{class:'modal-fundo',onclick:e=>{if(e.target===fundo) fundo.remove();}},
     h('div',{class:'modal card',role:'dialog','aria-modal':'true','aria-label':titulo},
       h('h3',{style:'margin-top:0'},titulo),h('ol',{class:'perg'},passos.map(x=>h('li',null,x))),
-      h('p',{style:'margin:14px 0 0'},h('button',{class:'btn',onclick:()=>fundo.remove()},'Entendi'))));
+      h('p',{style:'margin:16px 0 0'},h('button',{class:'btn',onclick:()=>fundo.remove()},'Entendi'))));
   document.body.append(fundo); fundo.querySelector('button').focus();
 }
 async function instalar(){

@@ -25,7 +25,7 @@ montar(app,topo([['Início','index.html'],['Santo do dia']]),
   h('div',{class:'card',style:'margin-top:24px'},
     h('h3',null,'O santo do seu aniversário'),
     h('p',{class:'aviso'},'Coloque a data do seu aniversário (o ano não importa) para ver o santo que a Igreja celebra nesse dia.'),
-    h('div',{class:'ferr',style:'margin-top:10px'},inp,
+    h('div',{class:'ferr',style:'margin-top:12px'},inp,
       h('button',{class:'btn',onclick:()=>{const v=inp.value; if(!v) return; const c=v.slice(5); gravar('ac-aniversario',c); location.href='santo.html?d='+c;}},'Ver o meu santo'),
       aniv? h('a',{href:'santo-vida.html?id='+aniv+'-0'},'Seu santo: '+(S[aniv]||[{}])[0].nome):null)),
   h('p',{class:'fonte'},'Histórias e orações escritas pelo Tolle Lege a partir do calendário romano e do Martirológio. A data de um santo costuma ser a da sua morte, o seu “nascimento para o céu”.'));

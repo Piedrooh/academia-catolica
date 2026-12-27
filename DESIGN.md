@@ -50,7 +50,7 @@ Arquivo de referência para qualquer página nova. Origem de cada escolha: **dad
 - Barra do topo de ponta a ponta no computador.
 - Título do arco mais baixo, com folga em cima.
 
-## Padrão de interface (27/12, prévia em ?padrao=1)
+## Padrão de interface (aplicado em 27/12)
 
 Fontes lidas: Apple HIG (Layout, Typography, Accessibility), IBM Carbon (Spacing), Microsoft Fluent 2 (Layout), Atlassian (Spacing), Ant Design (Layout). A página do Material 3 não abriu (precisa de JavaScript). Base: Apple.
 
@@ -60,6 +60,8 @@ Fontes lidas: Apple HIG (Layout, Typography, Accessibility), IBM Carbon (Spacing
 4. **Toque:** botões, abas, campos e selects com 44 px de altura no mínimo (Apple e Fluent). Etiquetas clicáveis 32 px (acima do mínimo de 28 da Apple), com 12 px entre controles com borda (Apple).
 5. **Grade e margens:** celular (até 760 px) margem de 16; telas maiores margem de 24 (Material/Fluent usam 16 no compacto e 24 acima). Conteúdo centralizado com largura máxima de 1080.
 6. **Contraste:** todo texto passa de 4.5:1 nos dois modos (medido: texto 13:1, texto secundário 6:1, vermelho 7:1, dourado-texto 5:1). O dourado claro (1.9:1) fica só em ornamentos. Anel de foco no vermelho (7:1), não no dourado.
-7. **Cantos:** 2 px nos cartões e campos, pílula (999) nas etiquetas redondas, círculo nos ícones; os arcos da Basílica são exceção decorativa.
+7. **Cantos:** 2 px nos cartões e campos, pílula (999) nas etiquetas redondas, círculo nos ícones; os arcos da Basílica e o topo arredondado da gaveta do menu no celular são exceções.
 
-Gerado por tools/padrao.py a partir do estilo.css (troca cada valor pelo mais próximo da escala; empate vai para o maior).
+Aplicado com tools/padrao.py no estilo.css e tools/padrao-inline.py nos estilos escritos dentro dos .js (troca cada valor pelo mais próximo da escala; empate vai para o maior). Depois, revisão à mão: alturas de linha só 1.2 (títulos), 1.6 (leitura) e 1 (ícones e capitulares); cantos 3–5 px viraram 2 px; campo de busca com 44 px.
+
+Ao criar algo novo: use só valores da escala (as variáveis --e1 a --e9 e --alvo estão no fim do estilo.css).

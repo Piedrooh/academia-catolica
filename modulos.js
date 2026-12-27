@@ -26,11 +26,11 @@ function detalhe(m){
   const bt=h('button',{class:'btn'+(feitos[m.id]?' leve':''),onclick:()=>{const f=ler(chave,{}); if(f[m.id]) delete f[m.id]; else f[m.id]=Date.now(); gravar(chave,f); window.AC.toast(f[m.id]?'Marcado como estudado':'Marcação retirada'); bt.textContent=f[m.id]?'Estudado ✓':'Marcar como estudado'; bt.className='btn'+(f[m.id]?' leve':'');}},feitos[m.id]?'Estudado ✓':'Marcar como estudado');
   montar(app,topo([['Início','index.html'],[K.nome,pg],[K.tit(m)]]),
     h('div',{class:'secnome',style:'margin-top:0'},K.rot(m)),h('h1',null,K.tit(m)),h('p',{class:'sub'},K.meta(m)),
-    h('div',{class:'ferr',style:'margin:14px 0'},h('a',{class:'btn',href:m.url,target:'_blank',rel:'noopener'},'Ler o texto oficial'),bt),
+    h('div',{class:'ferr',style:'margin:16px 0'},h('a',{class:'btn',href:m.url,target:'_blank',rel:'noopener'},'Ler o texto oficial'),bt),
     h('article',{class:'card art'},h('h3',null,'Resumo'),h('p',null,m.resumo),h('ul',null,m.pontos.map(x=>h('li',null,x)))),
     (m.capitulos&&m.capitulos.length)?h('article',{class:'card art'},h('h3',null,'Estrutura'),h('ul',{class:'leituras'},m.capitulos.map(c=>h('li',null,h('b',null,c.numeros?'nº '+c.numeros:''),c.titulo)))):null,
     h('article',{class:'card art'},h('h3',null,'Para ligar'),h('div',{class:'bib'},(m.biblia||[]).map(linkBib),(m.catecismo||[]).map(linkCIC))),
-    h('article',{class:'card art'},h('h3',null,'Perguntas para revisar'),h('ol',{class:'perg',style:'margin-top:10px'},m.perguntas.map(x=>h('li',null,x)))),
+    h('article',{class:'card art'},h('h3',null,'Perguntas para revisar'),h('ol',{class:'perg',style:'margin-top:12px'},m.perguntas.map(x=>h('li',null,x)))),
     h('div',{class:'rodape-aula'},ant?h('a',{class:'btn leve',href:pg+'?m='+ant.id},'‹ '+K.tit(ant)):h('span'),pro?h('a',{class:'btn leve',href:pg+'?m='+pro.id},K.tit(pro)+' ›'):h('a',{class:'btn leve',href:pg},'Voltar à lista')),
     h('p',{class:'fonte'},K.fonte));
 }

@@ -38,7 +38,7 @@ function textoLinks(){
       h('ul',{class:'leituras'},A.itens.map(it=>h('li',{class:it===itemAtual&&par?'plano-hoje':null},h('b',null,'§'+it.ini+' a §'+it.fim),
         h('a',{href:it.url,target:'_blank',rel:'noopener'},it.titulo)))),
       h('p',null,h('a',{class:'btn',href:A.url,target:'_blank',rel:'noopener'},'Abrir o capítulo inteiro'))),
-    M? h('div',{class:'card',style:'margin-top:14px;border-left:5px solid var(--gold)'},
+    M? h('div',{class:'card',style:'margin-top:16px;border-left:5px solid var(--gold)'},
       h('h3',{style:'margin-top:0'},'Tem o texto do Catecismo em arquivo?'),
       h('p',{class:'aviso'},'Abra aqui o seu arquivo de texto (.txt) e o Catecismo aparece nesta aba, parágrafo por parágrafo, em todas as aulas. O arquivo fica guardado só neste aparelho e não vai para o site.'),
       seletor('Abrir meu arquivo')):null);

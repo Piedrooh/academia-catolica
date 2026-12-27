@@ -17,7 +17,7 @@ function pergunta(){area.textContent=''; const E=estado, Q=E.lista[E.i];
       botoes.forEach((b,j)=>{b.disabled=true; if(ops[j].i===Q.c) b.classList.add('certa'); else if(b===botoes[ops.indexOf(o)]) b.classList.add('errada');});
       fb.append(h('p',{class:'aviso'},(ok?'Certo! ':'Não foi dessa vez. ')+Q.e,' ',Q.cic?linkCIC(Q.cic):''),h('button',{class:'btn',onclick:()=>{E.i++; pergunta();}},E.i+1<E.lista.length?'Próxima':'Ver resultado'));}},o.t));
   area.append(h('div',{class:'card'},h('div',{class:'secnome',style:'margin-top:0'},Q.parte+', pergunta '+(E.i+1)+' de '+E.lista.length+', '+E.acertos+' certas'),
-    h('h3',{style:'margin:6px 0 12px'},Q.p),h('div',{class:'opcoes'},botoes),fb));
+    h('h3',{style:'margin:8px 0 12px'},Q.p),h('div',{class:'opcoes'},botoes),fb));
 }
 function inicio(){area.textContent='';
   area.append(h('div',{class:'grade'},[...partes,'todas'].map(p=>h('div',{class:'card'},h('h3',null,p==='todas'?'Todas as partes':p),

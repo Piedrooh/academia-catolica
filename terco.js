@@ -81,9 +81,9 @@ function desenhar(){
   }
   montar(palco,
     anel(),
-    h('div',{class:'barra',style:'margin:6px 0 14px'},h('i',{style:'width:'+pct+'%'})),
+    h('div',{class:'barra',style:'margin:8px 0 16px'},h('i',{style:'width:'+pct+'%'})),
     corpo,
-    h('div',{class:'dianav',style:'margin-top:14px'},
+    h('div',{class:'dianav',style:'margin-top:16px'},
       h('button',{class:'btn leve',disabled:at===0?true:null,onclick:()=>ir(-1)},'‹ Voltar'),
       p.fim? h('a',{class:'btn',href:'index.html'},'Terço concluído. Amém!')
            : h('button',{class:'btn',onclick:()=>ir(1)},p.conta?'Pular para o próximo ›':'Próximo ›'),
@@ -107,7 +107,7 @@ const titulo=h('h1',null,M[mk].nome), dias=h('p',{class:'sub'});
 montar(app,topo([['Início','index.html'],['Orações','oracoes.html'],['Terço']]),
   titulo,dias,
   h('div',{class:'abas',role:'tablist'},['gozosos','dolorosos','gloriosos','luminosos'].map(k=>abasM[k]=h('button',{role:'tab',onclick:()=>trocarM(k)},k[0].toUpperCase()+k.slice(1)+(k===doDia?' (hoje)':'')))),
-  h('div',{class:'ferr',style:'margin-bottom:6px'},
+  h('div',{class:'ferr',style:'margin-bottom:8px'},
     abasV.guiado=h('button',{class:'btn leve',role:'tab',onclick:()=>modo('guiado')},'Rezar passo a passo'),
     abasV.lista=h('button',{class:'btn leve',role:'tab',onclick:()=>modo('lista')},'Ver os cinco mistérios')),
   palco,lista,
