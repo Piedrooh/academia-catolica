@@ -22,7 +22,7 @@ function porOrdem(){return C.partes.map(p=>{
               h('div',{class:'meta'},'§'+a.ini+' a §'+a.fim+' · '+(a.itens.length>1?a.itens.length+' partes':'1 parte'))))))]));
   });}
 function porTema(){return (window.CIC_TEMAS||[]).map(g=>h('section',{class:'parte'},
-    h('header',null,h('h2',null,g.grupo)),
+    h('header',null,h('h2',{class:'com-ic'},h('span',{class:'hi',html:window.AC.ic(g.ic)}),g.grupo)),
     h('div',{class:'temas'},g.temas.map(t=>h('div',{class:'card tema'},
       h('h3',null,t.t),h('p',{class:'aviso'},t.d),
       h('ul',{class:'leituras'},t.f.map(([ini,fim])=>{const it=itens.find(i=>ini>=i.ini&&ini<=i.fim), a=it?it.aula:todas[0];

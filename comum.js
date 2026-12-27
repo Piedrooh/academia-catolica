@@ -29,7 +29,7 @@ function gaveta(){
   const g=h('nav',{class:'gaveta','aria-label':'Menu',id:'gaveta'},
     h('div',{class:'gaveta-topo'},h('b',null,'Academia Católica'),h('button',{class:'fechar','aria-label':'Fechar menu',onclick:()=>fechar()},'×')),
     MENU.map(([grupo,itens])=>{const ok=itens.filter(i=>PAGINAS.includes(i[1])); if(!ok.length) return null;
-      return h('div',{class:'gaveta-grupo'},grupo!=='Início'?h('div',{class:'gaveta-rot'},grupo):null,ok.map(([t,u])=>h('a',{href:u,class:u===atual?'ativo':null},t)));}),
+      return h('div',{class:'gaveta-grupo'},grupo!=='Início'?h('div',{class:'gaveta-rot'},grupo):null,ok.map(([t,u])=>h('a',{href:u,class:u===atual?'ativo':null},h('span',{class:'gi',html:ic(ICMENU[u]||'cross')}),t)));}),
     instalado()?null:h('div',{class:'gaveta-grupo'},h('button',{class:'btn gaveta-app',onclick:()=>{fechar();instalar();}},'Baixar o app')));
   function fechar(){document.body.classList.remove('menu-aberto'); btn.setAttribute('aria-expanded','false');}
   const btn=h('button',{class:'palitos','aria-label':'Abrir menu','aria-controls':'gaveta','aria-expanded':'false',onclick:()=>{document.body.classList.add('menu-aberto'); btn.setAttribute('aria-expanded','true'); g.querySelector('a')&&g.querySelector('a').focus();},html:'<span></span><span></span><span></span>'});
@@ -56,18 +56,16 @@ async function instalar(){
   if(ehIOS()) return aviso('Instalar no iPhone ou iPad',['Abra este site no Safari.','Toque no botão Compartilhar (o quadrado com a seta para cima).','Escolha “Adicionar à Tela de Início” e depois “Adicionar”.']);
   aviso('Instalar o app',['No Chrome do celular, toque no menu ⋮ no canto de cima.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone da Academia Católica aparece na tela inicial e funciona sem internet.']);
 }
-const ICB={
- ini:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
- cic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
- bib:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 7h2v3h3v2h-3v5h-2v-5H8v-2h3z" fill="currentColor"/></svg>',
- ter:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1.6 2"/><path d="M12 13v3M10 18h4M12 16v6" stroke="currentColor" stroke-width="1.8"/></svg>',
- mais:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"/></svg>'};
+const ic=(n,c)=>{const v=(window.ICONES||{})[n]||''; return c? v.replace('class="ic"','class="ic '+c+'"') : v;};
+const ICB={ini:()=>ic('church-2'),cic:()=>ic('bible-1'),bib:()=>ic('bible-2'),ter:()=>ic('rosary'),
+ mais:()=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'};
+const ICMENU={'index.html':'church-2','catecismo.html':'bible-1','compendio.html':'commandments','vaticano2.html':'church-1','doutrina-social.html':'heart','direito-canonico.html':'scroll','biblia.html':'bible-2','plano.html':'reading-1','evangelho.html':'gospel','oracoes.html':'praying-hands','terco.html':'rosary','exame.html':'confessional','santo.html':'saint','liturgia.html':'liturgical-calendar','missa.html':'chalice','papas.html':'st-peter','visitas.html':'window-1','caderno.html':'reading-2'};
 function barraBaixo(abrirMenu){
   const atual=location.pathname.split('/').pop()||'index.html';
   const grupo={'index.html':'ini','catecismo.html':'cic','aula.html':'cic','compendio.html':'cic','biblia.html':'bib','evangelho.html':'bib','plano.html':'bib','terco.html':'ter','oracoes.html':'ter'}[atual]||'mais';
-  const it=(k,t,u)=>h('a',{href:u,class:k===grupo?'ativo':null,'aria-current':k===grupo?'page':null},h('span',{html:ICB[k]}),t);
+  const it=(k,t,u)=>h('a',{href:u,class:k===grupo?'ativo':null,'aria-current':k===grupo?'page':null},h('span',{html:ICB[k]()}),t);
   return h('nav',{class:'barra-baixo','aria-label':'Atalhos'},it('ini','Início','index.html'),it('cic','Catecismo','catecismo.html'),it('bib','Bíblia','biblia.html'),it('ter','Rezar','terco.html'),
-    h('button',{class:grupo==='mais'?'ativo':null,onclick:abrirMenu},h('span',{html:ICB.mais}),'Mais'));
+    h('button',{class:grupo==='mais'?'ativo':null,onclick:abrirMenu},h('span',{html:ICB.mais()}),'Mais'));
 }
 function topo(migalhas){
   const palitos=gaveta();
@@ -93,5 +91,5 @@ const deIso=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m? new D
 const CORES={verde:'#3f7a3a',roxo:'#5b2a7a',branco:'#f4f0e6',vermelho:'#a3221c',rosa:'#d98aa4',preto:'#222'};
 const bolinha=c=>h('span',{class:'corlit',style:'background:'+(CORES[c]||'#ccc'),title:c});
 const montar=(el,...k)=>el.append(...k.flat(Infinity).filter(x=>x!=null&&x!==false));
-window.AC={instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
+window.AC={ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
 })();
