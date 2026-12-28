@@ -2,26 +2,35 @@
 (function(){'use strict';
 const {h,topo,montar,iso,MESES}=window.AC, app=document.getElementById('app'), D=window.DEVOCOES;
 const q=new URLSearchParams(location.search), hoje=new Date(); hoje.setHours(12,0,0,0);
-const orLink=([id,t])=>h('a',{href:'oracoes.html'+(id[0]==='#'?id:'#'+id)},t);
+const orLink=([id,t])=>h('a',{href:id.startsWith('#t-')?'devocoes.html?aba=tercos'+id:'oracoes.html'+(id[0]==='#'?id:'#'+id)},t);
 const ref=r=>{const u=window.REF.url(r); return u?h('a',{href:u},r):r;};
 /* Páscoa (algoritmo de Meeus) para as novenas que dependem dela */
 function pascoa(a){const b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((c+8)/25),i=Math.floor((c-g+1)/3),hh=(19*b+c-e-i+15)%30,k=Math.floor(d/4),l=d%4,m=(32+2*f+2*k-hh-l)%7,n=Math.floor((b+11*hh+22*m)/451),mes=Math.floor((hh+m-7*n+114)/31),dia=(hh+m-7*n+114)%31+1; return new Date(a,mes-1,dia,12);}
 function inicio(nv,ano){const r=nv.regra; if(r[0]==='data') return new Date(ano,r[1]-1,r[2],12); const p=pascoa(ano); p.setDate(p.getDate()+r[1]); return p;}
 /* a novena deste ano, ou a do ano que vem se a deste já passou */
-function janela(nv){for(const a of [hoje.getFullYear(),hoje.getFullYear()+1]){const i=inicio(nv,a), f=new Date(i); f.setDate(f.getDate()+8); if(f>=hoje) return {i,f};} return null;}
-const dataCurta=d=>d.getDate()+' de '+MESES[d.getMonth()];
+const nDias=nv=>nv.periodo?0:(nv.n||9);
+function fimDe(nv,i){if(nv.periodo) return new Date(i.getFullYear(),nv.fimData[0]-1,nv.fimData[1],12); const f=new Date(i); f.setDate(f.getDate()+nDias(nv)-1); return f;}
+function janela(nv){for(const a of [hoje.getFullYear()-1,hoje.getFullYear(),hoje.getFullYear()+1]){const i=inicio(nv,a), f=fimDe(nv,i); if(f>=hoje) return {i,f};} return null;}
+const dataCurta=d=>(d.getDate()===1?'1º':d.getDate())+' de '+MESES[d.getMonth()];
 const diasAte=d=>Math.round((d-hoje)/864e5);
 const nvs=D.novenas.map(nv=>Object.assign({},nv,janela(nv))).sort((a,b)=>a.i-b.i);
 function cartaoNovena(nv,aberta){
   const em=diasAte(nv.i), dHoje=em<=0?1-em:0;
   const st=em>0?(em===1?'Começa amanhã':'Começa em '+dataCurta(nv.i)+', daqui a '+em+' dias'):'Hoje é o '+dHoje+'º dia';
+  const n=nDias(nv), ult=n?Array.from({length:3},(_,k)=>{const x=new Date(nv.i); x.setDate(x.getDate()+n-3+k); return dataCurta(x);}):null;
+  const dias=nv.dias?nv.dias:Array.from({length:n},()=>null);
   return h('details',{class:'card',id:'n-'+nv.id,open:aberta||null},
     h('summary',null,nv.nome,h('span',{class:'sum-sub'},st)),
     h('div',{class:'dentro'},
       h('p',{class:'aviso',style:'margin-top:0'},nv.quando+' Em '+nv.i.getFullYear()+': de '+dataCurta(nv.i)+' a '+dataCurta(nv.f)+'.'),
+      nv.periodo?h('p',null,'Para rezar: ',orLink(nv.oracao),' e ',orLink(nv.fim2),'.'):
+      nv.texto?[h('p',null,'Cada dia: o Sinal da Cruz, a oração abaixo, e um Pai-Nosso, uma Ave-Maria e um Glória ao Pai.'),
+        h('div',{class:'secnome'},nv.tnome),h('p',{class:'oracao-txt'},nv.texto),
+        h('p',null,h('a',{href:'santo-vida.html?id='+nv.santo},'Ler a vida do santo'))]:
       h('p',null,'Cada dia: o Sinal da Cruz, a leitura do dia, um momento de silêncio com a intenção, a ',orLink(nv.oracao),', e um Pai-Nosso, uma Ave-Maria e um Glória ao Pai.'),
-      h('ol',{class:'dv-dias'},nv.dias.map((d,i)=>{const dt=new Date(nv.i); dt.setDate(dt.getDate()+i); const eh=i+1===dHoje;
-        return h('li',{class:eh?'hoje':null,'aria-current':eh?'date':null},h('b',null,'Dia '+(i+1)+' · '+dataCurta(dt)+(eh?' (hoje)':'')),h('div',null,'Leitura: ',ref(d.ref)),h('div',null,d.int));}))));}
+      ult?h('p',{class:'aviso'},'Se preferir um tríduo, que são três dias de oração, reze só nos três últimos: '+ult[0]+', '+ult[1]+' e '+ult[2]+'.'):null,
+      nv.periodo?null:h('ol',{class:'dv-dias'},dias.map((d,i)=>{const dt=new Date(nv.i); dt.setDate(dt.getDate()+i); const eh=i+1===dHoje;
+        return h('li',{class:eh?'hoje':null,'aria-current':eh?'date':null},h('b',null,'Dia '+(i+1)+' · '+dataCurta(dt)+(eh?' (hoje)':'')),d?h('div',null,'Leitura: ',ref(d.ref)):null,d?h('div',null,d.int):null);}))));}
 const agora=nvs.filter(nv=>diasAte(nv.i)<=0), logo=nvs.filter(nv=>{const e=diasAte(nv.i); return e>0&&e<=21;});
 const mesAt=D.meses[hoje.getMonth()];
 const cartaoMes=(m,dest)=>h('div',{class:'card'+(dest?' dv-mes':'')},
@@ -31,13 +40,14 @@ const cartaoMes=(m,dest)=>h('div',{class:'card'+(dest?' dv-mes':'')},
   h('p',{style:'margin-bottom:0'},'Para rezar: ',m.oracoes.map((o,i)=>[i?' · ':'',orLink(o)])));
 const painelHoje=h('div',null,
   cartaoMes(mesAt,true),
-  agora.length?[h('h2',null,'Novena de agora'),h('div',{class:'pilha'},agora.map(nv=>cartaoNovena(nv,true)))]:null,
+  agora.length?[h('h2',null,'Para rezar agora'),h('div',{class:'pilha'},agora.map(nv=>cartaoNovena(nv,true)))]:null,
   logo.length?[h('h2',null,'Começa em breve'),h('div',{class:'pilha'},logo.map(nv=>cartaoNovena(nv,false)))]:null,
   !agora.length&&!logo.length?h('p',{class:'aviso'},'Nenhuma novena nas próximas três semanas. A próxima é a '+nvs[0].nome+', a partir de '+dataCurta(nvs[0].i)+'.'):null);
-const painelNov=h('div',null,h('p',null,'Novena são nove dias seguidos de oração por uma intenção, preparando uma festa. Toque numa novena para ver os nove dias.'),h('div',{class:'pilha'},nvs.map(nv=>cartaoNovena(nv,false))));
+const painelNov=h('div',null,h('p',null,'Novena são nove dias seguidos de oração preparando uma festa; a trezena tem treze dias e o tríduo, três. Toque numa para ver os dias.'),h('div',{class:'pilha'},nvs.map(nv=>cartaoNovena(nv,false))));
 const painelTer=h('div',{class:'pilha'},D.tercos.map(t=>h('div',{class:'card',id:'t-'+t.id},
   h('h3',{style:'margin-top:0'},t.nome),h('p',null,t.como),
   t.passos.length?h('ol',{class:'dv-dias'},t.passos.map(p=>h('li',null,h('b',null,p.t),p.ref?h('div',null,'Leitura: ',ref(p.ref)):null))):null,
+  t.formulas&&t.formulas.length?h('div',null,t.formulas.map(f=>[h('div',{class:'secnome'},f.t),h('p',{class:'oracao-txt'},f.x)])):null,
   t.fim?h('p',null,'No fim: ',orLink(t.fim),'.'):null,
   t.link?h('a',{class:'btn leve',href:t.link[0]},t.link[1]):null)));
 const painelMeses=h('div',{class:'pilha'},D.meses.map(m=>cartaoMes(m,m===mesAt)));
