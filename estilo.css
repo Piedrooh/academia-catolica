@@ -452,3 +452,17 @@ a.tag{display:inline-flex;align-items:center;min-height:32px}
 body{overflow-wrap:break-word}
 @media (max-width:400px){.nav-cap{flex-wrap:nowrap;gap:8px}.nav-cap .btn{padding-left:12px;padding-right:12px;white-space:nowrap}.nav-cap select{flex:1;min-width:0}}
 @media (max-width:360px){.marca b{font-size:15px;letter-spacing:1px;white-space:nowrap}}
+/* Missal do dia */
+body.letra-grande{font-size:22px}
+.letra-grande .mx-nav .btn{flex:1;min-height:48px;font-size:19px}
+.mx-data{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:var(--ink2);font-size:17px}
+.mx-data input{font:inherit;padding:8px 12px;min-height:var(--alvo)}
+.mx-dia h2{margin:4px 0 8px}
+.mx-linha{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mx-rot{color:var(--gold-ink);font-style:italic}
+.mx-val small{display:block;color:var(--ink2);font-size:17px;margin-top:4px}
+.mx-lista{list-style:none;margin:0;padding:0}
+.mx-lista li{padding:4px 0}
+.mx-grupo summary{cursor:pointer;font-family:var(--roman);font-size:22px;min-height:var(--alvo);display:flex;align-items:center;gap:8px}
+.mx-oe h3,.mx-passo h3{margin-top:0}
+@media (max-width:480px){.mx-linha{grid-template-columns:1fr;gap:4px}}

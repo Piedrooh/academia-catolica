@@ -24,11 +24,11 @@ const MENU=[
  ['Estudo',[['Catecismo','catecismo.html'],['Compêndio em perguntas','compendio.html'],['Concílio Vaticano II','vaticano2.html'],['Doutrina Social','doutrina-social.html'],['Direito Canônico','direito-canonico.html']]],
  ['Escritura',[['Bíblia','biblia.html'],['Plano de leitura','plano.html'],['Evangelho do dia','evangelho.html']]],
  ['Oração',[['Orações','oracoes.html'],['Terço','terco.html'],['Exame para a confissão','exame.html'],['Santo do dia','santo.html']]],
- ['Liturgia',[['Calendário litúrgico','liturgia.html'],['Missa','missa.html']]],
+ ['Liturgia',[['Missal do dia','missal.html'],['Calendário litúrgico','liturgia.html'],['Missa','missa.html']]],
  ['Igreja',[['Papas e documentos','papas.html'],['Visitas virtuais','visitas.html']]],
  ['Meu espaço',[['Meu caderno','caderno.html']]],
  ['Sobre o site',[['Sobre e créditos','sobre.html'],['Privacidade','privacidade.html']]]];
-const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missa.html','papas.html','visitas.html','caderno.html','sobre.html','privacidade.html'];
+const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missal.html','missa.html','papas.html','visitas.html','caderno.html','sobre.html','privacidade.html'];
 function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});
@@ -74,7 +74,7 @@ async function instalar(){
 const ic=(n,c)=>{const v=(window.ICONES||{})[n]||''; return c? v.replace('class="ic"','class="ic '+c+'"') : v;};
 const ICB={ini:()=>ic('church-2'),cic:()=>ic('bible-1'),bib:()=>ic('bible-2'),ter:()=>ic('rosary'),
  mais:()=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'};
-const ICMENU={'index.html':'church-2','sobre.html':'scroll','privacidade.html':'confessional','catecismo.html':'bible-1','compendio.html':'commandments','vaticano2.html':'church-1','doutrina-social.html':'heart','direito-canonico.html':'scroll','biblia.html':'bible-2','plano.html':'reading-1','evangelho.html':'gospel','oracoes.html':'praying-hands','terco.html':'rosary','exame.html':'confessional','santo.html':'saint','liturgia.html':'liturgical-calendar','missa.html':'chalice','papas.html':'st-peter','visitas.html':'window-1','caderno.html':'reading-2'};
+const ICMENU={'index.html':'church-2','sobre.html':'scroll','privacidade.html':'confessional','catecismo.html':'bible-1','compendio.html':'commandments','vaticano2.html':'church-1','doutrina-social.html':'heart','direito-canonico.html':'scroll','biblia.html':'bible-2','plano.html':'reading-1','evangelho.html':'gospel','oracoes.html':'praying-hands','terco.html':'rosary','exame.html':'confessional','santo.html':'saint','liturgia.html':'liturgical-calendar','missa.html':'chalice','missal.html':'altar','papas.html':'st-peter','visitas.html':'window-1','caderno.html':'reading-2'};
 function barraBaixo(abrirMenu){
   const atual=location.pathname.split('/').pop()||'index.html';
   const grupo={'index.html':'ini','catecismo.html':'cic','aula.html':'cic','compendio.html':'cic','biblia.html':'bib','evangelho.html':'bib','plano.html':'bib','terco.html':'ter','oracoes.html':'ter'}[atual]||'mais';
@@ -123,7 +123,7 @@ new MutationObserver(()=>abasComTraco()).observe(document.documentElement,{child
 let encolhido=false;
 addEventListener('scroll',()=>{const y=scrollY, e=encolhido? y>16 : y>64; if(e!==encolhido){encolhido=e; document.documentElement.classList.toggle('rolou',e);}},{passive:true});
 /* modo de leitura: tamanho da letra e tela limpa, nas páginas de texto longo */
-const LEITURA=['evangelho.html','biblia.html','aula.html','santo-vida.html','oracoes.html','missa.html','vaticano2.html','doutrina-social.html','direito-canonico.html','exame.html'];
+const LEITURA=['evangelho.html','biblia.html','aula.html','santo-vida.html','oracoes.html','missa.html','missal.html','vaticano2.html','doutrina-social.html','direito-canonico.html','exame.html'];
 const ESC=[0.9,1,1.1,1.2,1.35];
 function aplicarEscala(i){document.documentElement.style.setProperty('--esc',ESC[i]); document.documentElement.classList.toggle('esc-mudada',ESC[i]!==1);}
 function leitura(){

@@ -21,7 +21,7 @@ montar(app,topo([['Início','index.html'],['Missa']]),
     h('div',{class:'abas',role:'tablist'},M.formas.map(F=>h('button',{role:'tab','data-f':F.id,onclick:()=>mostrar(F.id)},F.nome))),corpo),
   h('section',{class:'parte'},h('header',null,h('h2',null,M.depois.titulo)),h('div',{class:'card'},lista(M.depois.itens))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Diferenças entre as duas formas')),h('div',{class:'card'},lista(M.diferencas))),
-  h('section',{class:'parte'},h('header',null,h('h2',null,'Glossário')),h('div',{class:'card'},lista(M.glossario))),
+  h('section',{class:'parte',id:'glossario'},h('header',null,h('h2',null,'Glossário')),h('div',{class:'card'},lista(M.glossario))),
   h('p',{class:'fonte'},'Explicações do Tolle Lege. Respostas do povo conforme o Missal Romano em uso no Brasil; textos latinos do Missal de 1962.'));
 mostrar(forma);
 })();
