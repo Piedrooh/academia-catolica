@@ -20,7 +20,7 @@ const pasc=L.tempo==='pascoa', ang=[pasc?'Regina Caeli':'Angelus','oracoes.html#
 /* o Angelus nas três horas (6h, 12h e 18h), a Misericórdia perto das 15h, manhã e noite no resto */
 const OR={angelus:ang,manha:['Oração da manhã','oracoes.html#oracao-da-manha','praying-hands'],miseri:['Terço da Misericórdia','oracoes.html#misericordia','rosary'],noite:['Oração da noite','oracoes.html#oracao-da-noite','praying-hands']};
 const horaOr=OR[window.AC.oracaoDaHora(d)];
-const atalhos=h('nav',{class:'atalhos','aria-label':'Hoje'},[['Missal do dia','missal.html','altar'],['Leituras do dia','evangelho.html','gospel'],horaOr,['Papa e notícias','noticias.html','scroll']].map(([t,u,i])=>h('a',{href:u},h('span',{class:'a-ic',html:I(i)}),h('span',null,t))));
+const atalhos=h('nav',{class:'atalhos','aria-labelledby':'rot-hoje'},[['Missal do dia','missal.html','altar'],['Leituras do dia','evangelho.html','gospel'],horaOr,['Papa e notícias','noticias.html','scroll']].map(([t,u,i])=>h('a',{href:u},h('span',{class:'a-ic',html:I(i)}),h('span',null,t))));
 /* seções em quatro grupos, como o índice de um livro */
 const G=[['Estudar',[['Catecismo','catecismo.html','bible-1',feitas?feitas+' de '+total+' aulas estudadas':total+' aulas, uma por capítulo'],['Bíblia Sagrada','biblia.html','bible-2','os 73 livros'],['Plano de leitura','plano.html','reading-1','a Bíblia em um ano'],['Compêndio','compendio.html','commandments','160 perguntas para treinar'],['Meu caderno','caderno.html','reading-2','as suas anotações']]],
  ['Rezar',[['Orações','oracoes.html','praying-hands','as do dia a dia'],['Santo Terço','terco.html','rosary','conta por conta'],['Percurso de devoção','devocoes.html','praying-hands','novenas e a devoção do mês'],['Exame de consciência','exame.html','confessional','para a confissão'],['Santos','santo.html','saint','do dia e do seu aniversário']]],
@@ -31,6 +31,7 @@ window.AC.montar(app,topo(),
     h('div',{class:'data'},dataLonga(d)),h('h1',null,L.celebracao.nome),
     h('div',{class:'linha'},(L.celebracao.grauNome?L.celebracao.grauNome+', ':'')+L.tempoNome),
     h('div',{class:'hero-orn','aria-hidden':'true'},'✠'))),
+  h('h2',{class:'rot-hoje',id:'rot-hoje'},'Hoje'),
   atalhos,
   caixa,
   h('div',{class:'dupla'},
