@@ -116,6 +116,8 @@ function abasComTraco(raiz){
       ind.style.opacity=1; ind.style.width=b.offsetWidth+'px'; ind.style.transform='translateX('+b.offsetLeft+'px)'; ind.style.top=(b.offsetTop+b.offsetHeight-3)+'px';};
     new MutationObserver(pos).observe(ab,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
     addEventListener('resize',pos); setTimeout(pos,0); setTimeout(pos,300);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pos);
+    if(window.ResizeObserver){const ro=new ResizeObserver(pos); ro.observe(ab); ab.querySelectorAll('button').forEach(b=>ro.observe(b));}
   });
 }
 new MutationObserver(()=>abasComTraco()).observe(document.documentElement,{childList:true,subtree:true});
