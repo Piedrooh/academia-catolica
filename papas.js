@@ -19,10 +19,10 @@ montar(app,topo([['Início','index.html'],['Papas e documentos']]),
     h('div',{class:'extras'},P.links_papa.map(l=>h('a',{href:l.url,target:'_blank',rel:'noopener'},l.t))))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Documentos')),
     Object.entries(porPapa).map(([papa,ds])=>h('details',{class:'card',style:'margin-bottom:12px',open:papa===A.nome||null},h('summary',null,papa+' ('+ds.length+')'),
-      h('div',{class:'dentro'},todos(papa),h('ul',{class:'leituras'},ds.map(d=>h('li',null,h('b',null,d.tipo),d.url?h('a',{href:d.url,target:'_blank',rel:'noopener'},d.titulo):d.titulo,', '+d.data,h('div',{class:'aviso',style:'margin:2px 0 0'},d.tema+(d.lingua?' Sem versão oficial em português; o link abre o texto oficial em '+d.lingua+'.':'')+(d.semSite?' Este documento não está no site da Santa Sé.':''))))))))),
+      h('div',{class:'dentro'},todos(papa),h('ul',{class:'leituras'},ds.map(d=>h('li',null,h('b',null,d.tipo),d.url?h('a',{href:d.url,target:'_blank',rel:'noopener'},d.titulo):d.titulo,', '+d.data,(d.lingua||d.semSite)?h('div',{class:'aviso',style:'margin:2px 0 0'},d.lingua?'Original em '+d.lingua+'; não há versão oficial em português.':'Não está no site da Santa Sé.'):null))))))),
   soSecao.length?h('details',{class:'card',style:'margin-bottom:12px'},h('summary',null,'Outros papas com documentos no site da Santa Sé ('+soSecao.length+')'),
     h('div',{class:'dentro'},h('ul',{class:'leituras'},soSecao.map(x=>h('li',null,h('a',{href:x.url,target:'_blank',rel:'noopener'},x.papa)))))):null,
   h('section',{class:'parte'},h('header',null,h('h2',null,'Linha do tempo')),h('div',{class:'ferr',style:'margin-bottom:12px'},f),h('div',{class:'card'},lista)),
-  h('p',{class:'fonte'},'Ordem dos papas conforme a lista oficial da Santa Sé. Links para os documentos no site da Santa Sé (vatican.va), em português quando existe. Resumos escritos pelo Tolle Lege.'));
+  h('p',{class:'fonte'},'Ordem dos papas conforme a lista oficial da Santa Sé. Links para os documentos no site da Santa Sé (vatican.va), em português quando existe. Cada documento abre no texto original.'));
 render();
 })();
