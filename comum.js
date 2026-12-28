@@ -163,5 +163,6 @@ const CORES={verde:'#3f7a3a',roxo:'#5b2a7a',branco:'#f4f0e6',vermelho:'#a3221c',
 const bolinha=c=>h('span',{class:'corlit',style:'background:'+(CORES[c]||'#ccc'),title:c});
 const rodape=()=>h('footer',{class:'rodape'},h('a',{href:'sobre.html'},'Sobre e créditos'),h('a',{href:'privacidade.html'},'Privacidade'));
 const montar=(el,...k)=>{el.append(...k.flat(Infinity).filter(x=>x!=null&&x!==false)); if(el.id==='app'&&!el.querySelector('.rodape')) el.append(rodape());};
-window.AC={toast,aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
+function falha(el,msg){el.textContent='';el.append(h('span',null,msg+' '),h('button',{class:'btn',type:'button',style:'margin-top:8px',onclick:()=>location.reload()},'Tentar de novo'));}
+window.AC={falha,toast,aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
 })();

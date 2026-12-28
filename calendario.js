@@ -1,7 +1,7 @@
 (function(){'use strict';
 const {h,topo,iso,deIso,bolinha,montar,MESES,CORES}=window.AC, app=document.getElementById('app');
 const q=new URLSearchParams(location.search), hoje=new Date();
-const ym=(q.get('m')||'').split('-').map(Number); const Y=ym[0]||hoje.getFullYear(), M=(ym[1]||hoje.getMonth()+1);
+const ym=(q.get('m')||'').split('-').map(Number); const okM=ym[1]>=1&&ym[1]<=12&&ym[0]>=1600&&ym[0]<=2400; const Y=okM?ym[0]:hoje.getFullYear(), M=okM?ym[1]:hoje.getMonth()+1;
 const dias=window.LITURGIA.mes(Y,M), T=window.LITURGIA.dia(hoje);
 const mesLink=(y,m)=>{if(m<1){y--;m=12;} if(m>12){y++;m=1;} return 'liturgia.html?m='+y+'-'+String(m).padStart(2,'0');};
 const primeiro=new Date(Y,M-1,1).getDay();

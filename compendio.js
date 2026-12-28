@@ -22,7 +22,7 @@ function pergunta(){area.textContent=''; const E=estado, Q=E.lista[E.i];
 function inicio(){area.textContent='';
   area.append(h('div',{class:'grade'},[...partes,'todas'].map(p=>h('div',{class:'card'},h('h3',null,p==='todas'?'Todas as partes':p),
     h('p',{class:'aviso'},(p==='todas'?C.quiz.length:C.quiz.filter(x=>x.parte===p).length)+' perguntas'+(melhor[p]!=null?', seu melhor: '+melhor[p]+'%':'')),
-    h('div',{class:'ferr'},h('button',{class:'btn',onclick:()=>iniciar(p,10)},'10 perguntas'),h('button',{class:'btn leve',onclick:()=>iniciar(p,p==='todas'?40:20)},p==='todas'?'40':'20'))))));}
+    h('div',{class:'ferr'},h('button',{class:p==='todas'?'btn':'btn leve',onclick:()=>iniciar(p,10)},'10 perguntas'),h('button',{class:'btn leve',onclick:()=>iniciar(p,p==='todas'?40:20)},p==='todas'?'40':'20'))))));}
 montar(app,topo([['Início','index.html'],['Compêndio em perguntas']]),
   h('h1',null,'Compêndio em perguntas'),
   h('p',{class:'sub'},'Revise o Catecismo com perguntas e respostas'),

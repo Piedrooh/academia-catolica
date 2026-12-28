@@ -36,7 +36,7 @@ let P=passos(), at=0, cont=0;
 const palco=h('div'), lista=h('div',{hidden:true}), abasM={}, abasV={};
 function textoBiblia(ref,alvo){
   window.REF.texto(ref).then(t=>{alvo.textContent=''; t.versos.forEach(v=>alvo.append(h('sup',null,v.v),' ',v.t,' '));})
-    .catch(()=>alvo.textContent='Não consegui carregar a passagem agora.');
+    .catch(()=>AC.falha(alvo,'Não consegui carregar a passagem agora. Verifique a internet.'));
 }
 function contas(n,f){return h('div',{class:'contas','aria-hidden':'true'},Array.from({length:n},(_,i)=>h('i',{class:i<f?'ok':null})));}
 

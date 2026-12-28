@@ -28,7 +28,7 @@ async function capitulo(){
   document.title=livro.n+' '+c+' · Bíblia · Tolle Lege';
   const corpo=h('div',{class:'card texto-biblico'},'Carregando…');
   const tam=ler('ac-biblia-tam',19);
-  const nav=()=>h('div',{class:'rodape-aula'},
+  const nav=()=>h('div',{class:'rodape-aula nav-cap'},
     c>1?h('a',{class:'btn leve',href:'biblia.html?l='+livro.c+'&c='+(c-1)},'‹ Cap. '+(c-1)):h('span'),
     h('select',{'aria-label':'Capítulo',onchange:e=>location.href='biblia.html?l='+livro.c+'&c='+e.target.value},
       Array.from({length:livro.caps},(_,i)=>h('option',{value:i+1,selected:i+1===c},'Capítulo '+(i+1)))),
@@ -47,7 +47,7 @@ async function capitulo(){
     cap.forEach((t,i)=>{const n=i+1; const sp=h('span',{class:'vers'+(v1&&n>=v1&&n<=v2?' marcado':''),id:'v'+n},h('sup',null,n),' ',t,' ');
       corpo.append(sp);});
     if(v1){const el=document.getElementById('v'+v1); if(el) el.scrollIntoView({block:'center'});}
-  }catch(e){corpo.textContent='Não consegui carregar este capítulo. Verifique a internet e tente de novo.';}
+  }catch(e){AC.falha(corpo,'Não consegui carregar este capítulo. Verifique a internet.');}
 }
 if(livro) capitulo(); else indice();
 })();

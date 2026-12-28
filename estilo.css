@@ -449,3 +449,6 @@ a.tag{display:inline-flex;align-items:center;min-height:32px}
 .texto-pagina,.ev-texto,.par-cic,.oracao-texto{max-width:68ch}
 @media (max-width:760px){.abas{gap:4px}.abas button{padding:8px 12px}}
 .card p,.card li,article p{max-width:68ch}
+body{overflow-wrap:break-word}
+@media (max-width:400px){.nav-cap{flex-wrap:nowrap;gap:8px}.nav-cap .btn{padding-left:12px;padding-right:12px;white-space:nowrap}.nav-cap select{flex:1;min-width:0}}
+@media (max-width:360px){.marca b{font-size:15px;letter-spacing:1px;white-space:nowrap}}

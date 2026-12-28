@@ -65,3 +65,13 @@ Fontes lidas: Apple HIG (Layout, Typography, Accessibility), IBM Carbon (Spacing
 Aplicado com tools/padrao.py no estilo.css e tools/padrao-inline.py nos estilos escritos dentro dos .js (troca cada valor pelo mais próximo da escala; empate vai para o maior). Depois, revisão à mão: alturas de linha só 1.2 (títulos), 1.6 (leitura) e 1 (ícones e capitulares); cantos 3–5 px viraram 2 px; campo de busca com 44 px.
 
 Ao criar algo novo: use só valores da escala (as variáveis --e1 a --e9 e --alvo estão no fim do estilo.css).
+
+## Checagem final (ThinkUI, 27/12)
+
+Antes de dar uma tela por pronta:
+1. **Quatro estados:** vazia (diz o que fazer), carregando, com erro (diz o que houve e tem "Tentar de novo") e com texto longo (nada estoura a largura em 320 px).
+2. **Endereço quebrado:** parâmetro inválido cai num padrão que faz sentido, nunca em página em branco.
+3. **Um elemento principal:** no máximo um botão dourado (cheio) por tela; o resto em botão leve.
+4. **Olhar no ar:** passar no teste não basta; abrir a página publicada no celular e no computador.
+
+Testes em tools/: t-estados.js (estados e endereços quebrados), t-primario.js (botões dourados por tela), t-falha.js (sem internet).

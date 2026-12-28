@@ -24,5 +24,5 @@ montar(app,topo([['Início','index.html'],['Evangelho do dia']]),
 window.REF.texto(L.leituras.evangelho).then(t=>{
   texto.textContent=''; let cap=null;
   t.versos.forEach(v=>{ if(cap!==null&&v.cap!==cap) texto.append(h('br'),h('br')); cap=v.cap; texto.append(h('sup',null,v.v),' ',v.t,' '); });
-}).catch(()=>texto.textContent='Não consegui carregar o texto agora. Verifique a internet.');
+}).catch(()=>AC.falha(texto,'Não consegui carregar o texto agora. Verifique a internet.'));
 })();

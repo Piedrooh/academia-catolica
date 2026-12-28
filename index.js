@@ -9,7 +9,7 @@ const ev=L.leituras.evangelho, seg=window.REF.segmentos?window.REF.segmentos(ev)
 const texto=h('div',{class:'ev-texto'},'Carregando…');
 window.REF.texto(ev).then(t=>{texto.textContent=''; const p=h('p',{class:'cap'}); let cap=null;
   t.versos.forEach((v,i)=>{ if(i){ if(v.cap!==cap) p.append(h('br')); p.append(h('sup',null,v.v)); } cap=v.cap; p.append(v.t+' ');}); texto.append(p);})
-  .catch(()=>{texto.textContent='Não consegui carregar o texto agora.';});
+  .catch(()=>{AC.falha(texto,'Não consegui carregar o Evangelho agora. Verifique a internet.');});
 const abrir=h('button',{class:'btn','aria-expanded':'false'},'Ler o Evangelho completo');
 const caixa=h('section',{class:'card ev'},
   h('div',{class:'ev-cab'},h('span',{class:'ev-ic',html:I('gospel')}),h('div',null,h('div',{class:'rot'},'Evangelho do dia'),h('div',{class:'ev-ref'},(evang?'Segundo '+evang+', ':'')+ev))),
@@ -38,6 +38,6 @@ window.AC.montar(app,topo(),
   window.AC.instalado()?null:h('div',{class:'card app-card'},
     h('div',null,h('h3',{style:'margin:0'},'Leve o Tolle Lege no celular'),
       h('p',{class:'aviso',style:'margin:4px 0 0'},'Instale como aplicativo: abre pelo ícone na tela inicial e funciona sem internet.')),
-    h('button',{class:'btn',onclick:()=>window.AC.instalar()},'Baixar o app')),
+    h('button',{class:'btn leve',onclick:()=>window.AC.instalar()},'Baixar o app')),
   h('p',{class:'pe'},'✠ Ad maiorem Dei gloriam ✠'));
 })();
