@@ -1,8 +1,12 @@
 (function(){'use strict';
 const {h,topo,ler,gravar}=window.AC, app=document.getElementById('app'), C=window.CIC;
 const q=new URLSearchParams(location.search), todas=C.partes.flatMap(p=>p.aulas.map(a=>({...a,parte:p})));
-let i=todas.findIndex(a=>a.id===q.get('a')); if(i<0) i=0;
-const A=todas[i], par=parseInt(q.get('p'),10);
+const p0=parseInt(q.get('p'),10);
+let i=todas.findIndex(a=>a.id===q.get('a'));
+/* aula que não existe, ou parágrafo fora dela: vai para a aula que tem o parágrafo */
+if(p0&&(i<0||!(p0>=todas[i].ini&&p0<=todas[i].fim))){const j=todas.findIndex(a=>p0>=a.ini&&p0<=a.fim); if(j>=0) i=j;}
+if(i<0) i=0;
+const A=todas[i], par=(p0>=A.ini&&p0<=A.fim)?p0:NaN;
 document.title='Aula '+A.n+' · '+A.titulo+' · Tolle Lege';
 const feitas=ler('ac-cic-feitas',{}), notas=ler('ac-notas',{});
 let aba=q.get('aba')|| (par? 'texto':'estudo');
