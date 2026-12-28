@@ -9,10 +9,12 @@ const ir=n=>{const x=new Date(D); x.setDate(x.getDate()+n); return 'missal.html?
 /* dias em que a IGMR sozinha não basta (oitavas e Tríduo): não mostramos Glória/Creio */
 const OITAVA=/^(ChristmasWeekdayDec(29|30|31)|(Mon|Tue|Wed|Thu|Fri|Sat)OctaveEaster)$/;
 const oitava=OITAVA.test(k);
-const incerto=L.tempo==='triduo'||k==='AllSouls';
+const incerto=k==='AllSouls'||k==='GoodFri';
+/* Tríduo: Quinta-feira da Ceia e Vigília Pascal têm Glória e não têm Creio (Missal Romano, rubricas próprias) */
+const triduoGC=(k==='HolyThurs'||k==='EasterVigil');
 /* oitavas: há Glória e o Missal não traz o Creio (Missal Romano; NUAL 24) */
-const gloria=incerto?null:oitava?true:(g>=4||(L.domingo&&L.tempo!=='advento'&&L.tempo!=='quaresma'));   /* IGMR 53 */
-const creio=incerto?null:oitava?false:(L.domingo||g>=6);                                                    /* IGMR 68 */
+const gloria=incerto?null:triduoGC?true:oitava?true:(g>=4||(L.domingo&&L.tempo!=='advento'&&L.tempo!=='quaresma'));   /* IGMR 53 */
+const creio=incerto?null:triduoGC?false:oitava?false:(L.domingo||g>=6);                                                    /* IGMR 68 */
 
 /* prefácios: próprio pelo título da festa; senão, pela rubrica do tempo */
 const PROPRIO={Epiphany:['Epifania do Senhor'],BaptismLord:['Batismo do Senhor'],Presentation:['Apresentação do Senhor'],Annunciation:['Anunciação do Senhor'],
@@ -25,6 +27,9 @@ const temporal=/^(Advent|Christmas|HolyFamily|DayAfterEpiphany|Lent|AshWednesday
 function prefacios(){
   if(PROPRIO[k]) return {lista:PROPRIO[k],nota:'Prefácio próprio desta celebração.',proprio:true};
   if(k==='ImmaculateConception') return {lista:['Prefácio próprio da Imaculada Conceição'],nota:'Esta solenidade tem prefácio próprio no Missal.',proprio:true};
+  if(k==='HolyThurs') return {lista:['Missa do Crisma','Santíssima Eucaristia I'],nota:'De manhã, na Missa do Crisma, o prefácio do sacerdócio de Cristo. À tarde, na Missa da Ceia do Senhor, o Prefácio da Santíssima Eucaristia I.',proprio:true};
+  if(k==='GoodFri') return null;
+  if(k==='EasterVigil') return {lista:['Páscoa I'],nota:'Na Vigília Pascal, o Prefácio da Páscoa I, que nesta noite se diz com as palavras próprias.',proprio:true};
   const santo=!temporal;                       /* memória, festa ou solenidade de santo */
   const se=santo?'Valem quando a Missa do dia não tem prefácio próprio. ':'';
   if(L.tempo==='advento'){
@@ -33,10 +38,14 @@ function prefacios(){
   }
   if(L.tempo==='natal'){
     if(k==='MaryMotherOfGod') return null;
+    if(/^DayAfterEpiphany/.test(k)) return {lista:['Epifania do Senhor','Natal do Senhor I','Natal do Senhor II','Natal do Senhor III'],nota:se+'Depois da Epifania, até o sábado antes do Batismo do Senhor, pode-se dizer o Prefácio da Epifania.'};
     return {lista:['Natal do Senhor I','Natal do Senhor II','Natal do Senhor III'],nota:se+'Nas Missas do Natal e de sua oitava, e nos dias de semana do Tempo do Natal.'};
   }
   if(L.tempo==='quaresma'){
-    if(/^(PalmSun|(Mon|Tue|Wed)HolyWeek)$/.test(k)) return null;
+    if(k==='PalmSun') return {lista:['Paixão do Senhor III'],nota:'Prefácio próprio do Domingo de Ramos.',proprio:true};
+    if(/^(Mon|Tue|Wed)HolyWeek$/.test(k)) return {lista:['Paixão do Senhor II'],nota:'Na segunda, terça e quarta-feira da Semana Santa.'};
+    if(k==='AshWednesday') return {lista:['Quaresma III','Quaresma IV'],nota:'Na Quarta-feira de Cinzas, o Prefácio da Quaresma III ou IV.'};
+    if(!L.domingo&&L.semana===5) return {lista:['Paixão do Senhor I'],nota:se+'Na 5ª semana da Quaresma.'};
     if(L.domingo){
       const s=L.semana;
       if(s===1) return {lista:['1º domingo da Quaresma'],nota:'Prefácio próprio deste domingo.',proprio:true};
@@ -47,6 +56,8 @@ function prefacios(){
     }
     return {lista:['Quaresma I','Quaresma II','Quaresma III','Quaresma IV','Quaresma V'],nota:se+'Os prefácios III, IV e V são para os dias de semana da Quaresma; o I e o II, principalmente para os domingos.'};
   }
+  if(k==='Easter'||oitava&&L.tempo==='pascoa') return {lista:['Páscoa I'],nota:'No domingo da Páscoa e em toda a sua oitava, diz-se o Prefácio da Páscoa I.'};
+  if(L.tempo==='pascoa'&&L.semana===7&&!L.domingo) return {lista:['Ascensão do Senhor I','Ascensão do Senhor II','Páscoa I','Páscoa II','Páscoa III','Páscoa IV','Páscoa V'],nota:se+'Entre a Ascensão e Pentecostes, os Prefácios da Ascensão podem ser ditos em todas as Missas que não têm prefácio próprio.'};
   if(L.tempo==='pascoa') return {lista:['Páscoa I','Páscoa II','Páscoa III','Páscoa IV','Páscoa V'],nota:se+'No tempo pascal.'};
   if(L.tempo==='comum'&&!santo){
     if(L.domingo){
@@ -55,15 +66,34 @@ function prefacios(){
       return {lista:l,nota:L.semana===15&&L.ciclo==='C'?'O Missal recomenda especialmente o Prefácio Comum VIII neste domingo.':'Os prefácios que o Missal traz para os domingos do Tempo Comum.'};
     }
     if(L.semana===27&&D.getDay()===1) return {lista:['Comum VIII'],nota:'O Missal recomenda especialmente o Prefácio Comum VIII nesta segunda-feira.'};
-    return {lista:['Comum I','Comum II','Comum III','Comum IV','Comum V','Comum VI','Comum VII','Comum VIII','Comum IX'],nota:'Os prefácios comuns que o Missal traz.'};
+    return {lista:['Comum I','Comum II','Comum III','Comum IV','Comum V','Comum VI','Comum VII','Comum VIII','Comum IX'],nota:'Nos dias de semana do Tempo Comum, diz-se um dos prefácios comuns: eles valem nas Missas sem prefácio próprio e sem prefácio do tempo.'};
   }
+  if(L.tempo==='comum'&&santo&&g<4) return {lista:['Comum I','Comum II','Comum III','Comum IV','Comum V','Comum VI','Comum VII','Comum VIII','Comum IX'],nota:'Nas memórias sem prefácio próprio, também se pode dizer um dos prefácios comuns.'};
   return null;
 }
+/* prefácios dos santos, pela rubrica de cada um: festas e solenidades sem próprio; nas memórias, podem ser ditos */
+function dosSantos(){
+  if(!(window.LIT_DADOS&&window.LIT_DADOS.nomes[k])||PROPRIO[k]||k==='ImmaculateConception') return null;
+  const n=(C.nome||'').toLowerCase(), l=[];
+  if(/nossa senhora|virgem maria|maria, mãe|nome de maria|coração.*maria/.test(n)) l.push('Bem-aventurada Virgem Maria I','Bem-aventurada Virgem Maria II');
+  else{
+    if(/apóstol|evangelista/.test(n)) l.push('Apóstolos I','Apóstolos II');
+    if(/mártir/.test(n)) l.push('Santos Mártires I','Santos Mártires II');
+    if(/papa|bispo|presbítero|abade/.test(n)&&!/mártir/.test(n)) l.push('Santos Pastores I','Santos Pastores II');
+    if(/virgem|religios/.test(n)&&!/mártir/.test(n)) l.push('Santas Virgens e Religiosos');
+    if(/doutor/.test(n)) l.push('Santos Doutores da Igreja I','Santos Doutores da Igreja II');
+    if(/anjo|arcanjo/.test(n)) l.push('Anjos');
+    l.push('Santos I','Santos II');
+  }
+  return {lista:l,nota:g>=4?'Nas solenidades e festas de santos que não têm prefácio próprio.':'Nas memórias, estes prefácios podem ser ditos.'};
+}
+const PS=dosSantos();
 const SUB={}; M.prefacios.forEach(([,l])=>l.forEach(([t,s])=>SUB[t]=s));
 const P=prefacios();
 
 /* Oração Eucarística: o que a IGMR 365 indica para o dia */
 function oe(){
+  if(k==='HolyThurs') return 'Na Missa da Ceia, se for usada a Oração Eucarística I, ela tem partes próprias para este dia.';
   if(L.tempo==='triduo') return null;
   if(L.domingo) return 'Aos domingos, a I (Cânon Romano) e a III são as mais indicadas'+(L.tempo==='comum'&&!(P&&P.proprio)?'; nos domingos do Tempo Comum, também a IV':'')+'.';
   if(g>=4) return 'Nos dias de festa, a III é preferível. A I pode ser usada sempre.';
@@ -86,10 +116,15 @@ const painelDia=h('div',null,
     h('p',null,bolinha(L.cor),'Cor ',h('b',null,L.corNome.toLowerCase()),' · ',[k==='AllSouls'?'Comemoração':C.grauNome,L.tempoNome].filter((x,i,a)=>a.indexOf(x)===i).join(' · ')),
     linha('Glória',sim(gloria)),
     linha('Creio',sim(creio)),
-    incerto?h('p',{class:'aviso'},L.tempo==='triduo'?'No Tríduo Pascal, cada celebração tem seu próprio rito: siga o Missal.':'Neste dia, siga a indicação do Missal para o Glória e o Creio.'):null,
+    incerto?h('p',{class:'aviso'},k==='GoodFri'?'Na Sexta-feira da Paixão não se celebra a Missa: a Igreja faz a Celebração da Paixão do Senhor.':'Neste dia, siga a indicação do Missal para o Glória e o Creio.'):null,
+    k==='HolyThurs'?h('p',{class:'aviso'},'Na Missa da Ceia do Senhor, tocam-se os sinos durante o Glória. Depois eles ficam em silêncio até o Glória da Vigília Pascal.'):null,
+    k==='EasterVigil'?h('p',{class:'aviso'},'De dia não há Missa. Na Vigília Pascal, à noite, há Glória com os sinos, conforme o costume do lugar, e o Creio é omitido.'):null,
+    k==='Easter'?h('p',{class:'aviso'},'Nas Missas com o povo, pode-se renovar as promessas do Batismo depois da homilia; nesse caso, não se diz o Creio.'):null,
     oitava?h('p',{class:'aviso'},'Dia da oitava: há Glória, e o Missal não traz o Creio.'+(L.tempo==='pascoa'?' A sequência pascal pode ser dita ou cantada, à escolha.':'')):null,
     P?linha('Prefácio',h('span',null,h('ul',{class:'mx-lista'},P.lista.map(t=>h('li',null,h('b',null,t),SUB[t]?' · '+SUB[t]:''))))):null,
     P?h('p',{class:'aviso'},P.nota):null,
+    PS?linha('Prefácio dos santos',h('span',null,h('ul',{class:'mx-lista'},PS.lista.map(t=>h('li',null,h('b',null,t),SUB[t]?' · '+SUB[t]:''))))):null,
+    PS?h('p',{class:'aviso'},PS.nota):null,
     oe()?linha('Oração Eucarística',oe()):null,
     L.facultativas.length?h('p',{class:'aviso'},'Também pode ser celebrado hoje: '+L.facultativas.map(f=>f.nome).join('; ')+'.'):null),
   h('div',{class:'card'},
