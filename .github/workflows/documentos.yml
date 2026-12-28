@@ -1,0 +1,28 @@
+name: Lista de documentos dos papas (para revisão)
+# Roda só quando o script muda ou à mão. Grava o resultado no ramo robo/documentos, nunca no main:
+# a lista só entra no site depois de revisada e copiada para o main por quem cuida do site.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/documentos.mjs', '.github/workflows/documentos.yml']
+permissions:
+  contents: write
+concurrency: documentos
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/documentos.mjs
+      - name: Gravar no ramo de revisão
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git checkout -B robo/documentos
+          git add -f data/documentos.json
+          git commit -m "Lista de documentos lida do vatican.va (para revisão)"
+          git push -f origin robo/documentos
