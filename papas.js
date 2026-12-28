@@ -10,13 +10,13 @@ function render(){const t=norm(f.value).trim(); lista.textContent=''; let ult=nu
 f.addEventListener('input',render);
 const porPapa={}; P.documentos.forEach(d=>(porPapa[d.papa]=porPapa[d.papa]||[]).push(d));
 montar(app,topo([['Início','index.html'],['Papas e documentos']]),
-  h('h1',null,'Papas e documentos'),h('p',{class:'sub'},'Os '+P.papas.length+' papas, de São Pedro a '+A.nome+', e os documentos dos últimos papas'),
+  h('h1',null,'Papas e documentos'),h('p',{class:'sub'},'Os '+P.papas.length+' papas, de São Pedro a '+A.nome+', e os principais documentos desde Leão XIII'),
   h('div',{class:'card hoje'},h('div',null,h('div',{class:'secnome',style:'margin-top:0'},'Papa atual'),h('div',{class:'data'},A.nome),
     h('p',null,A.nome_civil+(A.eleicao?', eleito em '+A.eleicao:'')+(A.lema?', lema: '+A.lema:'')),h('p',null,A.resumo),
     h('div',{class:'extras'},P.links_papa.map(l=>h('a',{href:l.url,target:'_blank',rel:'noopener'},l.t))))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Documentos')),
     Object.entries(porPapa).map(([papa,ds])=>h('details',{class:'card',style:'margin-bottom:12px',open:papa===A.nome||null},h('summary',null,papa+' ('+ds.length+')'),
-      h('div',{class:'dentro'},h('ul',{class:'leituras'},ds.map(d=>h('li',null,h('b',null,d.tipo),d.url?h('a',{href:d.url,target:'_blank',rel:'noopener'},d.titulo):d.titulo,', '+d.data,h('div',{class:'aviso',style:'margin:2px 0 0'},d.tema)))))))),
+      h('div',{class:'dentro'},h('ul',{class:'leituras'},ds.map(d=>h('li',null,h('b',null,d.tipo),d.url?h('a',{href:d.url,target:'_blank',rel:'noopener'},d.titulo):d.titulo,', '+d.data,h('div',{class:'aviso',style:'margin:2px 0 0'},d.tema+(d.lingua?' Sem versão oficial em português; o link abre o texto oficial em '+d.lingua+'.':''))))))))),
   h('section',{class:'parte'},h('header',null,h('h2',null,'Linha do tempo')),h('div',{class:'ferr',style:'margin-bottom:12px'},f),h('div',{class:'card'},lista)),
   h('p',{class:'fonte'},'Ordem dos papas conforme a lista oficial da Santa Sé. Links para os documentos no site da Santa Sé (vatican.va). Notas escritas pelo Tolle Lege.'));
 render();

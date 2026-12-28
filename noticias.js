@@ -2,7 +2,7 @@
 (function(){'use strict';
 const {h,topo,montar,ler,gravar}=window.AC, app=document.getElementById('app'), P=window.PAPAS;
 const q=new URLSearchParams(location.search);
-const SECAO={papa:'Papa',vaticano:'Vaticano',igreja:'Igreja',mundo:'Mundo',podcast:'Podcast'};
+const SECAO={papa:'Papa',vaticano:'Vaticano',igreja:'Igreja',mundo:'Mundo',podcast:'Podcast',africa:'África'};
 const quando=iso=>{if(!iso) return ''; const d=new Date(iso), hoje=new Date(), ontem=new Date(); ontem.setDate(hoje.getDate()-1);
   const hm=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   if(d.toDateString()===hoje.toDateString()) return 'Hoje, '+hm; if(d.toDateString()===ontem.toDateString()) return 'Ontem, '+hm;
@@ -19,7 +19,7 @@ function pintar(J,velho){
   const it=(J&&Array.isArray(J.itens))?J.itens:[];
   if(!it.length){estado.textContent='As notícias ainda não chegaram. Elas são atualizadas a cada 2 horas.'; return;}
   estado.textContent=(velho?'Sem internet: mostrando as notícias guardadas. ':'')+(J.atualizado?'Atualizado: '+quando(J.atualizado)+'.':'');
-  const dp=it.filter(n=>n.s==='papa');
+  const dp=it.filter(n=>n.s==='papa'||/\b(Papa|Leão XIV)\b/.test(n.t||''));
   (dp.length?dp:[h('p',{class:'aviso'},'Nenhuma notícia do Papa nesta leva. Veja a aba Notícias.')]).forEach(n=>papa.append(n.t?item(n):n));
   it.forEach(n=>todas.append(item(n)));}
 fetch('data/noticias.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok) throw 0; return r.json();})
