@@ -41,6 +41,8 @@ function itens(hora){
   return {refs:H.completas[DIAS[dow]],nota:dow===6?'No sábado, as Completas são as do domingo depois das I Vésperas.':dow===0?'No domingo, as Completas depois das II Vésperas.':null};
 }
 const soLink=r=>H.soLink.some(b=>r.startsWith(b+' '));
+/* Tobias, Judite e Eclesiástico: a Figueiredo segue a Vulgata e numera os versículos de outro jeito; os mesmos cânticos, conferidos verso a verso com a Nova Vulgata (vatican.va) */
+const FIG={'Tb 13,1-8':'Tb 13,1-10','Tb 13,8-11.13-15':'Tb 13,10-15.17-19','Jt 16,2-3.13-15':'Jt 16,2-3.15-19','Eclo 36,1-5.10-13':'Eclo 36,1-7.13-16'};
 const ehSalmo=r=>/^Sl /.test(r);
 /* Latim ao lado do português (Vulgata Clementina); quem quiser pode esconder */
 const HL=window.HORAS_LAT; let LAT=HL?ler('ac-horas-latim',true):false;
@@ -51,11 +53,13 @@ function bloco(r){
   let tit='Cântico: '+r;
   if(ehSalmo(r)){const sg=window.REF.segmentos(r), heb=r.slice(3).split(',')[0], vg=sg&&sg.segs[0]?sg.segs[0].cap:heb, vs=r.includes(',')?', '+r.split(',').slice(1).join(','):'';
     tit='Salmo '+vg+(String(vg)!==heb?' ('+heb+')':'')+vs;}
-  const url=window.REF.url(r);
+  const url=window.REF.url(FIG[r]||r);
   const caixa=h('div',{class:'hr-item'},h('div',{class:'secnome'},tit+' ',url?h('a',{href:url,class:'aviso'},'(abrir na Bíblia)'):null));
-  if(soLink(r)){caixa.append(h('p',{class:'aviso'},'Neste livro a Bíblia Figueiredo numera os versículos de outro jeito. Abra o capítulo na Bíblia e procure o cântico.')); return caixa;}
+  if(soLink(r)&&!FIG[r]){caixa.append(h('p',{class:'aviso'},'Neste livro a Bíblia Figueiredo numera os versículos de outro jeito. Abra o capítulo na Bíblia e procure o cântico.')); return caixa;}
+  const rf=FIG[r]||r;
+  if(FIG[r]) caixa.append(h('p',{class:'aviso'},'Na Bíblia Figueiredo, que numera os versículos de outro jeito, este cântico está em '+rf+'.'));
   const corpo=h('p',{class:'passagem'},'Carregando…'); caixa.append(corpo);
-  window.REF.texto(r).then(t=>{corpo.textContent=''; if(!t||!t.versos.length){corpo.textContent='Não foi possível abrir este texto.'; return;}
+  window.REF.texto(rf).then(t=>{corpo.textContent=''; if(!t||!t.versos.length){corpo.textContent='Não foi possível abrir este texto.'; return;}
     if(LAT&&ehSalmo(r)&&t.versos.every(latDe)){
       const lista=h('div',{class:'hr-lado'}); t.versos.forEach(v=>lista.append(h('div',{class:'hr-par'},h('p',null,h('sup',null,String(v.v)),v.t),h('p',{class:'hr-la',lang:'la'},h('sup',null,String(v.v)),latDe(v)))));
       corpo.replaceWith(lista); lista.after(gloria(true)); return;}
