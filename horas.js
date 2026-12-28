@@ -1,7 +1,7 @@
 /* Liturgia das Horas: Laudes, Vésperas e Completas do dia pelo saltério de quatro semanas.
    Salmos e cânticos da Bíblia Figueiredo (domínio público). Hinos, antífonas, leituras breves, preces e orações finais não entram. */
 (function(){'use strict';
-const {h,topo,iso,deIso,dataLonga,montar}=window.AC, app=document.getElementById('app'), H=window.HORAS;
+const {h,topo,iso,deIso,dataLonga,montar,ler,gravar}=window.AC, app=document.getElementById('app'), H=window.HORAS;
 const q=new URLSearchParams(location.search); const D=deIso(q.get('d'))||new Date(); const ehHoje=iso(D)===iso(new Date());
 const DIAS=['dom','seg','ter','qua','qui','sex','sab'], ROMANO=['','I','II','III','IV'];
 const ir=n=>{const x=new Date(D); x.setDate(x.getDate()+n); return 'horas.html?d='+iso(x)+(aba?'&h='+aba:'');};
@@ -42,6 +42,11 @@ function itens(hora){
 }
 const soLink=r=>H.soLink.some(b=>r.startsWith(b+' '));
 const ehSalmo=r=>/^Sl /.test(r);
+/* Latim ao lado do português (Vulgata Clementina); quem quiser pode esconder */
+const HL=window.HORAS_LAT; let LAT=HL?ler('ac-horas-latim',true):false;
+const GLORIA='Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.';
+const latDe=v=>HL&&HL.s[v.cap]&&HL.s[v.cap][v.v];
+function gloria(lat){return lat?h('div',{class:'hr-par hr-gloria'},h('p',{class:'oracao-txt'},GLORIA),h('p',{class:'hr-la',lang:'la'},HL.gloria)):h('p',{class:'oracao-txt hr-gloria'},GLORIA);}
 function bloco(r){
   let tit='Cântico: '+r;
   if(ehSalmo(r)){const sg=window.REF.segmentos(r), heb=r.slice(3).split(',')[0], vg=sg&&sg.segs[0]?sg.segs[0].cap:heb, vs=r.includes(',')?', '+r.split(',').slice(1).join(','):'';
@@ -51,13 +56,17 @@ function bloco(r){
   if(soLink(r)){caixa.append(h('p',{class:'aviso'},'Neste livro a Bíblia Figueiredo numera os versículos de outro jeito. Abra o capítulo na Bíblia e procure o cântico.')); return caixa;}
   const corpo=h('p',{class:'passagem'},'Carregando…'); caixa.append(corpo);
   window.REF.texto(r).then(t=>{corpo.textContent=''; if(!t||!t.versos.length){corpo.textContent='Não foi possível abrir este texto.'; return;}
+    if(LAT&&ehSalmo(r)&&t.versos.every(latDe)){
+      const lista=h('div',{class:'hr-lado'}); t.versos.forEach(v=>lista.append(h('div',{class:'hr-par'},h('p',null,h('sup',null,String(v.v)),v.t),h('p',{class:'hr-la',lang:'la'},h('sup',null,String(v.v)),latDe(v)))));
+      corpo.replaceWith(lista); lista.after(gloria(true)); return;}
     t.versos.forEach(v=>corpo.append(h('sup',null,String(v.v)),v.t+' '));
-    corpo.after(h('p',{class:'oracao-txt hr-gloria'},'Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.'));
+    corpo.after(gloria(false));
   }).catch(()=>{corpo.textContent='Sem internet para abrir este texto agora.';});
   return caixa;
 }
-function versiculo(r,rot){const p=h('p',{class:'passagem'},''); window.REF.texto(r).then(t=>{if(t&&t.versos[0]) p.textContent=t.versos[0].t;}).catch(()=>{});
-  return h('div',{class:'hr-item'},h('div',{class:'secnome'},rot+' ('+r.replace('Sl ','Sl ')+')'),p,h('p',{class:'oracao-txt'},'Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.'));}
+function versiculo(r,rot){const p=h('p',{class:'passagem'},''), la=h('p',{class:'hr-la',lang:'la'},'');
+  window.REF.texto(r).then(t=>{if(t&&t.versos[0]){p.textContent=t.versos[0].t; if(LAT&&latDe(t.versos[0])) la.textContent=latDe(t.versos[0]);}}).catch(()=>{});
+  return h('div',{class:'hr-item'},h('div',{class:'secnome'},rot+' ('+r+')'),LAT?h('div',{class:'hr-par'},p,la):p,gloria(LAT));}
 const FALTA=h('p',{class:'aviso'},'O hino, as antífonas, a leitura breve, o responsório, as preces e a oração final vêm do livro da Liturgia das Horas, cuja tradução oficial é da CNBB, e não estão no app.');
 function hora(cod){
   const it=itens(cod), [lat,pt,ref]=H.cantico[cod];
@@ -66,7 +75,9 @@ function hora(cod){
   if(cod==='l') box.append(h('p',{class:'aviso'},'Se as Laudes forem a primeira oração do dia, começa-se pelo Invitatório: ',h('a',{href:window.REF.url(H.intro.invitatorio)},'Salmo 95'),'.'));
   if(cod==='c') box.append(h('p',null,'Faça um breve ',h('a',{href:'exame.html'},'exame de consciência'),' em silêncio.'));
   if(it.nota) box.append(h('p',{class:'aviso'},it.nota));
-  if(it.refs){box.append(h('h3',null,'Salmodia')); it.refs.forEach(r=>box.append(bloco(r)));}
+  if(it.refs){box.append(h('h3',null,'Salmodia'));
+    if(HL) box.append(h('p',null,h('button',{type:'button',class:'btn leve hr-latbtn','aria-pressed':String(LAT),onclick:()=>{LAT=!LAT; gravar('ac-horas-latim',LAT); mostrar(aba,false);}},LAT?'Esconder o latim':'Mostrar o latim ao lado')));
+    it.refs.forEach(r=>box.append(bloco(r)));}
   box.append(h('h3',null,pt+' ('+lat+')'),bloco(ref));
   if(cod!=='c') box.append(h('p',null,'Reze o ',h('a',{href:'oracoes.html#pai-nosso'},'Pai-Nosso'),'.'));
   else box.append(h('p',null,'No fim, uma antífona de Nossa Senhora: ',L.tempo==='pascoa'?h('a',{href:'oracoes.html#regina-caeli'},'Regina Caeli'):h('a',{href:'oracoes.html#salve-rainha'},'Salve-Rainha'),'.'));
@@ -90,6 +101,6 @@ montar(app,topo([['Início','index.html'],['Liturgia das Horas']]),
     h('p',null,'Semana '+ROMANO[sem]+' do saltério'),
     h('div',{class:'extras'},h('a',{class:'hr-dia',href:ir(-1)},'‹ Dia anterior'),h('a',{class:'hr-dia',href:ir(1)},'Dia seguinte ›'),ehHoje?null:h('a',{href:'horas.html'},'Voltar para hoje')))),
   barra,corpo,
-  h('p',{class:'fonte'},'Saltério de quatro semanas conforme a tabela do Liturgy Office (Conferência dos Bispos da Inglaterra e País de Gales) e o índice de catholic-resources.org; ordem das partes e regras da Instrução Geral da Liturgia das Horas (nn. 41-54, 84-92, 133-135). Salmos e cânticos da Bíblia Figueiredo, na numeração da Vulgata.'));
+  h('p',{class:'fonte'},'Saltério de quatro semanas conforme a tabela do Liturgy Office (Conferência dos Bispos da Inglaterra e País de Gales) e o índice de catholic-resources.org; ordem das partes e regras da Instrução Geral da Liturgia das Horas (nn. 41-54, 84-92, 133-135). Salmos e cânticos da Bíblia Figueiredo, na numeração da Vulgata. Latim dos salmos: Vulgata Clementina (domínio público), transcrita de archive.sacred-texts.com; os cânticos ficam só em português.'));
 mostrar(aba,false);
 })();

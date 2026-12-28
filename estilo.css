@@ -497,3 +497,5 @@ details.card>summary::after{margin-left:12px}
 .rot-hoje{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:24px 0 -4px;font-family:var(--body);font-weight:600}
 
 .hr-item{margin:24px 0}.hr-item .secnome a{font-family:var(--roman);text-transform:none;letter-spacing:0;margin-left:4px}.hr-gloria{margin-top:8px;color:var(--ink-2,inherit)}
+.hr-lado{line-height:1.6}.hr-par{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:0 0 10px}.hr-par>p{margin:0}.hr-la{font-style:italic;color:var(--ink-2,inherit)}.hr-par sup{font-family:var(--roman);color:var(--gold-ink);font-size:.62em;margin-right:2px}
+@media (max-width:640px){.hr-par{grid-template-columns:1fr;gap:2px}.hr-la{padding-left:12px;border-left:2px solid var(--gold-ink,currentColor)}}
