@@ -8,9 +8,11 @@ const ir=n=>{const x=new Date(D); x.setDate(x.getDate()+n); return 'missal.html?
 
 /* dias em que a IGMR sozinha não basta (oitavas e Tríduo): não mostramos Glória/Creio */
 const OITAVA=/^(ChristmasWeekdayDec(29|30|31)|(Mon|Tue|Wed|Thu|Fri|Sat)OctaveEaster)$/;
-const incerto=OITAVA.test(k)||L.tempo==='triduo'||k==='AllSouls';
-const gloria=incerto?null:(g>=4||(L.domingo&&L.tempo!=='advento'&&L.tempo!=='quaresma'));   /* IGMR 53 */
-const creio=incerto?null:(L.domingo||g>=6);                                                    /* IGMR 68 */
+const oitava=OITAVA.test(k);
+const incerto=L.tempo==='triduo'||k==='AllSouls';
+/* oitavas: há Glória e o Missal não traz o Creio (Missal Romano; NUAL 24) */
+const gloria=incerto?null:oitava?true:(g>=4||(L.domingo&&L.tempo!=='advento'&&L.tempo!=='quaresma'));   /* IGMR 53 */
+const creio=incerto?null:oitava?false:(L.domingo||g>=6);                                                    /* IGMR 68 */
 
 /* prefácios: próprio pelo título da festa; senão, pela rubrica do tempo */
 const PROPRIO={Epiphany:['Epifania do Senhor'],BaptismLord:['Batismo do Senhor'],Presentation:['Apresentação do Senhor'],Annunciation:['Anunciação do Senhor'],
@@ -22,6 +24,7 @@ const PROPRIO={Epiphany:['Epifania do Senhor'],BaptismLord:['Batismo do Senhor']
 const temporal=/^(Advent|Christmas|HolyFamily|DayAfterEpiphany|Lent|AshWednesday|(Thursday|Friday|Saturday)AfterAshWednesday|Easter|OrdWeekday|OrdSunday)/.test(k)||/^Ord/.test(k);
 function prefacios(){
   if(PROPRIO[k]) return {lista:PROPRIO[k],nota:'Prefácio próprio desta celebração.',proprio:true};
+  if(k==='ImmaculateConception') return {lista:['Prefácio próprio da Imaculada Conceição'],nota:'Esta solenidade tem prefácio próprio no Missal.',proprio:true};
   const santo=!temporal;                       /* memória, festa ou solenidade de santo */
   const se=santo?'Valem quando a Missa do dia não tem prefácio próprio. ':'';
   if(L.tempo==='advento'){
@@ -83,7 +86,8 @@ const painelDia=h('div',null,
     h('p',null,bolinha(L.cor),'Cor ',h('b',null,L.corNome.toLowerCase()),' · ',[k==='AllSouls'?'Comemoração':C.grauNome,L.tempoNome].filter((x,i,a)=>a.indexOf(x)===i).join(' · ')),
     linha('Glória',sim(gloria)),
     linha('Creio',sim(creio)),
-    incerto?h('p',{class:'aviso'},L.tempo==='triduo'?'No Tríduo Pascal, cada celebração tem seu próprio rito: siga o Missal.':k==='AllSouls'?'Neste dia, siga a indicação do Missal para o Glória e o Creio.':'Nos dias da oitava, siga a indicação do Missal para o Glória e o Creio.'):null,
+    incerto?h('p',{class:'aviso'},L.tempo==='triduo'?'No Tríduo Pascal, cada celebração tem seu próprio rito: siga o Missal.':'Neste dia, siga a indicação do Missal para o Glória e o Creio.'):null,
+    oitava?h('p',{class:'aviso'},'Dia da oitava: há Glória, e o Missal não traz o Creio.'+(L.tempo==='pascoa'?' A sequência pascal pode ser dita ou cantada, à escolha.':'')):null,
     P?linha('Prefácio',h('span',null,h('ul',{class:'mx-lista'},P.lista.map(t=>h('li',null,h('b',null,t),SUB[t]?' · '+SUB[t]:''))))):null,
     P?h('p',{class:'aviso'},P.nota):null,
     oe()?linha('Oração Eucarística',oe()):null,
@@ -92,6 +96,10 @@ const painelDia=h('div',null,
     h('h3',{style:'margin-top:0'},'Leituras'),
     h('ul',{class:'leituras'},['primeira','salmo','segunda','evangelho'].filter(x=>L.leituras[x]).map(x=>h('li',null,h('b',null,nomes[x]),L.leituras[x]))),
     h('a',{class:'btn',href:'evangelho.html?d='+iso(D)},'Ler as leituras')),
+  h('div',{class:'card'},
+    h('h3',{style:'margin-top:0'},'Antífonas e guia de quem serve'),
+    h('p',null,'A Escola de Liturgia publica, para cada dia, as antífonas da Missa, o que muda na celebração e um guia para quem serve no altar.'),
+    h('a',{class:'btn leve',href:'https://escoladeliturgia.com.br/liturgia/'+iso(D).split('-').reverse().join('-')+'/',target:'_blank',rel:'noopener'},'Abrir o dia na Escola de Liturgia')),
   h('p',{class:'aviso'},'Glória e Creio pela Instrução Geral do Missal Romano (nn. 53 e 68); a Missa pode ter Glória também em celebrações especiais mais solenes. As orações próprias do dia (coleta, oferendas e depois da comunhão) estão no Missal.'));
 
 const painelOE=h('div',null,

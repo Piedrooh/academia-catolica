@@ -3,7 +3,7 @@
    títulos e rubricas de uso dos prefácios conforme o Missal Romano, 3ª edição típica (Brasil, 2023), conferidos em duas listas públicas;
    títulos das Orações Eucarísticas conforme a mesma edição. */
 window.MISSAL={
-fontes:'Regras da Instrução Geral do Missal Romano (IGMR, 3ª edição típica, tradução da CNBB). Títulos dos prefácios e das Orações Eucarísticas conforme o Missal Romano, 3ª edição típica (Brasil, 2023). Explicações escritas pelo Tolle Lege; o texto das orações está no Missal.',
+fontes:'Regras da Instrução Geral do Missal Romano (IGMR, 3ª edição típica, tradução da CNBB). Títulos dos prefácios e das Orações Eucarísticas conforme o Missal Romano, 3ª edição típica (Brasil, 2023). Glória e Creio nas oitavas conferidos na Escola de Liturgia; rubricas das Orações Eucarísticas para Diversas Circunstâncias e com Crianças conferidas no Católico Orante. Explicações escritas pelo Tolle Lege; o texto das orações está no Missal.',
 
 /* prefácios por grupo: [título, subtítulo] */
 prefacios:[
@@ -30,13 +30,13 @@ oes:[
  {n:'Oração Eucarística V',pref:'O prefácio vem junto com a oração.'},
  {n:'Oração Eucarística sobre a Reconciliação I',pref:'O prefácio vem junto com a oração.'},
  {n:'Oração Eucarística sobre a Reconciliação II',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Diversas Circunstâncias I',sub:'A Igreja a caminho da unidade',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Diversas Circunstâncias II',sub:'Deus conduz sua Igreja no caminho da salvação',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Diversas Circunstâncias III',sub:'Jesus, caminho para o Pai',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Diversas Circunstâncias IV',sub:'Jesus que passa fazendo o bem',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Missa com as Crianças I',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Missa com as Crianças II',pref:'O prefácio vem junto com a oração.'},
- {n:'Oração Eucarística para Missa com as Crianças III',pref:'O prefácio vem junto com a oração.'}
+ {n:'Oração Eucarística para Diversas Circunstâncias I',uso:'Convém usá-la com os formulários de Missa pela Igreja, pelo Papa, pelo Bispo, para a eleição do Papa ou do Bispo, por um Concílio ou Sínodo, pelos sacerdotes, pelo próprio sacerdote, pelos ministros da Igreja e para uma reunião espiritual ou pastoral, quando houver sintonia com a Liturgia da Palavra.',fonte:'Rubrica do Missal',sub:'A Igreja a caminho da unidade',pref:'O prefácio vem junto com a oração.'},
+ {n:'Oração Eucarística para Diversas Circunstâncias II',uso:'Convém usá-la com os formulários de Missa pela Igreja, pelas vocações às ordens sagradas, pelos leigos, pela família, pelos religiosos, pelas vocações à vida religiosa, para pedir caridade, pelos parentes e amigos e em ação de graças, quando houver sintonia com a Liturgia da Palavra.',fonte:'Rubrica do Missal',sub:'Deus conduz sua Igreja no caminho da salvação',pref:'O prefácio vem junto com a oração.'},
+ {n:'Oração Eucarística para Diversas Circunstâncias III',uso:'Convém usá-la com os formulários de Missa pela evangelização dos povos, pelos cristãos perseguidos, pela pátria ou pela cidade, pelos governantes, pelo encontro de chefes das nações, no início do ano civil e pelo progresso dos povos, quando houver sintonia com a Liturgia da Palavra.',fonte:'Rubrica do Missal',sub:'Jesus, caminho para o Pai',pref:'O prefácio vem junto com a oração.'},
+ {n:'Oração Eucarística para Diversas Circunstâncias IV',uso:'Convém usá-la com os formulários de Missa pelos refugiados e exilados, em tempo de fome ou pelos que passam fome, pelos que nos afligem, pelos mantidos em cativeiro, pelos prisioneiros, pelos enfermos, pelos agonizantes, para pedir a graça de uma boa morte e em qualquer necessidade, quando houver sintonia com a Liturgia da Palavra.',fonte:'Rubrica do Missal',sub:'Jesus que passa fazendo o bem',pref:'O prefácio vem junto com a oração.'},
+ {n:'Oração Eucarística para Missa com as Crianças I',pref:'O prefácio vem junto com a oração e não pode ser trocado por outro.',uso:'Só nas Missas celebradas com crianças, ou naquelas em que a maior parte dos participantes é criança.',fonte:'Rubrica do Missal'},
+ {n:'Oração Eucarística para Missa com as Crianças II',pref:'O prefácio vem junto com a oração e não pode ser trocado por outro.',uso:'Só nas Missas celebradas com crianças, ou naquelas em que a maior parte dos participantes é criança.',fonte:'Rubrica do Missal'},
+ {n:'Oração Eucarística para Missa com as Crianças III',pref:'O prefácio vem junto com a oração e não pode ser trocado por outro.',uso:'Só nas Missas celebradas com crianças, ou naquelas em que a maior parte dos participantes é criança.',fonte:'Rubrica do Missal'}
 ],
 
 /* formação de coroinhas: abertura */
