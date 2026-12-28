@@ -15,6 +15,10 @@ const caixa=h('section',{class:'card ev'},
   h('div',{class:'ev-cab'},h('span',{class:'ev-ic',html:I('gospel')}),h('div',null,h('div',{class:'rot'},'Evangelho do dia'),h('div',{class:'ev-ref'},(evang?'Segundo '+evang+', ':'')+ev))),
   texto,h('div',{class:'ev-pe'},abrir,h('a',{href:'evangelho.html'},'Todas as leituras da Missa')));
 abrir.onclick=()=>{const a=caixa.classList.toggle('aberto'); abrir.setAttribute('aria-expanded',String(a)); abrir.textContent=a?'Fechar':'Ler o Evangelho completo';};
+/* faixa Hoje: um toque para o que se usa todo dia; a oração muda com a hora */
+const hr=d.getHours(), pasc=L.tempo==='pascoa';
+const horaOr=hr<11?['Oração da manhã','oracoes.html#oracao-da-manha','praying-hands']:hr<15?[pasc?'Regina Caeli':'Angelus','oracoes.html#'+(pasc?'regina-caeli':'angelus'),'praying-hands']:hr<18?['Terço da Misericórdia','oracoes.html#misericordia','rosary']:['Oração da noite','oracoes.html#oracao-da-noite','praying-hands'];
+const atalhos=h('nav',{class:'atalhos','aria-label':'Hoje'},[['Missal do dia','missal.html','altar'],['Leituras do dia','evangelho.html','gospel'],horaOr].map(([t,u,i])=>h('a',{href:u},h('span',{class:'a-ic',html:I(i)}),h('span',null,t))));
 /* seções em quatro grupos, como o índice de um livro */
 const G=[['Estudar',[['Catecismo','catecismo.html','bible-1',feitas?feitas+' de '+total+' aulas estudadas':total+' aulas, uma por capítulo'],['Bíblia Sagrada','biblia.html','bible-2','os 73 livros'],['Plano de leitura','plano.html','reading-1','a Bíblia em um ano'],['Compêndio','compendio.html','commandments','160 perguntas para treinar'],['Meu caderno','caderno.html','reading-2','as suas anotações']]],
  ['Rezar',[['Orações','oracoes.html','praying-hands','as do dia a dia'],['Santo Terço','terco.html','rosary','conta por conta'],['Exame de consciência','exame.html','confessional','para a confissão'],['Santos','santo.html','saint','do dia e do seu aniversário']]],
@@ -25,6 +29,7 @@ window.AC.montar(app,topo(),
     h('div',{class:'data'},dataLonga(d)),h('h1',null,L.celebracao.nome),
     h('div',{class:'linha'},(L.celebracao.grauNome?L.celebracao.grauNome+', ':'')+L.tempoNome),
     h('div',{class:'hero-orn','aria-hidden':'true'},'✠'))),
+  atalhos,
   caixa,
   h('div',{class:'dupla'},
     h('a',{class:'card tile',href:'santo-vida.html?id='+k+'-0'},h('span',{class:'t-ic',html:I('saint')}),h('div',null,h('div',{class:'rot'},'Santo do dia'),h('div',{class:'t-v'},st.nome||''),h('div',{class:'t-m'},'Vida, palavras e oração'))),

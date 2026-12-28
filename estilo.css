@@ -466,3 +466,19 @@ body.letra-grande{font-size:22px}
 .mx-grupo summary{cursor:pointer;font-family:var(--roman);font-size:22px;min-height:var(--alvo);display:flex;align-items:center;gap:8px}
 .mx-oe h3,.mx-passo h3{margin-top:0}
 @media (max-width:480px){.mx-linha{grid-template-columns:1fr;gap:4px}}
+/* revisão de cliques (28/12): faixa Hoje no início, atalhos no topo do computador, busca nas orações, capítulos na lista da Bíblia */
+.atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3,12px);margin:16px 0 24px}
+.atalhos a{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;background:var(--surface);border:1px solid var(--line2);border-radius:2px;text-decoration:none;color:var(--title);font-family:var(--roman);font-size:17px;line-height:1.2}
+.atalhos .a-ic{width:28px;height:28px;flex:0 0 28px;color:var(--accent2)}
+@media (max-width:760px){.atalhos{grid-template-columns:minmax(0,1fr)}.atalhos a{min-height:52px}}
+.top-links{display:none}
+@media (min-width:1000px){.top-links{display:flex;gap:4px;margin-left:auto}.top-links a{padding:10px 12px;color:var(--ink2);text-decoration:none;font-size:16px;border-radius:2px;white-space:nowrap}.top-links a.ativo{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}.top-links+.modo{margin-left:12px}}
+@media (hover:hover) and (pointer:fine){.top-links a:hover{color:var(--title)}}
+.or-busca{display:flex;flex-direction:column;gap:12px;margin:16px 0 24px}
+.or-busca input{width:100%;min-height:48px;font-size:18px}
+.or-chips{display:flex;flex-wrap:wrap;gap:8px}
+.or-chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--surface);font-size:16px}
+.caps-painel{grid-column:1/-1;background:var(--surface);border:1px solid var(--gold);border-radius:2px;padding:12px 16px 16px;margin:4px 0 8px}
+.caps-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:8px}
+.caps-grade a{display:grid;place-items:center;min-height:48px;border:1px solid var(--line2);border-radius:2px;text-decoration:none;color:var(--ink);font-size:17px}
+.livro[aria-expanded=true]{border-color:var(--gold);outline:1px solid var(--gold)}

@@ -95,7 +95,9 @@ function topo(migalhas){
   pintar();
   const t=h('header',{class:'top'},
     voltar,palitos,
-    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Tolle Lege</b><small>Biblioteca Católica</small></span>'}),modo);
+    h('a',{class:'marca',href:'index.html',html:CRUZ+'<span><b>Tolle Lege</b><small>Biblioteca Católica</small></span>'}),
+    h('nav',{class:'top-links','aria-label':'Atalhos'},[['Catecismo','catecismo.html'],['Bíblia','biblia.html'],['Orações','oracoes.html'],['Missal do dia','missal.html'],['Santo do dia','santo.html']].map(([t,u])=>h('a',{href:u,class:u===atual?'ativo':null,'aria-current':u===atual?'page':null},t))),
+    modo);
   const w=document.createDocumentFragment(); w.append(t);
   if(migalhas) w.append(h('nav',{class:'migalha','aria-label':'Caminho'}, migalhas.map((m,i)=>[i?' › ':'', m[1]? h('a',{href:m[1]},m[0]) : m[0]])));
   return w;

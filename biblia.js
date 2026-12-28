@@ -3,6 +3,21 @@ const {h,topo,ler,gravar,ORN}=window.AC, app=document.getElementById('app'), L=w
 const q=new URLSearchParams(location.search);
 const livro=L.find(b=>b.c===q.get('l'));
 const fonte=()=>h('p',{class:'fonte'},window.BIBLIA_CREDITO,' ',h('a',{href:'https://tomaele.com.br',target:'_blank',rel:'noopener'},'tomaele.com.br'));
+/* tocar num livro mostra os capítulos ali mesmo; livro de um capítulo só abre direto */
+function abrirCaps(e,b){
+  if(b.caps<2) return; e.preventDefault();
+  const a=e.currentTarget, grade=a.parentNode, velho=document.querySelector('.caps-painel'), mesmo=a.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.livro[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(velho) velho.remove(); if(mesmo) return;
+  a.setAttribute('aria-expanded','true');
+  const p=h('div',{class:'caps-painel',role:'region','aria-label':'Capítulos de '+b.n},
+    h('div',{class:'secnome',style:'margin-top:0'},b.n+': escolha o capítulo'),
+    h('div',{class:'caps-grade'},Array.from({length:b.caps},(_,i)=>h('a',{href:'biblia.html?l='+b.c+'&c='+(i+1)},String(i+1)))));
+  /* o painel entra logo depois da linha do livro tocado */
+  const itens=[...grade.children].filter(x=>x.classList.contains('livro')), top=a.offsetTop;
+  let depois=a; itens.forEach(x=>{if(x.offsetTop===top) depois=x;});
+  depois.after(p); p.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
 function indice(){
   const ult=ler('ac-biblia-ult',null);
   const ir=()=>{const v=document.getElementById('ref').value; const u=window.REF.url(v); if(u) location.href=u; else document.getElementById('msg').textContent='Não reconheci essa referência. Exemplos: Jo 3,16, Gn 1 ou Sl 22';};
@@ -18,7 +33,7 @@ function indice(){
       h('p',{class:'aviso',id:'msg'},'Os Salmos seguem a numeração da Vulgata: o Salmo 23 de muitas Bíblias atuais é o Salmo 22 aqui. Ao digitar Sl 23, eu levo você ao salmo certo.')),
     ['AT','NT'].map(t=>{const gs=[...new Set(L.filter(b=>b.t===t).map(b=>b.g))];
       return h('section',{class:'parte'},h('header',null,h('h2',null,t==='AT'?'Antigo Testamento':'Novo Testamento'),h('span',null,L.filter(b=>b.t===t).length+' livros')),
-        gs.map(g=>[h('div',{class:'secnome'},g),h('div',{class:'livros'},L.filter(b=>b.g===g).map(b=>h('a',{class:'livro',href:'biblia.html?l='+b.c+'&c=1'},h('b',null,b.a),h('span',null,b.n))))]));}),
+        gs.map(g=>[h('div',{class:'secnome'},g),h('div',{class:'livros'},L.filter(b=>b.g===g).map(b=>h('a',{class:'livro',href:'biblia.html?l='+b.c+'&c=1','aria-expanded':b.caps>1?'false':null,onclick:e=>abrirCaps(e,b)},h('b',null,b.a),h('span',null,b.n))))]));}),
     fonte(),h('span',{html:ORN}));
 }
 async function capitulo(){
