@@ -495,3 +495,5 @@ body.letra-grande{font-size:22px}
 details.card>summary .sum-sub{display:block;margin-top:2px;font-family:var(--body);font-weight:400;font-size:16px;color:var(--ink2);padding-right:28px}
 details.card>summary::after{margin-left:12px}
 .rot-hoje{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:24px 0 -4px;font-family:var(--body);font-weight:600}
+
+.hr-item{margin:24px 0}.hr-item .secnome a{font-family:var(--roman);text-transform:none;letter-spacing:0;margin-left:4px}.hr-gloria{margin-top:8px;color:var(--ink-2,inherit)}
