@@ -16,7 +16,7 @@ function cartaoNovena(nv,aberta){
   const em=diasAte(nv.i), dHoje=em<=0?1-em:0;
   const st=em>0?(em===1?'Começa amanhã':'Começa em '+dataCurta(nv.i)+', daqui a '+em+' dias'):'Hoje é o '+dHoje+'º dia';
   return h('details',{class:'card',id:'n-'+nv.id,open:aberta||null},
-    h('summary',null,nv.nome,h('span',{class:'aviso',style:'display:block;margin-top:2px;font-size:16px'},st)),
+    h('summary',null,nv.nome,h('span',{class:'sum-sub'},st)),
     h('div',{class:'dentro'},
       h('p',{class:'aviso',style:'margin-top:0'},nv.quando+' Em '+nv.i.getFullYear()+': de '+dataCurta(nv.i)+' a '+dataCurta(nv.f)+'.'),
       h('p',null,'Cada dia: o Sinal da Cruz, a leitura do dia, um momento de silêncio com a intenção, a ',orLink(nv.oracao),', e um Pai-Nosso, uma Ave-Maria e um Glória ao Pai.'),
@@ -31,16 +31,16 @@ const cartaoMes=(m,dest)=>h('div',{class:'card'+(dest?' dv-mes':'')},
   h('p',{style:'margin-bottom:0'},'Para rezar: ',m.oracoes.map((o,i)=>[i?' · ':'',orLink(o)])));
 const painelHoje=h('div',null,
   cartaoMes(mesAt,true),
-  agora.length?[h('h2',null,'Novena de agora'),agora.map(nv=>cartaoNovena(nv,true))]:null,
-  logo.length?[h('h2',null,'Começa em breve'),logo.map(nv=>cartaoNovena(nv,false))]:null,
+  agora.length?[h('h2',null,'Novena de agora'),h('div',{class:'pilha'},agora.map(nv=>cartaoNovena(nv,true)))]:null,
+  logo.length?[h('h2',null,'Começa em breve'),h('div',{class:'pilha'},logo.map(nv=>cartaoNovena(nv,false)))]:null,
   !agora.length&&!logo.length?h('p',{class:'aviso'},'Nenhuma novena nas próximas três semanas. A próxima é a '+nvs[0].nome+', a partir de '+dataCurta(nvs[0].i)+'.'):null);
-const painelNov=h('div',null,h('p',null,'Novena são nove dias seguidos de oração por uma intenção, preparando uma festa. Toque numa novena para ver os nove dias.'),nvs.map(nv=>cartaoNovena(nv,false)));
-const painelTer=h('div',null,D.tercos.map(t=>h('div',{class:'card',id:'t-'+t.id},
+const painelNov=h('div',null,h('p',null,'Novena são nove dias seguidos de oração por uma intenção, preparando uma festa. Toque numa novena para ver os nove dias.'),h('div',{class:'pilha'},nvs.map(nv=>cartaoNovena(nv,false))));
+const painelTer=h('div',{class:'pilha'},D.tercos.map(t=>h('div',{class:'card',id:'t-'+t.id},
   h('h3',{style:'margin-top:0'},t.nome),h('p',null,t.como),
   t.passos.length?h('ol',{class:'dv-dias'},t.passos.map(p=>h('li',null,h('b',null,p.t),p.ref?h('div',null,'Leitura: ',ref(p.ref)):null))):null,
   t.fim?h('p',null,'No fim: ',orLink(t.fim),'.'):null,
   t.link?h('a',{class:'btn leve',href:t.link[0]},t.link[1]):null)));
-const painelMeses=h('div',null,D.meses.map(m=>cartaoMes(m,m===mesAt)));
+const painelMeses=h('div',{class:'pilha'},D.meses.map(m=>cartaoMes(m,m===mesAt)));
 const ABAS=[['hoje','Hoje',painelHoje],['novenas','Novenas',painelNov],['tercos','Terços e coroas',painelTer],['meses','Cada mês',painelMeses]];
 let aba=ABAS.some(a=>a[0]===q.get('aba'))?q.get('aba'):'hoje';
 const barra=h('div',{class:'abas',role:'tablist'},ABAS.map(([id,n])=>h('button',{role:'tab','data-a':id,onclick:()=>mostrar(id,true)},n)));

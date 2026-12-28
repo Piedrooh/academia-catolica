@@ -13,7 +13,7 @@ const item=n=>{const u=seguro(n.l); return h('article',{class:'card noticia'},
   h('h3',null,u?h('a',{href:u,target:'_blank',rel:'noopener'},n.t):n.t),
   n.d?h('p',null,n.d):null,
   u?h('a',{class:'btn leve',href:u,target:'_blank',rel:'noopener'},'Ler no Vatican News'):null);};
-const papa=h('div'), todas=h('div'), estado=h('p',{class:'aviso'},'Carregando as notícias…');
+const papa=h('div',{class:'pilha'}), todas=h('div',{class:'pilha'}), estado=h('p',{class:'aviso'},'Carregando as notícias…');
 function pintar(J,velho){
   papa.textContent=''; todas.textContent='';
   const it=(J&&Array.isArray(J.itens))?J.itens:[];
@@ -29,7 +29,7 @@ const A=P.papa_atual;
 const oficiais=h('div',{class:'card'},h('h3',{style:'margin-top:0'},'Textos oficiais de '+A.nome),
   h('p',{class:'aviso',style:'margin-top:0'},'Homilias, audiências, Angelus e documentos, em português, no site da Santa Sé.'),
   h('div',{class:'extras'},P.links_papa.slice(0,7).map(l=>h('a',{href:l.url,target:'_blank',rel:'noopener'},l.t))));
-const ABAS=[['papa','Papa '+A.nome,h('div',null,papa,oficiais)],['todas','Notícias do dia',todas]];
+const ABAS=[['papa','Papa '+A.nome,h('div',{class:'pilha'},papa,oficiais)],['todas','Notícias do dia',todas]];
 let aba=ABAS.some(a=>a[0]===q.get('aba'))?q.get('aba'):'papa';
 const barra=h('div',{class:'abas',role:'tablist'},ABAS.map(([id,n])=>h('button',{role:'tab','data-a':id,onclick:()=>mostrar(id)},n)));
 const corpo=h('div');

@@ -491,3 +491,6 @@ body.letra-grande{font-size:22px}
 .dv-dias li.hoje{border-left-color:var(--accent);background:var(--surface)}
 .dv-dias b{display:block;font-weight:600;color:var(--title)}
 .dv-mes{border-color:var(--gold)}
+.pilha{display:grid;gap:12px}
+details.card>summary .sum-sub{display:block;margin-top:2px;font-family:var(--body);font-weight:400;font-size:16px;color:var(--ink2);padding-right:28px}
+details.card>summary::after{margin-left:12px}
