@@ -8,7 +8,7 @@ function oracao(o,aberta){return h('details',{class:'card',id:o.id,open:(aberta|
     h('div',{class:'oracao-txt'},o.texto),o.latim?h('div',{class:'latim'},o.latim):null,o.nota?h('p',{class:'aviso'},o.nota):null));}
 const M=O.terco.misterios;
 /* a oração da hora fica aberta; busca e atalhos para os grupos */
-const hr=hoje.getHours(), daHora=hr<11?'oracao-da-manha':hr<15?(pascoa?'regina-caeli':'angelus'):hr>=18?'oracao-da-noite':null;
+const daHora={angelus:pascoa?'regina-caeli':'angelus',manha:'oracao-da-manha',noite:'oracao-da-noite',miseri:null}[window.AC.oracaoDaHora(hoje)];
 const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const nada=h('p',{class:'aviso',hidden:true},'Nenhuma oração com essa palavra. Tente outra, como “Maria” ou “noite”.');
 const filtrar=v=>{const q=sem(v.trim()); let achou=0;

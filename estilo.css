@@ -482,3 +482,7 @@ body.letra-grande{font-size:22px}
 .caps-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:8px}
 .caps-grade a{display:grid;place-items:center;min-height:48px;border:1px solid var(--line2);border-radius:2px;text-decoration:none;color:var(--ink);font-size:17px}
 .livro[aria-expanded=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.atalhos{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px) and (min-width:761px){.atalhos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.atalhos{grid-template-columns:minmax(0,1fr)}}
+.noticia h3{margin:4px 0 8px}.noticia h3 a{color:var(--title);text-decoration:none}.noticia p{margin:0 0 12px}

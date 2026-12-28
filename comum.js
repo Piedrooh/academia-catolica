@@ -25,10 +25,10 @@ const MENU=[
  ['Escritura',[['Bíblia','biblia.html'],['Plano de leitura','plano.html'],['Evangelho do dia','evangelho.html']]],
  ['Oração',[['Orações','oracoes.html'],['Terço','terco.html'],['Exame para a confissão','exame.html'],['Santo do dia','santo.html']]],
  ['Liturgia',[['Missal do dia','missal.html'],['Calendário litúrgico','liturgia.html'],['Missa','missa.html']]],
- ['Igreja',[['Papas e documentos','papas.html'],['Visitas virtuais','visitas.html']]],
+ ['Igreja',[['Papa e notícias','noticias.html'],['Papas e documentos','papas.html'],['Visitas virtuais','visitas.html']]],
  ['Meu espaço',[['Meu caderno','caderno.html']]],
  ['Sobre o site',[['Sobre e créditos','sobre.html'],['Privacidade','privacidade.html']]]];
-const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missal.html','missa.html','papas.html','visitas.html','caderno.html','sobre.html','privacidade.html'];
+const PAGINAS=['index.html','catecismo.html','compendio.html','vaticano2.html','doutrina-social.html','direito-canonico.html','biblia.html','plano.html','evangelho.html','oracoes.html','terco.html','exame.html','santo.html','liturgia.html','missal.html','missa.html','noticias.html','papas.html','visitas.html','caderno.html','sobre.html','privacidade.html'];
 function gaveta(){
   const atual=location.pathname.split('/').pop()||'index.html';
   const fundo=h('div',{class:'gaveta-fundo',onclick:()=>fechar()});
@@ -74,7 +74,7 @@ async function instalar(){
 const ic=(n,c)=>{const v=(window.ICONES||{})[n]||''; return c? v.replace('class="ic"','class="ic '+c+'"') : v;};
 const ICB={ini:()=>ic('church-2'),cic:()=>ic('bible-1'),bib:()=>ic('bible-2'),ter:()=>ic('rosary'),
  mais:()=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'};
-const ICMENU={'index.html':'church-2','sobre.html':'scroll','privacidade.html':'confessional','catecismo.html':'bible-1','compendio.html':'commandments','vaticano2.html':'church-1','doutrina-social.html':'heart','direito-canonico.html':'scroll','biblia.html':'bible-2','plano.html':'reading-1','evangelho.html':'gospel','oracoes.html':'praying-hands','terco.html':'rosary','exame.html':'confessional','santo.html':'saint','liturgia.html':'liturgical-calendar','missa.html':'chalice','missal.html':'altar','papas.html':'st-peter','visitas.html':'window-1','caderno.html':'reading-2'};
+const ICMENU={'index.html':'church-2','sobre.html':'scroll','privacidade.html':'confessional','catecismo.html':'bible-1','compendio.html':'commandments','vaticano2.html':'church-1','doutrina-social.html':'heart','direito-canonico.html':'scroll','biblia.html':'bible-2','plano.html':'reading-1','evangelho.html':'gospel','oracoes.html':'praying-hands','terco.html':'rosary','exame.html':'confessional','santo.html':'saint','liturgia.html':'liturgical-calendar','missa.html':'chalice','missal.html':'altar','papas.html':'st-peter','noticias.html':'scroll','visitas.html':'window-1','caderno.html':'reading-2'};
 function barraBaixo(abrirMenu){
   const atual=location.pathname.split('/').pop()||'index.html';
   const grupo={'index.html':'ini','catecismo.html':'cic','aula.html':'cic','compendio.html':'cic','biblia.html':'bib','evangelho.html':'bib','plano.html':'bib','terco.html':'ter','oracoes.html':'ter'}[atual]||'mais';
@@ -168,5 +168,9 @@ const bolinha=c=>h('span',{class:'corlit',style:'background:'+(CORES[c]||'#ccc')
 const rodape=()=>h('footer',{class:'rodape'},h('a',{href:'sobre.html'},'Sobre e créditos'),h('a',{href:'privacidade.html'},'Privacidade'));
 const montar=(el,...k)=>{el.append(...k.flat(Infinity).filter(x=>x!=null&&x!==false)); if(el.id==='app'&&!el.querySelector('.rodape')) el.append(rodape());};
 function falha(el,msg){el.textContent='';el.append(h('span',null,msg+' '),h('button',{class:'btn',type:'button',style:'margin-top:8px',onclick:()=>location.reload()},'Tentar de novo'));}
-window.AC={falha,toast,aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
+/* oração da hora: Angelus às 6h, 12h e 18h; Misericórdia perto das 15h; manhã e noite no resto do dia */
+function oracaoDaHora(d){const m=d.getHours()*60+d.getMinutes();
+  if(m<5*60) return 'noite'; if(m<7*60) return 'angelus'; if(m<11*60+30) return 'manha'; if(m<14*60) return 'angelus';
+  if(m<17*60+30) return 'miseri'; if(m<20*60) return 'angelus'; return 'noite';}
+window.AC={oracaoDaHora,falha,toast,aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
 })();
