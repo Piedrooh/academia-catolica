@@ -18,7 +18,7 @@ const filtrar=v=>{const q=sem(v.trim()); let achou=0;
 const busca=h('div',{class:'or-busca'},
   h('input',{type:'search',placeholder:'Procurar oração, por exemplo: São José',"aria-label":'Procurar oração',oninput:e=>filtrar(e.target.value)}),
   nada,
-  h('nav',{class:'or-chips','aria-label':'Grupos de orações'},O.grupos.map(g=>h('a',{href:'#g-'+g.id},g.nome)),h('a',{href:'#terco'},'Terço'),h('a',{href:'#misericordia'},'Misericórdia')));
+  h('nav',{class:'or-chips','aria-label':'Grupos de orações'},O.grupos.map(g=>h('a',{href:'#g-'+g.id},g.nome)),h('a',{href:'#terco'},'Terço'),h('a',{href:'#misericordia'},'Misericórdia'),h('a',{href:'devocoes.html'},'Novenas e devoções')));;
 montar(app,topo([['Início','index.html'],['Orações']]),
   h('h1',null,'Orações'),
   h('p',{class:'sub'},'As orações do dia a dia, o terço e o Terço da Misericórdia'),
