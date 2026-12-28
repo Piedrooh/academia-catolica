@@ -194,6 +194,8 @@ function santoral(A){
   }
   /* Brasil: solenidades levadas ao domingo */
   const mover={StsPeterPaulAp:domEntre(6,29),Assumption:domEntre(8,15),AllSaints:domEntre(11,1)};
+  /* quando 2 de novembro cai no domingo, Todos os Santos fica no sábado, 1º de novembro, e Finados no domingo (CNBB, legislação complementar de 1984; Arquidiocese do Rio, circular 1053/2025) */
+  if(mover.AllSaints===dn(Y,11,2)) mover.AllSaints=dn(Y,11,1);
   for(const it of itens){
     if(mover[it.key]!==undefined){if(it.n!==mover[it.key]) it.transferida=true; it.n=mover[it.key];}
   }

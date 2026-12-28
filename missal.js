@@ -9,12 +9,14 @@ const ir=n=>{const x=new Date(D); x.setDate(x.getDate()+n); return 'missal.html?
 /* dias em que a IGMR sozinha não basta (oitavas e Tríduo): não mostramos Glória/Creio */
 const OITAVA=/^(ChristmasWeekdayDec(29|30|31)|(Mon|Tue|Wed|Thu|Fri|Sat)OctaveEaster)$/;
 const oitava=OITAVA.test(k);
-const incerto=k==='AllSouls'||k==='GoodFri';
+const incerto=k==='GoodFri';
+/* Finados: sem Glória; Creio só se cai no domingo, e mesmo então há duas práticas (circular 1053/2025 da Arquidiocese do Rio: reza-se, IGMR 68; folheto de Goiânia, 02/11/2025: não traz) */
+const finados=k==='AllSouls';
 /* Tríduo: Quinta-feira da Ceia e Vigília Pascal têm Glória e não têm Creio (Missal Romano, rubricas próprias) */
 const triduoGC=(k==='HolyThurs'||k==='EasterVigil');
 /* oitavas: há Glória e o Missal não traz o Creio (Missal Romano; NUAL 24) */
-const gloria=incerto?null:triduoGC?true:oitava?true:(g>=4||(L.domingo&&L.tempo!=='advento'&&L.tempo!=='quaresma'));   /* IGMR 53 */
-const creio=incerto?null:triduoGC?false:oitava?false:(L.domingo||g>=6);                                                    /* IGMR 68 */
+const gloria=incerto?null:finados?false:triduoGC?true:oitava?true:(g>=4||(L.domingo&&L.tempo!=='advento'&&L.tempo!=='quaresma'));   /* IGMR 53 */
+const creio=incerto?null:finados?(L.domingo?null:false):triduoGC?false:oitava?false:(L.domingo||g>=6);                                                    /* IGMR 68 */
 
 /* prefácios: próprio pelo título da festa; senão, pela rubrica do tempo */
 const PROPRIO={Epiphany:['Epifania do Senhor'],BaptismLord:['Batismo do Senhor'],Presentation:['Apresentação do Senhor'],Annunciation:['Anunciação do Senhor'],
@@ -115,8 +117,9 @@ const painelDia=h('div',null,
     h('h2',null,C.nome),
     h('p',null,bolinha(L.cor),'Cor ',h('b',null,L.corNome.toLowerCase()),' · ',[k==='AllSouls'?'Comemoração':C.grauNome,L.tempoNome].filter((x,i,a)=>a.indexOf(x)===i).join(' · ')),
     linha('Glória',sim(gloria)),
-    linha('Creio',sim(creio)),
-    incerto?h('p',{class:'aviso'},k==='GoodFri'?'Na Sexta-feira da Paixão não se celebra a Missa: a Igreja faz a Celebração da Paixão do Senhor.':'Neste dia, siga a indicação do Missal para o Glória e o Creio.'):null,
+    linha('Creio',finados&&L.domingo?h('b',null,'Depende da diocese'):sim(creio)),
+    incerto?h('p',{class:'aviso'},k==='GoodFri'?'Na Sexta-feira da Paixão não se celebra a Missa: a Igreja faz a Celebração da Paixão do Senhor.':''):null,
+    finados?h('p',{class:'aviso'},(L.domingo?'Em Finados não se diz o Glória. Quando o dia cai num domingo, a Arquidiocese do Rio de Janeiro manda rezar o Creio (IGMR 68), mas há lugares que não o rezam; siga a orientação da sua diocese.':'Em Finados não se diz o Glória nem o Creio.')+' O prefácio é um dos cinco dos Defuntos.'):null,
     k==='HolyThurs'?h('p',{class:'aviso'},'Na Missa da Ceia do Senhor, tocam-se os sinos durante o Glória. Depois eles ficam em silêncio até o Glória da Vigília Pascal.'):null,
     k==='EasterVigil'?h('p',{class:'aviso'},'De dia não há Missa. Na Vigília Pascal, à noite, há Glória com os sinos, conforme o costume do lugar, e o Creio é omitido.'):null,
     k==='Easter'?h('p',{class:'aviso'},'Nas Missas com o povo, pode-se renovar as promessas do Batismo depois da homilia; nesse caso, não se diz o Creio.'):null,
