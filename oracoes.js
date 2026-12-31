@@ -5,10 +5,11 @@ const L=window.LITURGIA.dia(hoje), pascoa=L.tempo==='pascoa';
 const chaveMist=[ 'gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'][dow];
 function oracao(o,aberta){return h('details',{class:'card',id:o.id,open:(aberta||o.id===daHora)||null},h('summary',null,o.titulo),
   h('div',{class:'dentro'},o.quando?h('p',{class:'aviso',style:'margin-top:0'},o.quando):null,
-    h('div',{class:'oracao-txt'},o.texto),o.latim?h('div',{class:'latim'},o.latim):null,o.nota?h('p',{class:'aviso'},o.nota):null));}
+    h('div',{class:'oracao-txt'},o.texto),o.latim?h('div',window.AC.idioma?{class:'latim',lang:'la',dir:'ltr'}:{class:'latim'},o.latim):null,o.nota?h('p',{class:'aviso'},o.nota):null));}
 const M=O.terco.misterios;
 /* a oração da hora fica aberta; busca e atalhos para os grupos */
-const daHora={angelus:pascoa?'regina-caeli':'angelus',manha:'oracao-da-manha',noite:'oracao-da-noite',miseri:null}[window.AC.oracaoDaHora(hoje)];
+const DH={angelus:pascoa?'regina-caeli':'angelus',manha:'oracao-da-manha',noite:'oracao-da-noite',miseri:null}; const hora=window.AC.idioma&&window.AC.idioma.hora; if(hora) Object.assign(DH,hora);
+const daHora=DH[window.AC.oracaoDaHora(hoje)];
 const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const nada=h('p',{class:'aviso',hidden:true},'Nenhuma oração com essa palavra. Tente outra, como “Maria” ou “noite”.');
 const filtrar=v=>{const q=sem(v.trim()); let achou=0;
@@ -18,7 +19,7 @@ const filtrar=v=>{const q=sem(v.trim()); let achou=0;
 const busca=h('div',{class:'or-busca'},
   h('input',{type:'search',placeholder:'Procurar oração, por exemplo: São José',"aria-label":'Procurar oração',oninput:e=>filtrar(e.target.value)}),
   nada,
-  h('nav',{class:'or-chips','aria-label':'Grupos de orações'},O.grupos.map(g=>h('a',{href:'#g-'+g.id},g.nome)),h('a',{href:'#terco'},'Terço'),h('a',{href:'#misericordia'},'Misericórdia'),h('a',{href:'devocoes.html'},'Novenas e devoções')));;
+  h('nav',{class:'or-chips','aria-label':'Grupos de orações'},O.grupos.map(g=>h('a',{href:'#g-'+g.id},g.nome)),h('a',{href:'#terco'},'Terço'),h('a',{href:'#misericordia'},'Misericórdia'),window.AC.tem('devocoes.html')?h('a',{href:'devocoes.html'},'Novenas e devoções'):null));;
 montar(app,topo([['Início','index.html'],['Orações']]),
   h('h1',null,'Orações'),
   h('p',{class:'sub'},'As orações do dia a dia, o terço e o Terço da Misericórdia'),
@@ -32,7 +33,7 @@ montar(app,topo([['Início','index.html'],['Orações']]),
     ['gozosos','luminosos','dolorosos','gloriosos'].map(k=>h('details',{class:'card',open:k===chaveMist||null,style:'margin-top:12px'},
       h('summary',null,(M[k].nome||k)+(k===chaveMist?' (hoje)':'')),
       h('div',{class:'dentro'},h('p',{class:'aviso',style:'margin-top:0'},'Rezados na '+M[k].dias),
-        M[k].lista.map(x=>h('div',{class:'art'},h('b',null,x.t),' ',x.ref?h('a',{class:'tag',href:window.REF.url(x.ref.split(';')[0])||'#'},x.ref):null,h('p',{style:'margin:4px 0 12px'},x.m))))))),
+        M[k].lista.map(x=>h('div',{class:'art'},h('b',null,x.t),' ',x.ref?window.AC.semBiblia?h('span',{class:'tag'},x.ref):h('a',{class:'tag',href:window.REF.url(x.ref.split(';')[0])||'#'},x.ref):null,h('p',{style:'margin:4px 0 12px'},x.m))))))),
   h('section',{class:'parte',id:'misericordia'},h('header',null,h('h2',null,'Terço da Divina Misericórdia')),
     h('div',{class:'card'},O.divina_misericordia.nota?h('p',{class:'aviso',style:'margin-top:0'},O.divina_misericordia.nota):null,
       h('ol',{class:'perg'},O.divina_misericordia.como.map(x=>h('li',null,x.replace(/^\d+\.\s*/,'')))),

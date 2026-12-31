@@ -557,3 +557,42 @@ h1,h2,h3,summary{text-wrap:balance}
 p,li{text-wrap:pretty}
 a.card,.grupo a,.atalhos a,.continuar,.or-chips a,.lista a,details.card>summary,.btn,.barra-baixo a,.barra-baixo button{-webkit-tap-highlight-color:transparent}
 .ev-texto{min-height:7.2em}
+
+/* convite de idioma: só aparece para quem usa o aparelho em outra língua do site */
+.convite-idioma{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.convite-idioma a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.convite-idioma button{width:44px;height:44px;border:0;background:none;color:var(--ink2);font-size:24px;cursor:pointer}
+.rodape .gi{display:none}
+
+/* árabe e chinês: as fontes só baixam nas páginas dessas línguas */
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F,U+FDFA}
+@font-face{font-family:'Amiri';font-weight:600 700;font-display:swap;src:url(fonts/amiri-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F,U+FDFA}
+@font-face{font-family:'Noto Serif SC';font-weight:400 500;font-display:swap;src:url(fonts/noto-serif-sc-400.woff2) format('woff2');unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:'Noto Serif SC';font-weight:600 700;font-display:swap;src:url(fonts/noto-serif-sc-700.woff2) format('woff2');unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+:root[lang=ar]{--disp:'Amiri','EB Garamond','Noto Naskh Arabic','Geeza Pro',serif;--body:var(--disp);--roman:var(--disp)}
+:root[lang=zh-Hans]{--disp:'EB Garamond','Noto Serif SC','Songti SC','Noto Serif CJK SC','STSong','SimSun',serif;--body:var(--disp);--roman:var(--disp)}
+:root[lang=ar] *,:root[lang=zh-Hans] *{letter-spacing:0;font-style:normal}
+:root[lang=ar] .marca b,:root[lang=zh-Hans] .marca b{letter-spacing:2.5px;font-family:'Cinzel','EB Garamond',serif}
+:root[lang=ar] .latim,:root[lang=zh-Hans] .latim{font-family:'EB Garamond',Georgia,serif;font-style:italic}
+:root[lang=ar] h1,:root[lang=ar] h2,:root[lang=ar] h3{font-weight:700;line-height:1.45}
+:root[lang=zh-Hans] h1,:root[lang=zh-Hans] h2{font-weight:700;line-height:1.35}
+:root[lang=ar] .oracao-txt{font-size:1.18em;line-height:2}
+:root[lang=zh-Hans] .oracao-txt{line-height:1.9}
+/* da direita para a esquerda */
+[dir=rtl] .modo{margin-left:0;margin-right:auto}
+[dir=rtl] .art ul{padding-left:0;padding-right:24px}
+[dir=rtl] .perg li{padding-left:0;padding-right:40px}
+[dir=rtl] .perg li::before{left:auto;right:0}
+[dir=rtl] .corlit,[dir=rtl] .ri,[dir=rtl] .voltar{margin-right:0;margin-left:8px}
+[dir=rtl] details.card>summary::after{float:left;margin-left:0;margin-right:12px}
+[dir=rtl] .bt-leitura,[dir=rtl] .leitura-painel{right:auto;left:16px}
+[dir=rtl].tela-limpa .sair-leitura{right:auto;left:12px}
+@media (min-width:761px){[dir=rtl] .gaveta{left:auto;right:0;border-right:0;border-left:1px solid var(--gold);transform:translateX(105%)}[dir=rtl] body.menu-aberto .gaveta,body.menu-aberto [dir=rtl] .gaveta{transform:none}}
+@media (min-width:1000px){[dir=rtl] .top-links{margin-left:0;margin-right:auto}[dir=rtl] .top-links+.modo{margin-left:0;margin-right:12px}}
+[dir=rtl] .or-busca input{padding-left:12px;padding-right:12px}
+:root[lang=de] .hero h1{font-size:30px}
+@media (min-width:761px){:root[lang=de] .hero h1{font-size:36px}}
+@media (max-width:400px){:root[lang=en] .hero h1,:root[lang=de] .hero h1{font-size:28px}}
+[dir=rtl] .gaveta a.ativo{box-shadow:inset -3px 0 0 var(--accent)}
+@media (max-width:760px){:root[lang=de] .livro{gap:4px;padding-left:8px;padding-right:4px}:root[lang=de] .livro span{font-size:17px}}
+@media (max-width:375px){:root[lang=en] .hero h1{font-size:25px}}

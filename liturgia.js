@@ -4,7 +4,7 @@
 (function(){'use strict';
 const D=window.LIT_DADOS;
 if(!D){console.error('LITURGIA: faltou carregar data/liturgia-dados.js');return;}
-const L=D.L;
+const L=D.L, R=D.regras||{};   /* regras e nomes próprios de cada idioma e país; sem eles, Brasil em português */
 
 /* ------------------------------------------------------------ datas (números de dia, UTC) */
 const MS=86400000;
@@ -31,6 +31,7 @@ const NOME_T={
   Christmas:'Natal do Senhor',
   HolyFamily:'Sagrada Família de Jesus, Maria e José',
   MaryMotherOfGod:'Solenidade de Santa Maria, Mãe de Deus',
+  Christmas2:'2º Domingo depois do Natal',
   Epiphany:'Epifania do Senhor',
   BaptismLord:'Batismo do Senhor',
   AshWednesday:'Quarta-feira de Cinzas',
@@ -57,8 +58,21 @@ const NOME_T={
   JesusChristEternalHighPriest:'Nosso Senhor Jesus Cristo, Sumo e Eterno Sacerdote',
   ChristKing:'Nosso Senhor Jesus Cristo, Rei do Universo'
 };
+Object.assign(NOME_T,D.nomesTempo||{});
+if(D.tempos) Object.assign(TEMPOS,D.tempos);
+if(D.cores) Object.assign(CORNOME,D.cores);
 const ORD_OCT=['1º','2º','3º','4º','5º','6º','7º','8º'];
+/* nomes dos dias do tempo, montados: cada idioma pode trocar em D.frases */
+const F=Object.assign({
+  octNatal:d=>'Dia '+d+' de dezembro, '+ORD_OCT[d-25]+' dia da Oitava do Natal',
+  domingo:(t,s)=>s+'º Domingo '+{advento:'do Advento',quaresma:'da Quaresma',pascoa:'da Páscoa',comum:'do Tempo Comum'}[t],
+  feria:(t,s,w)=>DIAS[w]+' da '+s+'ª Semana '+{advento:'do Advento',quaresma:'da Quaresma',pascoa:'da Páscoa',comum:'do Tempo Comum'}[t],
+  dezembro:(s,w,d)=>DIAS[w]+' da '+s+'ª Semana do Advento ('+d+' de dezembro)',
+  janeiro:(w,d)=>DIAS[w]+' do Tempo do Natal ('+d+' de janeiro)',
+  epifania:w=>DIAS[w]+' depois da Epifania'
+},D.frases||{});
 function grauNome(g,domingo){
+  if(D.graus) return D.graus(g,domingo);
   if(g>=6) return 'Solenidade';
   if(g>=4) return 'Festa';
   if(g===3) return 'Memória';
@@ -78,9 +92,9 @@ function ano(Y){
   const adv4=natal-(dow(natal)===0?7:dow(natal));
   const adv1=adv4-21;
   const jan2=dn(Y,1,2);
-  const epif=jan2+(7-dow(jan2))%7;            /* domingo entre 2 e 8 de janeiro */
+  const epif=R.epifania6?dn(Y,1,6):jan2+(7-dow(jan2))%7;   /* domingo entre 2 e 8 de janeiro, ou o próprio dia 6 onde é dia santo */
   const epDia=ymd(epif)[2];
-  const batismo=(epDia===7||epDia===8)?epif+1:epif+7;
+  const batismo=R.epifania6?epif+7-dow(epif):(epDia===7||epDia===8)?epif+1:epif+7;
   let sagFam=null;
   for(let d=26;d<=31;d++){const n=dn(Y,12,d);if(dow(n)===0){sagFam=n;break;}}
   if(sagFam===null) sagFam=dn(Y,12,30);
@@ -102,24 +116,25 @@ function temporal(n,A){
       if(n===sagFam) return T({tempo:'natal',key:'HolyFamily',grau:5,rank:5,cor:'b'});
       const k=Dd>=29?'ChristmasWeekdayDec'+Dd:null;
       return T({tempo:'natal',key:k,cor:'b',rank:9,
-        nome:'Dia '+Dd+' de dezembro, '+ORD_OCT[Dd-25]+' dia da Oitava do Natal'});
+        nome:F.octNatal(Dd)});
     }
     const sem=Math.floor((n-adv1)/7)+1;
     if(dom) return T({tempo:'advento',semana:sem,key:'Advent'+sem,grau:0,rank:2,cor:sem===3?'o':'r',
-      nome:NOME_T['Advent'+sem]||sem+'º Domingo do Advento'});
+      nome:NOME_T['Advent'+sem]||F.domingo('advento',sem)});
     if(Dd>=17) return T({tempo:'advento',semana:sem,key:'AdventWeekdayDec'+Dd,cor:'r',rank:9,
-      nome:DIAS[w]+' da '+sem+'ª Semana do Advento ('+Dd+' de dezembro)'});
+      nome:F.dezembro(sem,w,Dd)});
     return T({tempo:'advento',semana:sem,key:'AdventWeekday'+sem+DAYS[w],cor:'r',
-      nome:DIAS[w]+' da '+sem+'ª Semana do Advento'});
+      nome:F.feria('advento',sem,w)});
   }
   /* Natal (começo do ano) */
   if(n<=batismo){
     if(M===1&&Dd===1) return T({tempo:'natal',key:'MaryMotherOfGod',grau:6,rank:3,cor:'b'});
     if(n===epif) return T({tempo:'natal',key:'Epiphany',grau:7,rank:2,cor:'b'});
     if(n===batismo) return T({tempo:'natal',key:'BaptismLord',grau:5,rank:5,cor:'b'});
+    if(dom) return T({tempo:'natal',key:'Christmas2',rank:6,cor:'b'});   /* só onde a Epifania é no dia 6 */
     if(n<epif) return T({tempo:'natal',key:'ChristmasWeekdayJan'+Dd,cor:'b',
-      nome:DIAS[w]+' do Tempo do Natal ('+Dd+' de janeiro)'});
-    return T({tempo:'natal',key:'DayAfterEpiphany'+DAYS[w],cor:'b',nome:DIAS[w]+' depois da Epifania'});
+      nome:F.janeiro(w,Dd)});
+    return T({tempo:'natal',key:'DayAfterEpiphany'+(R.epifania6?'Jan'+Dd:DAYS[w]),cor:'b',nome:F.epifania(w,Dd)});
   }
   /* Tempo Comum, 1ª parte */
   if(n<cinzas){
@@ -135,9 +150,9 @@ function temporal(n,A){
     }
     const sem=Math.floor((n-(cinzas+4))/7)+1;
     if(dom) return T({tempo:'quaresma',semana:sem,key:'Lent'+sem,rank:2,cor:sem===4?'o':'r',
-      nome:NOME_T['Lent'+sem]||sem+'º Domingo da Quaresma'});
+      nome:NOME_T['Lent'+sem]||F.domingo('quaresma',sem)});
     return T({tempo:'quaresma',semana:sem,key:'LentWeekday'+sem+DAYS[w],cor:'r',rank:9,
-      nome:DIAS[w]+' da '+sem+'ª Semana da Quaresma'});
+      nome:F.feria('quaresma',sem,w)});
   }
   /* Semana Santa e Tríduo */
   if(n<E){
@@ -153,25 +168,25 @@ function temporal(n,A){
     const sem=Math.floor((n-E)/7)+1;
     if(n===E) return T({tempo:'pascoa',semana:1,key:'Easter',grau:7,rank:1,cor:'b'});
     if(n<E+7) return T({tempo:'pascoa',semana:1,key:['','MonOctaveEaster','TueOctaveEaster','WedOctaveEaster','ThuOctaveEaster','FriOctaveEaster','SatOctaveEaster'][n-E],grau:7,rank:2,cor:'b'});
-    if(n===E+42) return T({tempo:'pascoa',semana:7,key:'Ascension',grau:7,rank:2,cor:'b'});
+    if(n===E+(R.ascensaoQuinta?39:42)) return T({tempo:'pascoa',semana:7,key:'Ascension',grau:7,rank:2,cor:'b'});
     if(n===pent) return T({tempo:'pascoa',semana:null,key:'Pentecost',grau:7,rank:2,cor:'v'});
     if(dom) return T({tempo:'pascoa',semana:sem,key:'Easter'+sem,rank:2,cor:'b',
-      nome:NOME_T['Easter'+sem]||sem+'º Domingo da Páscoa'});
+      nome:NOME_T['Easter'+sem]||F.domingo('pascoa',sem)});
     return T({tempo:'pascoa',semana:sem,key:'EasterWeekday'+sem+DAYS[w],cor:'b',
-      nome:DIAS[w]+' da '+sem+'ª Semana da Páscoa'});
+      nome:F.feria('pascoa',sem,w)});
   }
   /* Tempo Comum, 2ª parte */
   const sem=34-Math.round((ck-(n-w))/7);
   if(n===pent+7) return T({tempo:'comum',semana:sem,key:'Trinity',grau:6,rank:3,cor:'b'});
-  if(n===E+60) return T({tempo:'comum',semana:sem,key:'CorpusChristi',grau:6,rank:3,cor:'b'});
+  if(n===E+(R.corpusDomingo?63:60)) return T({tempo:'comum',semana:sem,key:'CorpusChristi',grau:6,rank:3,cor:'b'});
   if(n===E+68) return T({tempo:'comum',semana:sem,key:'SacredHeart',grau:6,rank:3,cor:'b'});
   if(n===ck) return T({tempo:'comum',semana:34,key:'ChristKing',grau:6,rank:3,cor:'b'});
-  if(n===pent+4) return Object.assign(comum(sem,w,dom,T),{key:'JesusChristEternalHighPriest',nome:null,grau:4,rank:8,cor:'b',festaTemporal:true});
+  if(n===pent+4&&!R.semSacerdote) return Object.assign(comum(sem,w,dom,T),{key:'JesusChristEternalHighPriest',nome:null,grau:4,rank:8,cor:'b',festaTemporal:true});
   return comum(sem,w,dom,T);
 }
 function comum(sem,w,dom,T){
-  if(dom) return T({tempo:'comum',semana:sem,key:'OrdSunday'+sem,rank:6,cor:'g',nome:sem+'º Domingo do Tempo Comum'});
-  return T({tempo:'comum',semana:sem,key:'OrdWeekday'+sem+DAYS[w],cor:'g',nome:DIAS[w]+' da '+sem+'ª Semana do Tempo Comum'});
+  if(dom) return T({tempo:'comum',semana:sem,key:'OrdSunday'+sem,rank:6,cor:'g',nome:F.domingo('comum',sem)});
+  return T({tempo:'comum',semana:sem,key:'OrdWeekday'+sem+DAYS[w],cor:'g',nome:F.feria('comum',sem,w)});
 }
 
 /* ------------------------------------------------------------ santoral do ano, com as transferências */
@@ -190,15 +205,16 @@ function santoral(A){
     if(ate&&Y>ate) continue;
     let g=g0;
     const gs=D.grauDesde[key]; if(gs&&Y>=gs[1]) g=gs[0];
-    itens.push({key,grau:g,cor:c,n:dn(Y,m,d),proprioBR:['NSAparecida','StJoseAnchieta','StPaulinaCoracao','MartiresNatal','StFreiGalvao'].includes(key)});
+    itens.push({key,grau:g,cor:c,n:dn(Y,m,d),proprioBR:(R.proprios||['NSAparecida','StJoseAnchieta','StPaulinaCoracao','MartiresNatal','StFreiGalvao']).includes(key)});
   }
   /* Brasil: solenidades levadas ao domingo */
-  const mover={StsPeterPaulAp:domEntre(6,29),Assumption:domEntre(8,15),AllSaints:domEntre(11,1)};
+  const mover=R.mover||{StsPeterPaulAp:domEntre(6,29),Assumption:domEntre(8,15),AllSaints:domEntre(11,1)};
   /* quando 2 de novembro cai no domingo, Todos os Santos fica no sábado, 1º de novembro, e Finados no domingo (CNBB, legislação complementar de 1984; Arquidiocese do Rio, circular 1053/2025) */
   if(mover.AllSaints===dn(Y,11,2)) mover.AllSaints=dn(Y,11,1);
   for(const it of itens){
     if(mover[it.key]!==undefined){if(it.n!==mover[it.key]) it.transferida=true; it.n=mover[it.key];}
   }
+  if(D.extras) for(const x of D.extras({Y,dn,dow,itens})) itens.push(x);
   const finados=itens.find(i=>i.key==='AllSouls');
   if(finados&&mover.AllSaints===finados.n){finados.n+=1;finados.transferida=true;}
   /* celebrações móveis do santoral */
@@ -268,7 +284,7 @@ function dia(data){
   let celebracao,cor,leituras,leiturasProprias=null,facultativas=[];
   const baseLeit=leiturasTemporal(t,ciclo,cicloFerial);
   if(venc){
-    celebracao={key:venc.key,nome:venc.nome,grau:venc.grau,grauNome:grauNome(venc.grau,t.domingo)};
+    celebracao={key:venc.key,nome:venc.nome,grau:venc.grau,grauNome:(R.grauPorChave||{})[venc.key]||grauNome(venc.grau,t.domingo)};
     if(venc.transferida) celebracao.transferida=true;
     cor=CORES[venc.cor];
     if(venc.grau>=4){
@@ -281,7 +297,7 @@ function dia(data){
   } else {
     const nome=t.nome||NOME_T[t.key]||t.key;
     const g=t.grau;
-    celebracao={key:t.key||('ChristmasOctaveDec'+d),nome,grau:g,grauNome:t.triduo?'Tríduo Pascal':grauNome(g,t.domingo)};
+    celebracao={key:t.key||('ChristmasOctaveDec'+d),nome,grau:g,grauNome:t.triduo?TEMPOS.triduo:grauNome(g,t.domingo)};
     cor=CORES[t.cor];
     leituras=baseLeit;
     if(t.rank===9) facultativas=obrig.concat(fac);     /* comemorações (Quaresma, 17-24/12, Oitava do Natal) */

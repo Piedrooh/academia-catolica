@@ -35,7 +35,7 @@ function mapear(livro,c,v){
   if(livro==='ZEC'&&c===2) return v<=4?[1,v+17]:[2,v-4];
   if(livro==='MRK'&&c===9) return v===1?[8,39]:[9,v-1];
   if(livro==='MRK'&&c===4&&v===41) return [4,40];
-  if(livro==='ACT'&&c===7&&v>=59) return [7,v-1];
+  if(livro==='ACT'&&c===7&&v>=59&&!(window.AC_IDIOMA&&window.AC_IDIOMA.lang==='de')) return [7,v-1];
   return [c,v];
 }
 function parse(r){
@@ -50,7 +50,7 @@ function parse(r){
   if(v2){ const [c2,x2]=mapear(b.c,c,v2); w2=c2===c1?x2:null; }
   return {livro:b.c,nome:b.n,cap:c1,v:v1,v2:w2};
 }
-function url(r){const p=typeof r==='string'?parse(r):r; if(!p) return null; return 'biblia.html?l='+p.livro+'&c='+p.cap+(p.v?'&v='+p.v+(p.v2?'-'+p.v2:''):'');}
+function url(r){if(window.AC&&window.AC.semBiblia) return null; const p=typeof r==='string'?parse(r):r; if(!p) return null; return 'biblia.html?l='+p.livro+'&c='+p.cap+(p.v?'&v='+p.v+(p.v2?'-'+p.v2:''):'');}
 window.REF={parse,url,salmoVulgata,mapear};
 })();
 /* Passagem completa (para o evangelho do dia): segmentos e texto */

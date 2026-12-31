@@ -2,7 +2,7 @@
 const {h,topo,ler,gravar,ORN}=window.AC, app=document.getElementById('app'), L=window.BIBLIA_LIVROS;
 const q=new URLSearchParams(location.search);
 const livro=L.find(b=>b.c===q.get('l'));
-const fonte=()=>h('p',{class:'fonte'},window.BIBLIA_CREDITO,' ',h('a',{href:'https://tomaele.com.br',target:'_blank',rel:'noopener'},'tomaele.com.br'));
+const fonte=()=>h('p',{class:'fonte'},window.BIBLIA_CREDITO,window.AC.idioma?null:[' ',h('a',{href:'https://tomaele.com.br',target:'_blank',rel:'noopener'},'tomaele.com.br')]);
 /* tocar num livro mostra os capítulos ali mesmo; livro de um capítulo só abre direto */
 function abrirCaps(e,b){
   if(b.caps<2) return; e.preventDefault();
@@ -20,7 +20,7 @@ function abrirCaps(e,b){
 }
 function indice(){
   const ult=ler('ac-biblia-ult',null);
-  const ir=()=>{const v=document.getElementById('ref').value; const u=window.REF.url(v); if(u) location.href=u; else document.getElementById('msg').textContent='Não reconheci essa referência. Exemplos: Jo 3,16, Gn 1 ou Sl 22';};
+  const ir=()=>{const v=document.getElementById('ref').value; const u=window.REF.url(window.AC.idioma?window.AC.idioma.digitada(v):v); if(u) location.href=u; else document.getElementById('msg').textContent=window.AC.T('Não reconheci essa referência. Exemplos: Jo 3,16, Gn 1 ou Sl 22');};
   window.AC.montar(app,topo([['Início','index.html'],['Bíblia']]),
     h('h1',null,'Bíblia Sagrada'),
     h('p',{class:'sub'},'Os 73 livros, na tradução católica do Padre Antônio Pereira de Figueiredo'),
@@ -33,14 +33,14 @@ function indice(){
       h('p',{class:'aviso',id:'msg'},'Os Salmos seguem a numeração da Vulgata: o Salmo 23 de muitas Bíblias atuais é o Salmo 22 aqui. Ao digitar Sl 23, eu levo você ao salmo certo.')),
     ['AT','NT'].map(t=>{const gs=[...new Set(L.filter(b=>b.t===t).map(b=>b.g))];
       return h('section',{class:'parte'},h('header',null,h('h2',null,t==='AT'?'Antigo Testamento':'Novo Testamento'),h('span',null,L.filter(b=>b.t===t).length+' livros')),
-        gs.map(g=>[h('div',{class:'secnome'},g),h('div',{class:'livros'},L.filter(b=>b.g===g).map(b=>h('a',{class:'livro',href:'biblia.html?l='+b.c+'&c=1','aria-expanded':b.caps>1?'false':null,onclick:e=>abrirCaps(e,b)},h('b',null,b.a),h('span',null,b.n))))]));}),
+        gs.map(g=>[h('div',{class:'secnome'},g),h('div',{class:'livros'},L.filter(b=>b.g===g).map(b=>h('a',{class:'livro',href:'biblia.html?l='+b.c+'&c=1','aria-expanded':b.caps>1?'false':null,onclick:e=>abrirCaps(e,b)},h('b',null,b.x||b.a),h('span',null,b.n))))]));}),
     fonte(),h('span',{html:ORN}));
 }
 async function capitulo(){
   const c=Math.min(Math.max(parseInt(q.get('c'),10)||1,1),livro.caps);
   const vs=(q.get('v')||'').split('-').map(Number); const v1=vs[0]||0, v2=vs[1]||v1;
   gravar('ac-biblia-ult',{l:livro.c,c});
-  document.title=livro.n+' '+c+' · Bíblia · Tolle Lege';
+  document.title=livro.n+' '+c+' · '+window.AC.T('Bíblia')+' · Tolle Lege';
   const corpo=h('div',{class:'card texto-biblico'},'Carregando…');
   const tam=ler('ac-biblia-tam',19);
   const nav=()=>h('div',{class:'rodape-aula nav-cap'},
