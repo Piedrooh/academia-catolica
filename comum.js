@@ -172,5 +172,7 @@ function falha(el,msg){el.textContent='';el.append(h('span',null,msg+' '),h('but
 function oracaoDaHora(d){const m=d.getHours()*60+d.getMinutes();
   if(m<5*60) return 'noite'; if(m<7*60) return 'angelus'; if(m<11*60+30) return 'manha'; if(m<14*60) return 'angelus';
   if(m<17*60+30) return 'miseri'; if(m<20*60) return 'angelus'; return 'noite';}
+/* logo dourado (moldura desenhada) uma vez por dia */
+(function(){try{const hoje=new Date().toDateString();if(localStorage.getItem('ac-dourado')===hoje)return;localStorage.setItem('ac-dourado',hoje);const d=document.documentElement;d.classList.add('dourar');setTimeout(()=>d.classList.remove('dourar'),2200);}catch(e){}})();
 window.AC={oracaoDaHora,falha,toast,aplicarTema,temaAtual,ic,ICMENU,instalar,instalado,iso,deIso,CORES,bolinha,montar,h,ler,gravar,topo,ORN,CRUZ,dataLonga,MESES,progCIC};
 })();

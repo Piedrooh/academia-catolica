@@ -75,3 +75,15 @@ Antes de dar uma tela por pronta:
 4. **Olhar no ar:** passar no teste não basta; abrir a página publicada no celular e no computador.
 
 Testes em tools/: t-estados.js (estados e endereços quebrados), t-primario.js (botões dourados por tela), t-falha.js (sem internet).
+
+## Acabamento (31/12, aprovado pelo Bruno: "Aplicar")
+Fontes: regras de Emil Kowalski, Impeccable, Taste e ThinkUI. Cores, letras e layout não mudam.
+- Toque: cartões, listas e o "Continuar" afundam (`scale(.985)`, 160 ms); o título das seções que abrem ganha um fundo dourado leve.
+- Mouse: o cartão não sai do lugar, ganha um contorno dourado.
+- Seções que abrem e fecham deslizam (`::details-content`, 240 ms).
+- Troca de página: saída com `--ease-out`, nunca ease-in.
+- Terço: a conta atual fica acesa e parada (sem pulso infinito); a conta nova cresce de 0,6 a 1 (380 ms).
+- Menu fechado fica `visibility:hidden` (fora do Tab).
+- Momento da casa: a moldura do logo se desenha em ouro uma vez por dia (comum.js, `ac-dourado`).
+- Movimento reduzido: só esmaecer, nada que se desloque.
+- Navegador no tom da casa: seleção, cursor, barra de rolagem, caixinhas (`accent-color`), números tabulares.
