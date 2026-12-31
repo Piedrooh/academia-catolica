@@ -2,6 +2,8 @@
    Não há Bíblia católica livre em texto: as leituras mostram a referência e o link do texto usado pela Igreja. */
 (function(){'use strict';
 const E={
+/* Missa e exame de consciência */
+'Missa':'弥撒','Santa Missa':'弥撒圣祭','A Santa Missa':'弥撒圣祭','cada parte, na forma atual e na tradicional':'每一部分，现行形式和传统形式','Parte por parte':'逐步讲解','O que fazer:':'怎样参与：','Texto em latim e tradução':'拉丁文与译文','Texto da oração':'祷文全文','Diferenças entre as duas formas':'两种形式的不同','Glossário':'词汇表','Explicações do Tolle Lege. Respostas do povo conforme o Missal Romano em uso no Brasil; textos latinos do Missal de 1962.':'讲解由 Tolle Lege 编写。信友应答依照中国各堂区常用的弥撒经文；拉丁文取自1962年弥撒经书。','Exame para a confissão':'告解前的省察','Exame de consciência':'良心省察','para a confissão':'为办告解','Um roteiro para se preparar para a confissão, pelos mandamentos':'依照十诫准备办告解','Privado':'私密','Nada do que você marcar aqui é guardado, nem neste aparelho. Ao sair da página, as marcações somem.':'你在这里勾选的内容不会保存，也不会存在这台设备上。离开页面后，勾选就会消失。','Como se confessar':'怎样办告解','Ato de contrição':'痛悔经','Exame':'省察','O que você marcou':'你勾选的内容','Nada disso é salvo. Ao fechar ou recarregar a página, tudo some.':'这些都不会保存。关闭或重新加载页面后，全部消失。','Perguntas escritas pelo Tolle Lege a partir dos mandamentos, como o Catecismo os explica.':'问题由 Tolle Lege 依照《天主教教理》对十诫的讲解编写。',
 'Biblioteca Católica':'天主教图书馆','Abrir menu':'打开菜单','Fechar menu':'关闭菜单','Menu':'菜单','Início':'首页','Estudo':'学习','Escritura':'圣经','Bíblia':'圣经','Evangelho do dia':'每日福音','Oração':'祈祷','Orações':'经文','Terço':'玫瑰经','Santo Terço':'玫瑰经','Leituras':'读经','Rezar':'玫瑰经','Mais':'更多','Atalhos':'快捷方式','Caminho':'路径','Idioma':'语言','Voltar':'返回',
 'Mudar para o modo claro':'切换到浅色模式','Mudar para o modo escuro':'切换到深色模式','Leitura: tamanho da letra e tela limpa':'阅读：字体大小和简洁页面','Leitura':'阅读','Tamanho da letra':'字体大小','Diminuir a letra':'缩小字体','Aumentar a letra':'放大字体','Tela limpa para ler':'简洁阅读页面','Sair da tela limpa':'退出简洁页面','Tentar de novo':'再试一次','Entendi':'知道了',
 'Hoje':'今天','Leituras do dia':'今日读经','Angelus':'三钟经','Regina Caeli':'天皇后喜乐经','Oração da manhã':'向护守天使诵','Terço da Misericórdia':'慈悲串经','Oração da noite':'又圣母经','Terço de hoje':'今日玫瑰经','Fechar':'关闭','Todas as leituras da Missa':'弥撒全部读经','Carregando…':'加载中……',
@@ -29,7 +31,7 @@ const P=(E,r)=>[
  [/^Rezei uma Ave-Maria \((\d+) de (\d+)\)$/,(m,a,b)=>'念了一遍圣母经（'+a+'/'+b+'）'],[/^Passo (\d+) de (\d+)$/,(m,a,b)=>'第 '+a+' 步，共 '+b+' 步'],
  [/^Rezados na (.+?)(, os de hoje)?$/,(m,a,b)=>a+'诵念'+(b?'，今天的奥迹':'')],[/^(.+) \(hoje\)$/,(m,a)=>(E[a]||a)+'（今天）'],[/^[^A-Za-z]+, [^A-Za-z]+$/,m=>m.replace(/, /g,'，')]];
 window.AC_NUCLEO({E,P,escreveRef:(b,x,cf)=>(cf?'参阅':'')+b.n+' '+x.split(';').map(p=>p.trim().replace(/(\d+)(\(\d+\))?,/g,(y,c)=>c+':').replace(/\./g,',').replace(/–/g,'—')).join('；'),
- idioma:{lang:'zh',paginas:['index.html','evangelho.html','terco.html','oracoes.html'],hora:{manha:'santo-anjo',noite:'salve-rainha'},
+ idioma:{lang:'zh',paginas:['index.html','evangelho.html','terco.html','oracoes.html','missa.html','exame.html'],hora:{manha:'santo-anjo',noite:'salve-rainha'},
  leituraOficial:d=>['在 Evangelizo 阅读这一天的读经','https://alingilalyawmi.org/CN/gospel/'+d],
  dataLonga:d=>d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()]}});
 })();

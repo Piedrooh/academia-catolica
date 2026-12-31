@@ -3,6 +3,8 @@
    Orações, Bíblia e calendário não passam por aqui: vêm prontos de en/data/, cada um da sua fonte. */
 (function(){'use strict';
 const E={
+/* Missa e exame de consciência */
+'Missa':'Mass','Santa Missa':'Holy Mass','A Santa Missa':'The Holy Mass','cada parte, na forma atual e na tradicional':'each part, current and traditional','Parte por parte':'Part by part','O que fazer:':'What to do:','Texto em latim e tradução':'Latin text and translation','Texto da oração':'Text of the prayer','Diferenças entre as duas formas':'Differences between the two forms','Glossário':'Glossary','Explicações do Tolle Lege. Respostas do povo conforme o Missal Romano em uso no Brasil; textos latinos do Missal de 1962.':'Explanations by Tolle Lege. The people’s responses follow the Roman Missal used in the United States; Latin texts from the 1962 Missal.','Exame para a confissão':'Examination for confession','Exame de consciência':'Examination of conscience','para a confissão':'for confession','Um roteiro para se preparar para a confissão, pelos mandamentos':'A guide to prepare for confession, following the commandments','Privado':'Private','Nada do que você marcar aqui é guardado, nem neste aparelho. Ao sair da página, as marcações somem.':'Nothing you mark here is saved, not even on this device. When you leave the page, the marks disappear.','Como se confessar':'How to go to confession','Ato de contrição':'Act of Contrition','Exame':'Examination','O que você marcou':'What you marked','Nada disso é salvo. Ao fechar ou recarregar a página, tudo some.':'None of this is saved. When you close or reload the page, it all disappears.','Perguntas escritas pelo Tolle Lege a partir dos mandamentos, como o Catecismo os explica.':'Questions written by Tolle Lege from the commandments, as the Catechism explains them.',
 /* menu e topo */
 'Biblioteca Católica':'Catholic Library','Abrir menu':'Open menu','Fechar menu':'Close menu','Menu':'Menu','Início':'Home','Estudo':'Study','Escritura':'Scripture','Bíblia':'Bible','Evangelho do dia':'Gospel of the day','Oração':'Prayer','Orações':'Prayers','Terço':'Rosary','Santo Terço':'Rosary','Leituras':'Readings','Rezar':'Pray','Mais':'More','Atalhos':'Shortcuts','Caminho':'Breadcrumb','Idioma':'Language','Voltar':'Back',
 'Mudar para o modo claro':'Switch to light mode','Mudar para o modo escuro':'Switch to dark mode',
@@ -78,7 +80,7 @@ function t(s){
   return s; }
 const MES=['January','February','March','April','May','June','July','August','September','October','November','December'],DIA=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 window.AC_IDIOMA={lang:'en',hora:{manha:'oracao-da-manha',noite:'salve-rainha'},t,digitada,raiz:'../',portugues:'../',
- paginas:['index.html','evangelho.html','biblia.html','terco.html','oracoes.html'],
+ paginas:['index.html','evangelho.html','biblia.html','terco.html','oracoes.html','missa.html','exame.html'],
  leituraOficial:['Official Mass readings (USCCB)','https://bible.usccb.org/'],
  dataLonga:d=>DIA[d.getDay()]+', '+MES[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()};
 })();

@@ -6,7 +6,7 @@ const ID=window.AC_IDIOMA||null, T=ID?ID.t:(s=>s), LANG=ID?ID.lang:'pt';
 const tem=u=>!ID||ID.paginas.includes(String(u).split(/[?#]/)[0]);
 /* as línguas do site e as páginas que cada uma já tem (árabe e chinês não têm Bíblia católica livre em texto) */
 const LINGUAS=[['pt','Português'],['en','English'],['de','Deutsch'],['zh','中文'],['ar','العربية']];
-const TRADUZIDAS=['index.html','evangelho.html','biblia.html','terco.html','oracoes.html'];
+const TRADUZIDAS=['index.html','evangelho.html','biblia.html','terco.html','oracoes.html','missa.html','exame.html'];
 const existeEm=(l,u)=>l==='pt'||(TRADUZIDAS.includes(u)&&!(u==='biblia.html'&&(l==='zh'||l==='ar')));
 function h(tag, attrs, ...kids){
   const el=document.createElement(tag);

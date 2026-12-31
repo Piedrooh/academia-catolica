@@ -2,11 +2,13 @@
 const {h,topo,montar,ler,gravar}=window.AC, app=document.getElementById('app'), M=window.MISSA;
 let forma=new URLSearchParams(location.search).get('f')||ler('ac-missa-forma','atual');
 const lista=it=>h('ul',{class:'leituras'},it.map(x=>h('li',null,h('b',null,x.t),x.d)));
+/* nas outras línguas o latim fica marcado como latim, da esquerda para a direita também na página em árabe */
+const lat=(c,trad)=>trad&&window.AC.idioma?{class:c,lang:'la',dir:'ltr'}:{class:c};
 function parte(p,trad){return h('article',{class:'card parte-missa'},h('h3',null,p.nome),
   p.o_que_e?h('p',{style:'margin:8px 0'},p.o_que_e):null,
   p.fiel?h('div',{class:'fiel'},h('b',null,'O que fazer: '),p.fiel):null,
-  p.dialogo&&p.dialogo.length?h('ul',{class:'dialogo'},p.dialogo.map(d=>h('li',null,d.s?h('span',{class:'s'},'℣. '+d.s+' '):null,d.p?h('span',{class:'p'},'℟. '+d.p):null,d.pt?h('span',{class:'pt'},d.pt):null))):null,
-  p.oracao?h('details',{style:'margin-top:8px'},h('summary',null,trad?'Texto em latim e tradução':'Texto da oração'),h('div',{class:trad?'latim':'oracao-txt'},p.oracao),p.oracao_pt?h('div',{class:'oracao-txt',style:'margin-top:8px'},p.oracao_pt):null):null);}
+  p.dialogo&&p.dialogo.length?h('ul',{class:'dialogo'},p.dialogo.map(d=>h('li',null,d.s?h('span',lat('s',trad),'℣. '+d.s+' '):null,d.p?h('span',lat('p',trad),'℟. '+d.p):null,d.pt?h('span',{class:'pt'},d.pt):null))):null,
+  p.oracao?h('details',{style:'margin-top:8px'},h('summary',null,trad?'Texto em latim e tradução':'Texto da oração'),h('div',lat(trad?'latim':'oracao-txt',trad),p.oracao),p.oracao_pt?h('div',{class:'oracao-txt',style:'margin-top:8px'},p.oracao_pt):null):null);}
 const corpo=h('div');
 function mostrar(f){forma=f; gravar('ac-missa-forma',f); corpo.textContent='';
   const F=M.formas.find(x=>x.id===f)||M.formas[0];

@@ -596,3 +596,6 @@ a.card,.grupo a,.atalhos a,.continuar,.or-chips a,.lista a,details.card>summary,
 [dir=rtl] .gaveta a.ativo{box-shadow:inset -3px 0 0 var(--accent)}
 @media (max-width:760px){:root[lang=de] .livro{gap:4px;padding-left:8px;padding-right:4px}:root[lang=de] .livro span{font-size:17px}}
 @media (max-width:375px){:root[lang=en] .hero h1{font-size:25px}}
+:root[lang=ar] .dialogo [lang=la],:root[lang=zh-Hans] .dialogo [lang=la]{font-family:'EB Garamond',Georgia,serif}
+[dir=rtl] .dialogo [lang=la]{display:block;text-align:left}
+[dir=rtl] .parte-missa .fiel{border-left:0;border-right:3px solid var(--gold)}
