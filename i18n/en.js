@@ -8,7 +8,7 @@ const E={
 /* menu e topo */
 'Biblioteca Católica':'Catholic Library','Abrir menu':'Open menu','Fechar menu':'Close menu','Menu':'Menu','Início':'Home','Estudo':'Study','Escritura':'Scripture','Bíblia':'Bible','Evangelho do dia':'Gospel of the day','Oração':'Prayer','Orações':'Prayers','Terço':'Rosary','Santo Terço':'Rosary','Leituras':'Readings','Rezar':'Pray','Mais':'More','Atalhos':'Shortcuts','Caminho':'Breadcrumb','Idioma':'Language','Voltar':'Back',
 'Mudar para o modo claro':'Switch to light mode','Mudar para o modo escuro':'Switch to dark mode',
-'Leitura: tamanho da letra e tela limpa':'Reading: text size and clean screen','Leitura':'Reading','Tamanho da letra':'Text size','Diminuir a letra':'Smaller text','Aumentar a letra':'Larger text','Tela limpa para ler':'Clean screen for reading','Sair da tela limpa':'Exit clean screen','Tentar de novo':'Try again','Entendi':'Got it',
+'Leitura: tamanho da letra e tela limpa':'Reading: text size and simple view','Leitura':'Reading','Tamanho da letra':'Text size','Diminuir a letra':'Smaller text','Aumentar a letra':'Larger text','Tela limpa para ler':'Simple view for reading','Sair da tela limpa':'Exit simple view','Tentar de novo':'Try again','Entendi':'Got it',
 /* início */
 'Hoje':'Today','Leituras do dia':'Readings of the day','Angelus':'The Angelus','Regina Caeli':'Regina Caeli','Oração da manhã':'Morning Offering','Terço da Misericórdia':'Divine Mercy Chaplet','Oração da noite':'Hail, Holy Queen','Terço de hoje':'Today’s Rosary','Bíblia Sagrada':'Holy Bible',
 'Ler o Evangelho completo':'Read the full Gospel','Fechar':'Close','Todas as leituras da Missa':'All the Mass readings','Carregando…':'Loading…','Não consegui carregar o Evangelho agora. Verifique a internet.':'I couldn’t load the Gospel just now. Please check your internet.',
@@ -34,7 +34,7 @@ const E={
 /* orações */
 'As orações do dia a dia, o terço e o Terço da Misericórdia':'Everyday prayers, the Rosary and the Divine Mercy Chaplet','Mistérios do terço: ':'Mysteries of the Rosary: ','. Ao meio-dia: ':'. At noon: ','Regina Caeli (Tempo Pascal)':'Regina Caeli (Easter Time)',
 'Procurar oração, por exemplo: São José':'Search prayers, for example: Saint Joseph','Procurar oração':'Search prayers','Nenhuma oração com essa palavra. Tente outra, como “Maria” ou “noite”.':'No prayer with that word. Try another, such as “Mary” or “angel”.','Grupos de orações':'Prayer groups','Misericórdia':'Divine Mercy',
-'O Santo Terço':'The Holy Rosary','Rezar o terço de hoje passo a passo':'Pray today’s Rosary step by step','Como rezar':'How to pray it','Terço da Divina Misericórdia':'Chaplet of Divine Mercy',
+'O Santo Terço':'The Holy Rosary','Rezar o terço de hoje passo a passo':'Pray today’s Rosary step by step','Como rezar':'How to pray it','Terço da Divina Misericórdia':'Divine Mercy Chaplet',
 'Orações tradicionais da Igreja. Os textos marcados como explicação são do Tolle Lege.':'Prayers as published by the Holy See and the United States bishops. The short notes are by Tolle Lege.'};
 const N=['','First','Second','Third','Fourth','Fifth'], MI={gozoso:'Joyful',doloroso:'Sorrowful',glorioso:'Glorious',luminoso:'Luminous'};
 const EVS={'São Mateus':'Matthew','São Marcos':'Mark','São Lucas':'Luke','São João':'John'};
@@ -43,7 +43,7 @@ let porSigla=null,porNome=null;
 function livros(){ if(porSigla||!window.BIBLIA_LIVROS) return; porSigla={}; porNome={};
   const n=s=>s.toLowerCase().replace(/[\s.]/g,'');
   window.BIBLIA_LIVROS.forEach(b=>{porSigla[b.a]=b; porNome[n(b.n)]=b; porNome[n(b.x)]=b;});
-  const x={psalm:'PSA',ps:'PSA',apocalypse:'REV',rev:'REV',jn:'JHN',jgs:'JDG',josue:'JOS',ecclesiasticus:'SIR',mt:'MAT',matt:'MAT',mk:'MRK',lk:'LUK',gen:'GEN',isa:'ISA',songofsolomon:'SNG',tobias:'TOB',prov:'PRO',deut:'DEU',exod:'EXO',jas:'JAS'};
+  const x={psalm:'PSA',ps:'PSA','1sam':'1SA','2sam':'2SA','1thess':'1TH','2thess':'2TH','1tim':'1TI','2tim':'2TI','1pet':'1PE','2pet':'2PE',josh:'JOS',judg:'JDG',ezek:'EZK',zech:'ZEC',eccles:'ECC',apocalypse:'REV',rev:'REV',jn:'JHN',jgs:'JDG',josue:'JOS',ecclesiasticus:'SIR',mt:'MAT',matt:'MAT',mk:'MRK',lk:'LUK',gen:'GEN',isa:'ISA',songofsolomon:'SNG',tobias:'TOB',prov:'PRO',deut:'DEU',exod:'EXO',jas:'JAS'};
   for(const k in x) porNome[k]=window.BIBLIA_LIVROS.find(b=>b.c===x[k]); }
 const REF=/^(cf\. )?([1-3]?[A-ZÁÉÓ][a-zóé]{1,4}) (\d[\d,.;\-–\sa-z()]*)$/;
 function ref(s){ livros(); const m=REF.exec(s); if(!m||!porSigla||!porSigla[m[2]]) return null;

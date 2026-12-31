@@ -121,7 +121,7 @@ function temporal(n,A){
     const sem=Math.floor((n-adv1)/7)+1;
     if(dom) return T({tempo:'advento',semana:sem,key:'Advent'+sem,grau:0,rank:2,cor:sem===3?'o':'r',
       nome:NOME_T['Advent'+sem]||F.domingo('advento',sem)});
-    if(Dd>=17) return T({tempo:'advento',semana:sem,key:'AdventWeekdayDec'+Dd,cor:'r',rank:9,
+    if(M===12&&Dd>=17) return T({tempo:'advento',semana:sem,key:'AdventWeekdayDec'+Dd,cor:'r',rank:9,
       nome:F.dezembro(sem,w,Dd)});
     return T({tempo:'advento',semana:sem,key:'AdventWeekday'+sem+DAYS[w],cor:'r',
       nome:F.feria('advento',sem,w)});
