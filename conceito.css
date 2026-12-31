@@ -21,8 +21,6 @@ details.card>summary:active{background:color-mix(in srgb,var(--gold) 10%,transpa
 details.card{interpolate-size:allow-keywords}
 details.card::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size 240ms var(--ease-out),opacity 200ms ease,content-visibility 240ms allow-discrete}
 details.card[open]::details-content{block-size:auto;opacity:1}
-details.card>summary::after{display:inline-block;transition:transform 240ms var(--ease-out)}
-details.card[open]>summary::after{transform:rotate(180deg)}
 
 /* 4. Troca de página: a saída também começa rápida (Emil: nunca ease-in) */
 ::view-transition-old(conteudo){animation:vt-sai 140ms var(--ease-out) both}
