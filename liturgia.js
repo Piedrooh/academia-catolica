@@ -214,7 +214,7 @@ function santoral(A){
   for(const it of itens){
     if(mover[it.key]!==undefined){if(it.n!==mover[it.key]) it.transferida=true; it.n=mover[it.key];}
   }
-  if(D.extras) for(const x of D.extras({Y,dn,dow,itens})) itens.push(x);
+  if(D.extras) for(const x of D.extras({Y,dn,dow,itens,pent:A.pent})) itens.push(x);
   const finados=itens.find(i=>i.key==='AllSouls');
   if(finados&&mover.AllSaints===finados.n){finados.n+=1;finados.transferida=true;}
   /* celebrações móveis do santoral */
@@ -255,6 +255,10 @@ function leiturasTemporal(t,ciclo,cf){
   if(O[k]) return obj(porCiclo(O[k],ciclo));
   return null;
 }
+const PROPRIAS={StsTimothyTitus:['primeira','salmo'],MaryMotherChurch:['primeira','salmo','evangelho'],StBarnabasAp:['primeira','salmo'],StMartha:['evangelho'],
+  BeheadingJohnBaptist:['evangelho'],OurLadyOfSorrows:['evangelho'],GuardianAngels:['evangelho']};
+/* no Brasil o costume é usar o conjunto próprio inteiro (leitura, salmo e Evangelho) nestas memórias: regras.conjuntoProprio */
+if(R.conjuntoProprio) for(const k of R.conjuntoProprio) PROPRIAS[k]=['primeira','salmo','evangelho'];
 function leiturasSanto(key,ciclo){return L.S[key]?obj(porCiclo(L.S[key],ciclo)):null;}
 
 /* ------------------------------------------------------------ o dia */
@@ -292,6 +296,8 @@ function dia(data){
     } else {
       leituras=baseLeit;
       leiturasProprias=leiturasSanto(venc.key,ciclo);
+      /* memórias em que o Lecionário manda usar a leitura própria, porque fala do santo do dia */
+      if(leiturasProprias&&baseLeit&&PROPRIAS[venc.key]) leituras=Object.assign({},baseLeit,...PROPRIAS[venc.key].map(k=>({[k]:leiturasProprias[k]})));
     }
     if(venc.grau===3) facultativas=fac.filter(s=>s!==venc);
   } else {
