@@ -115,7 +115,7 @@ function abasComTraco(raiz){
   (raiz||document).querySelectorAll('.abas:not([data-traco])').forEach(ab=>{
     ab.dataset.traco='1'; const ind=h('i',{class:'abas-ind','aria-hidden':'true'}); ab.append(ind);
     const pos=()=>{const b=ab.querySelector('button[aria-selected=true]'); if(!b){ind.style.opacity=0;return;}
-      ind.style.opacity=1; ind.style.width=b.offsetWidth+'px'; ind.style.transform='translateX('+b.offsetLeft+'px)'; ind.style.top=(b.offsetTop+b.offsetHeight-3)+'px';};
+      ind.style.opacity=1; ind.style.transform='translateX('+b.offsetLeft+'px) scaleX('+b.offsetWidth+')'; ind.style.top=(b.offsetTop+b.offsetHeight-3)+'px';};
     new MutationObserver(pos).observe(ab,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
     addEventListener('resize',pos); setTimeout(pos,0); setTimeout(pos,300);
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pos);

@@ -370,7 +370,6 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 :root:not([data-tema=escuro]){--sh:0 1px 0 rgba(90,60,20,.10),0 8px 22px -14px rgba(90,60,20,.35)}
 @media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--sh:none}}
 .card{transition:box-shadow 200ms ease,transform 200ms var(--ease-out)}
-@media (hover:hover) and (pointer:fine){a.card:hover,.grupo a:hover{transform:translateY(-1px)}}
 /* aviso rápido */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:70;pointer-events:none;
   background:var(--ink);color:var(--bg);font:500 16px var(--body);padding:12px 16px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform 260ms var(--ease-out),opacity 200ms ease}
@@ -379,7 +378,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 /* abas com traço deslizante */
 .abas{position:relative}
 .abas button[aria-selected=true]{border-bottom-color:transparent}
-.abas-ind{position:absolute;left:0;top:0;height:3px;background:var(--accent);border-radius:2px 2px 0 0;transition:transform 280ms var(--ease-out),width 280ms var(--ease-out),top 0s;pointer-events:none}
+.abas-ind{position:absolute;left:0;top:0;width:1px;height:3px;background:var(--accent);transform-origin:0 0;transition:transform 280ms var(--ease-out),top 0s;pointer-events:none}
 /* ===== momentos ===== */
 /* modo de leitura */
 #app>:not(.top):not(.migalha):not(.rodape){zoom:var(--esc,1)}
@@ -494,7 +493,7 @@ body.letra-grande{font-size:22px}
 .pilha{display:grid;gap:12px}
 details.card>summary .sum-sub{display:block;margin-top:2px;font-family:var(--body);font-weight:400;font-size:16px;color:var(--ink2);padding-right:28px}
 details.card>summary::after{margin-left:12px}
-.rot-hoje{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:24px 0 -4px;font-family:var(--body);font-weight:600}
+.rot-hoje{font-family:var(--body);font-style:italic;font-weight:400;font-size:17px;color:var(--gold-ink);margin:24px 0 -4px}
 
 .hr-item{margin:24px 0}.hr-item .secnome a{font-family:var(--roman);text-transform:none;letter-spacing:0;margin-left:4px}.hr-gloria{margin-top:8px;color:var(--ink-2,inherit)}
 .hr-lado{line-height:1.6}.hr-par{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:0 0 10px}.hr-par>p{margin:0}.hr-la{font-style:italic;color:var(--ink-2,inherit)}.hr-par sup{font-family:var(--roman);color:var(--gold-ink);font-size:.62em;margin-right:2px}
@@ -553,3 +552,8 @@ html.dourar .logo .li,html.dourar .logo .ll{animation:aparece 500ms var(--ease-o
 }
 @keyframes vt-fade-sai{to{opacity:0}}
 @keyframes vt-fade-entra{from{opacity:0}}
+/* ajustes do detector Unslop e do Make Interfaces Feel Better (31/12) */
+h1,h2,h3,summary{text-wrap:balance}
+p,li{text-wrap:pretty}
+a.card,.grupo a,.atalhos a,.continuar,.or-chips a,.lista a,details.card>summary,.btn,.barra-baixo a,.barra-baixo button{-webkit-tap-highlight-color:transparent}
+.ev-texto{min-height:7.2em}

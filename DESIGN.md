@@ -87,3 +87,4 @@ Fontes: regras de Emil Kowalski, Impeccable, Taste e ThinkUI. Cores, letras e la
 - Momento da casa: a moldura do logo se desenha em ouro uma vez por dia (comum.js, `ac-dourado`).
 - Movimento reduzido: só esmaecer, nada que se desloque.
 - Navegador no tom da casa: seleção, cursor, barra de rolagem, caixinhas (`accent-color`), números tabulares.
+- Títulos com `text-wrap:balance` e parágrafos com `pretty`; sem o piscar azul do toque no Android nos itens com efeito próprio; o quadro do Evangelho reserva a altura enquanto carrega; traço das abas anima só `transform` (31/12, detector Unslop).
