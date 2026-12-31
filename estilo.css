@@ -599,3 +599,20 @@ a.card,.grupo a,.atalhos a,.continuar,.or-chips a,.lista a,details.card>summary,
 :root[lang=ar] .dialogo [lang=la],:root[lang=zh-Hans] .dialogo [lang=la]{font-family:'EB Garamond',Georgia,serif}
 [dir=rtl] .dialogo [lang=la]{display:block;text-align:left}
 [dir=rtl] .parte-missa .fiel{border-left:0;border-right:3px solid var(--gold)}
+/* convite para instalar o app, no celular */
+.convite-fundo{position:fixed;inset:0;z-index:80;background:var(--veil);display:flex;align-items:flex-end;animation:cv-fundo 240ms ease both}
+.convite-app{position:relative;width:100%;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:var(--drawer-bg);border-top:1px solid var(--gold);border-radius:18px 18px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));text-align:center;animation:cv-folha 320ms var(--ease-drawer) both}
+.convite-app img{display:block;margin:0 auto 12px;border-radius:16px}
+.convite-app h2{margin:0 32px 8px;font-size:22px}
+.convite-app p{margin:0 0 16px;font-size:19px}
+.convite-app ol{margin:0 0 16px;padding-left:28px;text-align:left;font-size:19px}
+.convite-app li{margin:8px 0}
+.convite-app .cv-ic{display:inline-block;width:24px;height:24px;margin-left:4px;vertical-align:-4px;color:var(--accent)}
+.convite-app .cv-ic svg{display:block;width:24px;height:24px;margin:0}
+.convite-app:focus{outline:0}
+.convite-app .btn{width:100%;min-height:48px;font-size:19px;margin-top:12px}
+.convite-app .fechar{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1;color:var(--accent)}
+body.com-convite{overflow:hidden}
+@keyframes cv-fundo{from{opacity:0}}
+@keyframes cv-folha{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.convite-app{animation:cv-fundo 200ms ease both}}

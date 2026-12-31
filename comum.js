@@ -73,7 +73,7 @@ function gaveta(){
 /* app: instalação, barra de baixo no celular e botão de voltar dentro do app */
 let pedido=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); pedido=e; document.documentElement.classList.add('pode-instalar');});
-window.addEventListener('appinstalled',()=>{pedido=null; document.documentElement.classList.add('app-instalado');});
+window.addEventListener('appinstalled',()=>{pedido=null; gravar('ac-app',{fim:1}); fecharConvite&&fecharConvite(); document.documentElement.classList.add('app-instalado');});
 const instalado=()=>window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)||navigator.standalone===true;
 const ehIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function aviso(titulo,passos){
@@ -85,10 +85,48 @@ function aviso(titulo,passos){
 }
 async function instalar(){
   if(instalado()) return aviso('O app já está instalado',['Abra o Tolle Lege pelo ícone na tela inicial do celular.']);
-  if(pedido){ pedido.prompt(); const r=await pedido.userChoice.catch(()=>null); if(r&&r.outcome==='accepted'){pedido=null;} return; }
+  if(pedido){ const p=pedido; pedido=null; p.prompt(); await p.userChoice.catch(()=>null); return; } /* cada pedido do navegador só vale uma vez */
   if(ehIOS()) return aviso('Instalar no iPhone ou iPad',['Abra este site no Safari.','Toque no botão Compartilhar (o quadrado com a seta para cima).','Escolha “Adicionar à Tela de Início” e depois “Adicionar”.']);
   aviso('Instalar o app',['No Chrome do celular, toque no menu ⋮ no canto de cima.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O ícone do Tolle Lege aparece na tela inicial e funciona sem internet.']);
 }
+/* convite para instalar, só no celular e só no site em português (o app é ele). No Android aparece quando o navegador
+   avisa que dá para instalar, o que não acontece se o app já está no aparelho; no iPhone não há esse sinal. Nos dois, só depois de 15 segundos de uso.
+   Não aparece nas páginas de rezar nem nos textos longos. "Agora não" espera 7 dias; depois da terceira vez, não volta. */
+const CONVIDA=['index.html','catecismo.html','evangelho.html','santo.html','santo-vida.html','liturgia.html','noticias.html','papas.html','visitas.html'];
+const SEMANA=7*864e5, COMPARTILHAR='<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Compartilhar"><path d="M12 15V3.5M8 7l4-4 4 4M8 10.5H5.5v10h13v-10H16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let fecharConvite=null;
+/* conta só o tempo com a página à vista, somando as páginas da mesma visita; ao trocar de página, espera ao menos 3 s */
+function contarUso(){
+  let uso=0,aqui=0; try{uso=+sessionStorage.getItem('ac-uso')||0;}catch(e){}
+  const t=setInterval(()=>{ if(document.hidden) return; aqui++; uso++; try{sessionStorage.setItem('ac-uso',uso);}catch(e){}
+    if(uso>=15&&aqui>=3&&mostrarConvite()) clearInterval(t); },1000);
+}
+function mostrarConvite(){
+  const pag=location.pathname.split('/').pop()||'index.html', g=ler('ac-app',{})||{};
+  if(ID||fecharConvite||instalado()||g.fim||(g.n||0)>=3||Date.now()-(g.d||0)<SEMANA||!CONVIDA.includes(pag)||!matchMedia('(max-width:760px)').matches) return true;
+  if(!pedido&&!ehIOS()) return false;
+  if(document.hidden||document.querySelector('.modal-fundo,.menu-aberto,.leitura-painel:not([hidden]),.tela-limpa,.convite-idioma')||/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')) return false;
+  const ios=!pedido, antes=document.activeElement;
+  const passo=(...k)=>h('li',null,h('span',null,k));
+  const folha=h('div',{class:'convite-app',tabindex:'-1',role:'dialog','aria-modal':'true','aria-labelledby':'cv-t'},
+    h('button',{class:'fechar','aria-label':'Fechar',onclick:()=>depois()},'×'),
+    h('img',{src:'img/icone-192.png?v=4',width:72,height:72,alt:''}),
+    h('h2',{id:'cv-t'},'Tenha o Tolle Lege no seu celular'),
+    h('p',null,'O Evangelho do dia, o terço e as orações a um toque, mesmo sem internet. É de graça.'),
+    ios?h('ol',null,passo('Toque em ',h('b',null,'Compartilhar'),h('span',{class:'cv-ic',html:COMPARTILHAR}),'. Se não aparecer, toque antes nos três pontinhos ',h('b',{'aria-hidden':'true'},'•••'),'.'),
+      passo('Desça a lista e escolha ',h('b',null,'Adicionar à Tela de Início'),'.'),passo('Toque em ',h('b',null,'Adicionar'),'.')):null,
+    ios?h('button',{class:'btn',onclick:()=>depois()},'Entendi'):h('button',{class:'btn',onclick:()=>{fechar(); anotar(); instalar();}},'Instalar'),
+    ios?h('button',{class:'btn leve',onclick:()=>{gravar('ac-app',{fim:1}); fechar();}},'Já tenho o app'):h('button',{class:'btn leve',onclick:()=>depois()},'Agora não'));
+  const fundo=h('div',{class:'convite-fundo',onclick:e=>{if(e.target===fundo) depois();}},folha);
+  const tecla=e=>{ if(e.key==='Escape') return depois(); if(e.key!=='Tab') return; const b=[...folha.querySelectorAll('button')], i=b.indexOf(document.activeElement);
+    if(e.shiftKey?i<=0:i===b.length-1){e.preventDefault(); b[e.shiftKey?b.length-1:0].focus();} };
+  function anotar(){ gravar('ac-app',{n:(g.n||0)+1,d:Date.now()}); }
+  function fechar(){ fecharConvite=null; document.removeEventListener('keydown',tecla); document.body.classList.remove('com-convite'); fundo.remove(); if(antes&&antes.focus) antes.focus({preventScroll:true}); }
+  function depois(){ anotar(); fechar(); }
+  fecharConvite=fechar; document.addEventListener('keydown',tecla); document.body.classList.add('com-convite'); document.body.append(fundo); folha.focus({preventScroll:true}); return true;
+}
+/* navegador de dentro de outro aplicativo (Instagram, Facebook) não instala nada: ali o convite não aparece */
+if(!ID&&!instalado()&&!/FBAN|FBAV|Instagram|Line\/|GSA\//.test(navigator.userAgent)) contarUso();
 const ic=(n,c)=>{const v=(window.ICONES||{})[n]||''; return c? v.replace('class="ic"','class="ic '+c+'"') : v;};
 const ICB={ini:()=>ic('church-2'),cic:()=>ic('bible-1'),bib:()=>ic('bible-2'),ter:()=>ic('rosary'),
  mais:()=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'};
