@@ -35,6 +35,9 @@ window.AC.montar(app,topo(),
     h('div',{class:'data'},dataLonga(d)),h('h1',null,L.celebracao.nome),
     h('div',{class:'linha'},(L.celebracao.grauNome?L.celebracao.grauNome+', ':'')+L.tempoNome),
     h('div',{class:'hero-orn','aria-hidden':'true'},'✠'))),
+  /* último e primeiro dia do ano: Te Deum para agradecer, Veni Creator para pedir (por enquanto só em português) */
+  !window.AC.idioma&&{'12-31':1,'01-01':1}[k]?(([r,t,u])=>h('a',{class:'card continuar',href:u},h('span',{class:'c-ic',html:I('praying-hands')}),h('span',null,h('span',{class:'c-r'},r),h('span',{class:'c-t'},t))))(
+    k==='12-31'?['Último dia do ano','Agradeça por '+d.getFullYear()+' com o Te Deum','oracoes.html#te-deum']:['Primeiro dia do ano','Peça a ajuda de Deus para '+d.getFullYear()+' com o Veni Creator','oracoes.html#veni-creator']):null,
   h('h2',{class:'rot-hoje',id:'rot-hoje'},'Hoje'),
   atalhos,
   caixa,

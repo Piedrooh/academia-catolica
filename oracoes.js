@@ -3,7 +3,7 @@ const {h,topo,montar}=window.AC, app=document.getElementById('app'), O=window.OR
 const hoje=new Date(), dow=hoje.getDay();
 const L=window.LITURGIA.dia(hoje), pascoa=L.tempo==='pascoa';
 const chaveMist=[ 'gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'][dow];
-function oracao(o,aberta){return h('details',{class:'card',id:o.id,open:(aberta||o.id===daHora)||null},h('summary',null,o.titulo),
+function oracao(o,aberta){return h('details',{class:'card',id:o.id,style:'scroll-margin-top:88px',open:(aberta||o.id===daHora)||null},h('summary',null,o.titulo),
   h('div',{class:'dentro'},o.quando?h('p',{class:'aviso',style:'margin-top:0'},o.quando):null,
     h('div',{class:'oracao-txt'},o.texto),o.latim?h('div',window.AC.idioma?{class:'latim',lang:'la',dir:'ltr'}:{class:'latim'},o.latim):null,o.nota?h('p',{class:'aviso'},o.nota):null));}
 const M=O.terco.misterios;
